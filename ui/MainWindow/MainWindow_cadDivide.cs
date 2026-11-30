@@ -1,6 +1,3 @@
-using static CEF.modelView;
-using static CEF.viewFrame;
-
 namespace CEF;
 
 // Bar splitting, node cleanup and overlap selection handlers.

@@ -1,7 +1,4 @@
-﻿using System;
-using static System.Math;
-using static CEF.ModelDB;
-namespace CEF;
+﻿namespace CEF;
 public class addpBarLoad: Form
 {
     #region UI

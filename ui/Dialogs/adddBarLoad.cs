@@ -1,8 +1,4 @@
-﻿using System;
-using System.Windows.Forms;
-using static System.Math;
-using static CEF.ModelDB;
-namespace CEF;
+﻿namespace CEF;
 public class adddBarLoad:Form
 {
 
@@ -128,9 +124,9 @@ public class adddBarLoad:Form
         double L;
         double f1, f2, f3;
         var Sel = Selection.getBarsColection();
-        f1 = Uc.forceFromUserUnits(Fx.Text);
-        f2 = Uc.forceFromUserUnits(Fy.Text);
-        f3 = Uc.forceFromUserUnits(Fz.Text);
+        f1 = Uc.forceLenFromUserUnits(Fx.Text);
+        f2 = Uc.forceLenFromUserUnits(Fy.Text);
+        f3 = Uc.forceLenFromUserUnits(Fz.Text);
         for (int i = 0; i < N; i++)
         {
             indB = Sel[i];
@@ -148,9 +144,9 @@ public class adddBarLoad:Form
                 Type = RBGlobal.Checked ? 0 : 1,
                 l1 = RDDist.Checked ? Mis.stringToDouble(a.Text) / L : Mis.stringToDouble(a.Text),
                 l2 = RDDist.Checked ? Mis.stringToDouble(b.Text, L) / L : Mis.stringToDouble(b.Text, 1d),
-                Fx = f1,
-                Fy = f2,
-                Fz = f3,
+                Flx = f1,
+                Fly = f2,
+                Flz = f3,
 
             };
             Engine.getModel().barDistrLoads.Add(load);

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
-using CEF.AreaElement;
-namespace CEF;
+﻿namespace CEF;
 
 public class defineAreaSection : Form
 {

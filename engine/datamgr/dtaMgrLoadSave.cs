@@ -60,7 +60,7 @@ internal static class DataMagrIO
                 $"ID={x.ID}\tNodeID={x.NodeID}\tCase={x.Case}\tFx={x.Fx}\tFy={x.Fy}\tFz={x.Fz}\tMx={x.Mx}\tMy={x.My}\tMz={x.Mz}"));
         W("barDistrLoads",
             mdb.barDistrLoads.Select(x =>
-                $"ID={x.ID}\tBarID={x.BarID}\tl1={x.l1}\tl2={x.l2}\tBarID={x.BarID}\tCase={x.Case}\tType={x.Type}\tFx={x.Fx}\tFy={x.Fy}\tFz={x.Fz}"));
+                $"ID={x.ID}\tBarID={x.BarID}\tl1={x.l1}\tl2={x.l2}\tBarID={x.BarID}\tCase={x.Case}\tType={x.Type}\tFx={x.Flx}\tFy={x.Fly}\tFz={x.Flz}"));
         W("barPunctLoads",
             mdb.barPunctLoads.Select(x =>
                 $"ID={x.ID}\tl1={x.l1}\tBarID={x.BarID}\tCase={x.Case}\tType={x.Type}\tFx={x.Fx}\tFy={x.Fy}\tFz={x.Fz}\tMx={x.Mx}\tMy={x.My}\tMz={x.Mz}"));
@@ -722,13 +722,13 @@ internal static class DataMagrIO
                     reg.Case = int.Parse(value);
                     break;
                 case "Fx":
-                    reg.Fx = double.Parse(value);
+                    reg.Flx = double.Parse(value);
                     break;
                 case "Fy":
-                    reg.Fy = double.Parse(value);
+                    reg.Fly = double.Parse(value);
                     break;
                 case "Fz":
-                    reg.Fz = double.Parse(value);
+                    reg.Flz = double.Parse(value);
                     break;
 
             }

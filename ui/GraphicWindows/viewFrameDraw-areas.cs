@@ -1,8 +1,3 @@
-using System.Data.Common;
-using System.Drawing.Drawing2D;
-using System.Net.PeerToPeer;
-using static CEF.ModelDB;
-using static System.Math;
 using Font = System.Drawing.Font;
 namespace CEF;
 public partial class viewFrame
@@ -60,46 +55,6 @@ private void drawAreas(Brush brush,int [] conect,  Graphics g, Pen pen )
  
      }
 
-
-   private void draw3DFace( double x1, double y1, double z1,
-                            double x2, double y2, double z2,
-                            double x3, double y3, double z3,
-                            double x4, double y4, double z4,
-                            Graphics g,Pen pen,Color c)
-    {
-
-
-        point3D p1,p2,p3,p4 ;
-        p1=new();p2=new();p3=new();p4=new();
-        p1.x3d=x1;p1.y3d=y1;p1.z3d=z1;
-        p2.x3d=x2;p2.y3d=y2;p2.z3d=z2;
-        p3.x3d=x3;p3.y3d=y3;p3.z3d=z3;
-        p4.x3d=x4;p4.y3d=y4;p4.z3d=z4;
-        
-        p3DSet2DCoord(ref p1);
-        p3DSet2DCoord(ref p2);
-        p3DSet2DCoord(ref p3);
-        p3DSet2DCoord(ref p4);
-
-        
-        Color cTrans = Color.FromArgb(128, c.R, c.G, c.B); 
-        using (SolidBrush sb = new SolidBrush(cTrans))
-        {
-                    PointF[] quad =
-                    {
-                    new PointF(p1.x2d, p1.y2d),
-                    new PointF(p2.x2d, p2.y2d),
-                    new PointF(p3.x2d, p3.y2d),
-                    new PointF(p4.x2d, p4.y2d)
-                };
-                    g.FillPolygon(sb, quad);
-                    g.DrawPolygon(pen, quad); 
-                
-            
-        }
-
-    }
-
      private void draw3DFace(point3D p1, 
                              point3D p2, 
                              point3D p3, 
@@ -107,6 +62,10 @@ private void drawAreas(Brush brush,int [] conect,  Graphics g, Pen pen )
                             Graphics g,Pen pen,Color c)
     {
 
+        if (!levelValidation(p1.x3d, p1.y3d,p1.z3d)|| !levelValidation(p2.x3d, p2.y3d,p2.z3d)||
+            !levelValidation(p3.x3d, p3.y3d,p3.z3d)|| !levelValidation(p4.x3d, p4.y3d,p4.z3d)) 
+            return;
+            
         Color cTrans = Color.FromArgb(128, c.R, c.G, c.B); 
         using (SolidBrush sb = new SolidBrush(cTrans))
         {

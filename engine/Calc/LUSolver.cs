@@ -12,6 +12,7 @@ internal class LUSolver
     double eps = 10e-12;
     internal LUSolver(BandedMatrix A, int[] stateVect, double minDiagVal = 10e-12)
     {
+        
         m_A = A.Clone();
         totalRows = A.RowsCount();
         calcStatev = stateVect;

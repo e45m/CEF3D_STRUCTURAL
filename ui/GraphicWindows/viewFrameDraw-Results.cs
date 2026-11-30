@@ -1,7 +1,4 @@
-using System.Data.Common;
 using System.Drawing.Drawing2D;
-using static CEF.ModelDB;
-using static System.Math;
 using Font = System.Drawing.Font;
 namespace CEF;
 public partial class viewFrame

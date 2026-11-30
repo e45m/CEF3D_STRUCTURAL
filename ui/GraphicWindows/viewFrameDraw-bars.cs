@@ -1,6 +1,3 @@
-using System.Data.Common;
-using System.Drawing.Drawing2D;
-using static CEF.ModelDB;
 using static System.Math;
 using Font = System.Drawing.Font;
 namespace CEF;
@@ -341,12 +338,12 @@ public partial class viewFrame
             
             if (load.Case == activeLoadCase)
             {
-                loadsX[0] = load.Fx;
-                loadsX[1] = load.Fx;
-                loadsY[0] = load.Fy;
-                loadsY[1] = load.Fy;
-                loadsZ[0] = load.Fz;
-                loadsZ[1] = load.Fz;
+                loadsX[0] = load.Flx;
+                loadsX[1] = load.Flx;
+                loadsY[0] = load.Fly;
+                loadsY[1] = load.Fly;
+                loadsZ[0] = load.Flz;
+                loadsZ[1] = load.Flz;
                 switch (load.Type)
                 {
                     case 1:

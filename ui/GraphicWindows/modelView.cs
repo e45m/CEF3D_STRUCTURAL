@@ -1,7 +1,3 @@
-using System;
-using System.Diagnostics;
-using System.Drawing;
-using System.Windows.Forms;
 using static CEF.viewFrame;
 namespace CEF;
 public class modelView : Cef3DWindowBase

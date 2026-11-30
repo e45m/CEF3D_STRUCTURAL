@@ -1,6 +1,4 @@
-  
-using static CEF.modelView;
-using static System.Math;
+
 namespace CEF;
 public partial class MainWindow
 {

@@ -329,14 +329,14 @@ static public  class BarCadTools
                     newB = (b - sti) / (stj - sti);
                 var nl = new barDistrLoad()
                 {
-                    ID = db.barDistrLoads.Count,
+                    ID = db.barDistrLoads.NextID(),
                     Case = dl.Case,
                     BarID = nbar.ID,
                     l1 = newA,
                     l2 = newB,
-                    Fx = dl.Fx,
-                    Fy = dl.Fy,
-                    Fz = dl.Fz,
+                    Flx = dl.Flx,
+                    Fly = dl.Fly,
+                    Flz = dl.Flz,
                     Type = dl.Type
                 };
                 lcdb.Add(nl);
@@ -352,7 +352,7 @@ static public  class BarCadTools
                     newA = (a - sti) / (stj - sti);
                 var nl = new barPunctLoad()
                 {
-                    ID = db.barPunctLoads.Count,
+                    ID = db.barPunctLoads.NextID(),
                     BarID = nbar.ID,
                     l1 = newA,
                     Case = dl.Case,
@@ -373,7 +373,7 @@ static public  class BarCadTools
                     newB = (b - sti) / (stj - sti);
                 var nl = new barThermalLoad()
                 {
-                    ID = db.barThermalLoads.Count,
+                    ID = db.barThermalLoads.NextID(),
                     Case = dl.Case,
                     BarID = nbar.ID,
                     intThemperature = dl.intThemperature,
@@ -412,31 +412,20 @@ static public  class BarCadTools
 
         for (int i = 0; i < n; i++)
             db.bars.Add(bList[i]);
-        foreach (var l in lcdb)
-        {
-            if(db.barDistrLoads.Count>0){
-            l.ID = db.barDistrLoads.NextID();
-            }else {
-               l.ID = 1; 
-            }
-            db.barDistrLoads.Add(l);
+        foreach (var l in lcdb)        {
+
+        l.ID = db.barDistrLoads.NextID();            
+        db.barDistrLoads.Add(l);
         }
         foreach (var l in lcpb)
         {
-            if(db.barPunctLoads.Count>0){
-            l.ID = db.barPunctLoads.NextID();            
-            }else {
-               l.ID = 1; 
-            }
-            db.barPunctLoads.Add(l);
+
+          l.ID = db.barPunctLoads.NextID();          
+         db.barPunctLoads.Add(l);
         }
         foreach (var l in lctb)
         {
-           if(db.barThermalLoads.Count>0){
-            l.ID = db.barThermalLoads.NextID();
-            }else {
-               l.ID = 1; 
-            }
+            l.ID = db.barThermalLoads.NextID(); 
             db.barThermalLoads.Add(l);
         }
     }

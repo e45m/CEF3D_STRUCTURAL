@@ -1,7 +1,4 @@
-﻿using System.IO.Compression;
-
-using CEF.Dictionary;
-
+﻿
 namespace CEF.AreaElement;
 
 internal static class Membrane

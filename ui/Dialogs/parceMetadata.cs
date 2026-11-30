@@ -4,7 +4,7 @@ namespace CEF;
 
 public static class parseMetadata
 {
-    private enum UnitKind { None, Force, Moment, Press, Len, Area, Len3, Len4,Mass }
+    private enum UnitKind { None, Force,ForceLen, Moment, Press, Len, Area, Len3, Len4,Mass }
 
     // Fields that identify a row. They are never treated as an "action" when testing for all-zero rows.
     static readonly HashSet<string> idFields = new HashSet<string> { "ID", "Case", "BarID", "NodeID", "ST", "Pos" };
@@ -137,6 +137,7 @@ public static class parseMetadata
         switch (kindOf(name))
         {
             case UnitKind.Force: return fu;
+            case UnitKind.ForceLen: return fu+"/"+lu;
             case UnitKind.Moment: return fu + "·" + lu;
             case UnitKind.Press: return fu + "/" + lu + "^2";
             case UnitKind.Len: return lu;
@@ -156,6 +157,7 @@ public static class parseMetadata
     static UnitKind kindOf(string name)
     {
         if (fieldTypes.forceFields.Contains(name)) return UnitKind.Force;
+        if (fieldTypes.forceLenFields.Contains(name)) return UnitKind.ForceLen;
         if (fieldTypes.momentFields.Contains(name)) return UnitKind.Moment;
         if (fieldTypes.pressFields.Contains(name)) return UnitKind.Press;
         if (fieldTypes.lenFields.Contains(name)) return UnitKind.Len;
@@ -173,6 +175,7 @@ public static class parseMetadata
         switch (kindOf(dataCellObj.Name))
         {
             case UnitKind.Force: valor = Uc.forceToUserUnits(vc); return true;
+            case UnitKind.ForceLen: valor = Uc.forceLenToUserUnits(vc); return true;
             case UnitKind.Moment: valor = Uc.momentToUserUnits(vc); return true;
             case UnitKind.Press: valor = Uc.pressToUserUnits(vc); return true;
             case UnitKind.Len: valor = Uc.lenToUserUnits(vc); return true;
@@ -191,6 +194,7 @@ public static class parseMetadata
         switch (kindOf(dataCellObj.Name))
         {
             case UnitKind.Force: valor = Uc.forceFromUserUnits(vc); return true;
+            case UnitKind.ForceLen: valor = Uc.forceLenFromUserUnits(vc); return true;
             case UnitKind.Moment: valor = Uc.momentFromUserUnits(vc); return true;
             case UnitKind.Press: valor = Uc.pressFromUserUnits(vc); return true;
             case UnitKind.Len: valor = Uc.lenFromUserUnits(vc); return true;
@@ -209,6 +213,7 @@ public static class parseMetadata
         public static readonly IReadOnlySet<string> forceFields = new HashSet<string>() { "Fx", "Fy", "Fz", "Fxi", "Fyi", "Fzi", "Fxj", "Fyj", "Fzj", "W",
                                                                                           "Fx1", "Fy1", "Fz1","Fx2", "Fy2", "Fz2","Fx3", "Fy3", "Fz3",
                                                                                           "Fx4", "Fy4", "Fz4","Fx5", "Fy5", "Fz5","Fx6", "Fy6", "Fz6" };
+        public static readonly IReadOnlySet<string> forceLenFields = new HashSet<string>() { "Flx", "Fly", "Flz"};
         public static readonly IReadOnlySet<string> momentFields = new HashSet<string>() { "Mx", "My", "Mz", "Mxi", "Myi", "Mzi", "Mxj", "Myj", "Mzj",
                                                                                           "Mx1", "My1", "Mz1","Mx2", "My2", "Mz2","Mx3", "My3", "Mz3",
                                                                                           "Mx4", "My4", "Mz4","Mx5", "My5", "Mz5","Mx6", "My6", "Mz6"

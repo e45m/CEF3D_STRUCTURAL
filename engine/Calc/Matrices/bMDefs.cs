@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Numerics;
-using System.Runtime;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
-namespace CEF.matrixImpl;
+﻿namespace CEF.matrixImpl;
 using T = double;
 internal partial class BandedMatrix
 {

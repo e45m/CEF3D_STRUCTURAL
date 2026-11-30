@@ -1,5 +1,4 @@
-﻿using CEF.Dictionary;
-using CEF.LinearAnalysis; 
+﻿using CEF.LinearAnalysis; 
 using CEF.LinearAnalysisPlusPdelta;
 
 using System.Diagnostics;
@@ -8,8 +7,7 @@ public class Calculo
 {
     private ModelDB m_mDB;
     private AppDB m_AppData;
-    private LinearAnal LinearModel;
-    private LinearAnalPlusPdelta pdeltaModel;
+
    
     public static void CalcBarInternalActions(ModelDB model, AppDB appData) 
 {
@@ -21,15 +19,14 @@ public class Calculo
 }
 
     public  void Calcular(ModelDB mDB, AppDB mAD,
-    bool PdOn = false
-) 
+    bool PdOn = false) 
     {
        
         m_AppData = mAD;
         m_mDB = mDB;
 
-        var mA = Engine.getModel().getParamValue(paramDefaults.AreaAutoMeh)==1;
-        var mB = Engine.getModel().getParamValue(paramDefaults.BarAutoMesh)==1;
+        var mA = m_mDB.getParamValue(paramDefaults.AreaAutoMeh)==1;
+        var mB = m_mDB.getParamValue(paramDefaults.BarAutoMesh)==1;
         if(mA||mB)  Mesh.setModel(m_mDB);
         if(mB)      Mesh.MeshFrames();
         if(mA)      Mesh.MeshAreas();
@@ -48,14 +45,14 @@ public class Calculo
     }
     public void OnlyLinearAnalysis() {
      
-        LinearModel = new LinearAnal(m_mDB);
+       var  LinearModel = new LinearAnal(m_mDB);
         LinearModel.solveSystem();
         for (int i = 0; i<m_mDB.loadCases.Count;i++)
         {
             LinearModel.solveLoadCase(m_mDB.loadCases[i].ID);
             LinearModel.calcInternalForces();
         }
-       
+       LinearModel= null;
     }
     int pdeltaIters = 1;
     int [] pdLoadCases = null;
@@ -70,7 +67,7 @@ public class Calculo
     public void LinearAnalysisPlusPd()
     {
         
-        pdeltaModel = new LinearAnalPlusPdelta( m_mDB);
+       var  pdeltaModel = new LinearAnalPlusPdelta( m_mDB);
         if(pdeltaIters>1){
             pdeltaIters=1;
             MessageBox.Show("Iterative Pdelta not yet implemented, Analisys continues with 1 iteration");
@@ -84,7 +81,9 @@ public class Calculo
         {
              pdeltaModel.solveLoadCase(m_mDB.loadCases[i].ID);
              pdeltaModel.calcInternalForces();
-        }       
+        }   
+
+        pdeltaModel = null;    
     }   
          
  }

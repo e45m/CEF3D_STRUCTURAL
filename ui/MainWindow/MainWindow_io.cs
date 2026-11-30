@@ -1,9 +1,4 @@
-﻿using CEF.matrixImpl;
-using System.Collections.Immutable;
-using System.Reflection.Metadata.Ecma335;
-using static CEF.modelView;
-using static System.Math;
-namespace CEF;
+﻿namespace CEF;
 public partial class MainWindow
 {
     
@@ -70,11 +65,11 @@ public partial class MainWindow
         r = OpenFileDialog1.ShowDialog(); 
         if (r == DialogResult.OK || r == DialogResult.Yes)
         {
-            Engine.clearModelDbs();             
+                        
             deleteResultsFromDB();
             deleteUndoFiles();
             CloseAllWindows();
-
+            Engine.clearModelDbs(); 
             App.activeFileName = OpenFileDialog1.FileName; 
             App.mainWindow.Text = App.activeFileName;
             App.currCoordSist = "Default";

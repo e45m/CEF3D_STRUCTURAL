@@ -1,7 +1,4 @@
 ﻿using System.Collections;
-using System.Linq.Expressions;
-using System.Net.Security;
-using System.Runtime.CompilerServices;
 
 namespace CEF;
 public interface IHasID
@@ -193,9 +190,6 @@ private static int currId;
 
         return _items[idx];
     }
-
-
-  
 
     public void RemoveAt(int index)
     {

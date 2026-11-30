@@ -1,8 +1,4 @@
-﻿using System;
-using System.Diagnostics;
-using System.Drawing;
-using System.Windows.Forms;
-namespace CEF;
+﻿namespace CEF;
 
 public partial class viewFrame
 {

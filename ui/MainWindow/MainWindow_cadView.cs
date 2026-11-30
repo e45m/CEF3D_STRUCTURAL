@@ -1,5 +1,3 @@
-using CEF.matrixImpl;
-using static CEF.modelView;
 using static CEF.viewFrame;
 
 namespace CEF;
@@ -46,7 +44,10 @@ public partial class MainWindow
     {
         var mv =getActiveVF();
         if (mv is null) return;
-        mv.ms.barAction =(BarActions) ((ToolStripComboBox)sender).SelectedIndex;
+        var cmb = (ToolStripComboBox)sender;
+        var selText = cmb.Items[cmb.SelectedIndex].ToString();
+       
+        mv.ms.barAction =(BarActions)Enum.Parse(typeof(BarActions), selText );
         mv.reloadCanvas();
 
     }
@@ -54,7 +55,9 @@ public partial class MainWindow
     {
        var mv =getActiveVF();
         if (mv is null) return;
-        mv.ms.areaAction =(AreaAction) ((ToolStripComboBox)sender).SelectedIndex;
+        var cmb = (ToolStripComboBox)sender;
+        var selText = cmb.Items[cmb.SelectedIndex].ToString();
+        mv.ms.areaAction =(AreaAction)Enum.Parse(typeof(AreaAction), selText );
         mv.reloadCanvas();
     }
 

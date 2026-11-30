@@ -1,6 +1,3 @@
-using static CEF.modelView;
-using static CEF.viewFrame;
-
 namespace CEF;
 
 // Edit/draw handlers: nodes, bars and areas. Geometry logic lives in the CadTools classes (engine).

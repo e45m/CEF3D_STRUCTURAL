@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace CEF;
+﻿namespace CEF;
 
 public class setContournRestr : Form
 {

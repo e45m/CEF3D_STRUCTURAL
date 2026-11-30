@@ -91,6 +91,8 @@ public static class Uc//unitsconverter
 
     public static double forceToUserUnits(double v) => v / force;
     public static double forceFromUserUnits(double v) => v * force;
+    public static double forceLenToUserUnits(double v) => v *lenFact/ force;
+    public static double forceLenFromUserUnits(double v) => v * force/lenFact;
     public static double lenToUserUnits(double v) => v / lenFact;
     public static double lenFromUserUnits(double v) => v * lenFact;
     public static double massToUserUnits(double v) => v / mass;
@@ -119,6 +121,8 @@ public static class Uc//unitsconverter
 
     public static double forceToUserUnits(string v) => forceToUserUnits(stringToDouble(v));
     public static double forceFromUserUnits(string v) => forceFromUserUnits(stringToDouble(v));
+    public static double forceLenToUserUnits(string v) => forceLenToUserUnits(stringToDouble(v));
+    public static double forceLenFromUserUnits(string v) => forceLenFromUserUnits(stringToDouble(v));
     public static double lenToUserUnits(string v) => lenToUserUnits(stringToDouble(v));
     public static double lenFromUserUnits(string v) => lenFromUserUnits(stringToDouble(v));
     public static double massToUserUnits(string v) => massToUserUnits(stringToDouble(v));

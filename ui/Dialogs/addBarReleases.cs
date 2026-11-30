@@ -1,8 +1,4 @@
-﻿using System;
-using System.Windows.Forms;
-using static System.Math;
-using static CEF.ModelDB;
-namespace CEF;
+﻿namespace CEF;
 public  class addBarReleases:Form
 {
     

@@ -1,10 +1,7 @@
 ﻿using CEF.matrixImpl;
 using CEF.BarrElement;
 using CEF.LinearAnalysis;
-using System;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
-using System.Security.Cryptography.Xml;
 
 namespace CEF.LinearAnalysisPlusPdelta;
 internal class LinearAnalPlusPdelta : LinearAnal
@@ -46,9 +43,7 @@ internal class LinearAnalPlusPdelta : LinearAnal
     double[,] trans = new double[12,12]; 
     internal void getKgUpdate(int Case, double F) 
     {
-        // var nodos = m_mDB.nodes;
-        // var reacciones = m_mDB.nodalReactions;
-        // var desplazamientos = m_mDB.nodalDisplacements;
+
         int[] index = new int[12];
         int row;
         int col;

@@ -1,6 +1,4 @@
-﻿using CEF.Dictionary;
-using System.Diagnostics.Metrics;
-using System.Text;
+﻿using System.Text;
 namespace CEF;
 public class ModelDB
 {
@@ -57,6 +55,55 @@ public class ModelDB
     public DtaTable<areaSection> areaSections ;       
     public DtaTable<areaInternalForce> areaInternalForces ;       
    
+
+//Indexes
+    private  Dictionary<int,Dictionary<int,List<barDistrLoad>>> barDistrLoadsIndx = [];
+    private  Dictionary<int,Dictionary<int,List<barPunctLoad>>> barPunctLoadsIndx = [];
+
+
+//Setup Index functions
+//This Indexing Dicts will not be cloned, requieres call setUp...
+ private  bool flagDics = false;
+ public  void resetFlagIndexDics(){flagDics = false;}
+    internal  void setUpBarLoadIndexes(ModelDB model)
+    {
+        if (flagDics) return;
+            barDistrLoadsIndx = [];
+            barPunctLoadsIndx = [];
+
+        foreach (var c in model.barDistrLoads)
+        {
+            if (!barDistrLoadsIndx.TryGetValue(c.BarID, out var byLoadCase))
+                barDistrLoadsIndx[c.BarID] = byLoadCase = new Dictionary<int, List<barDistrLoad>>();
+            if (!byLoadCase.TryGetValue(c.Case, out var list))
+                byLoadCase[c.Case] = list = new List<barDistrLoad>();
+            list.Add(c);
+        }
+        foreach (var c in model.barPunctLoads)
+        {
+            if (!barPunctLoadsIndx.TryGetValue(c.BarID, out var byLoadCase))
+                barPunctLoadsIndx[c.BarID] = byLoadCase = new Dictionary<int, List<barPunctLoad>>();
+            if (!byLoadCase.TryGetValue(c.Case, out var list))
+                byLoadCase[c.Case] = list = new List<barPunctLoad>();
+            list.Add(c);
+        }
+
+        flagDics = true;
+    }
+
+
+    public  bool  getBarDistrLoadList(int BarID, int currLoadCaseId, out List<barDistrLoad> cargas){
+    cargas = null;
+      return barDistrLoadsIndx.TryGetValue(BarID, out var byCase) &&
+        byCase.TryGetValue(currLoadCaseId, out  cargas);
+    }
+    public  bool getBarPunctLoadList(int BarID, int currLoadCaseId, out List<barPunctLoad> cargas){
+    cargas = null;
+      return barPunctLoadsIndx.TryGetValue(BarID, out var byCase) &&
+        byCase.TryGetValue(currLoadCaseId, out  cargas);
+    }
+
+//--
     public int getParamValue(string varName)
     {
         foreach (var reg in this.programParams)
@@ -359,9 +406,9 @@ public class barDistrLoad : IHasID
     public int Type;
     public double l1;
     public double l2;
-    public double Fx;
-    public double Fy;
-    public double Fz;
+    public double Flx;//Force length distr
+    public double Fly;
+    public double Flz;
 
 }
 public class barPunctLoad : IHasID
@@ -470,6 +517,7 @@ public class areaLoad : IHasID
     public double n3;
     //Local axes 1
     public double Fn;//Force/unit 
+    public double Fa1;//Force area---
     
 
 }

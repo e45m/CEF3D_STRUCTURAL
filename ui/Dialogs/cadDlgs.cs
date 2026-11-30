@@ -1,5 +1,3 @@
-using System;
-
 namespace CEF;
 
 // Input dialogs of the CAD tools in MainWindow (offsets, rotation, replication, division).

@@ -1,7 +1,3 @@
-using System.Drawing;
-using System.IO;
-using System.Windows.Forms;
-
 namespace CEF;
 
 // Shared look and small control factories for the data dialogs

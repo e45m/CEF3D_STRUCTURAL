@@ -1,5 +1,4 @@
-﻿using System;
-namespace CEF;
+﻿namespace CEF;
 public class LicenceNotice:Form
 {
 const string stdText = @"Se concede el uso de este programa bajo los términos de la licencia MIT.

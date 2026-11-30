@@ -1,5 +1,4 @@
-﻿using System;
-namespace CEF;
+﻿namespace CEF;
 public  class setNodDipla : Form
 {
     #region UI

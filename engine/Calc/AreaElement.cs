@@ -1,9 +1,4 @@
-﻿using System.IO.Compression;
-
-using CEF.Dictionary;
-
-namespace CEF.AreaElement;
-
+﻿namespace CEF.AreaElement;
 
 internal class areaElement
 {

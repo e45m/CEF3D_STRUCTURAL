@@ -1,6 +1,4 @@
-﻿using System;
-using System.Data;
-namespace CEF;
+﻿namespace CEF;
 public  class defineLoadCase:Form
 {
 

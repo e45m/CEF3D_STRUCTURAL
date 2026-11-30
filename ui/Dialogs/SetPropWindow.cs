@@ -1,7 +1,4 @@
-﻿using System.ComponentModel;
-using System.Runtime.Serialization;
-
-namespace CEF;
+﻿namespace CEF;
 public partial class SetPropWindow 
 {
     private System.Windows.Forms.PropertyGrid pGrid;

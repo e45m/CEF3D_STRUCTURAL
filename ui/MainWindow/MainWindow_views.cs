@@ -1,7 +1,3 @@
-using CEF.matrixImpl;
-using System.Windows.Forms;
-using static CEF.modelView;
-using static System.Math;
 namespace CEF;
 public partial class MainWindow
 {

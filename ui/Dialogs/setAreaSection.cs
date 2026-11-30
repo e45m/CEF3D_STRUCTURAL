@@ -1,8 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Windows.Forms;
-
-namespace CEF;
+﻿namespace CEF;
 
 public class setAreaSection : Form
 {

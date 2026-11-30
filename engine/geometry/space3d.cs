@@ -1,11 +1,5 @@
 ﻿using System.Numerics;
-using System.Drawing;
-using static CEF.ModelDB;
-
-
-
 using static System.Math;
-using System.Security.AccessControl;
 namespace CEF;
 
 using Line3 = barGeom;

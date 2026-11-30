@@ -1,5 +1,4 @@
-﻿using System;
-namespace CEF;
+﻿namespace CEF;
 public class setCurrentLoadCase : Form
 {
     #region UI

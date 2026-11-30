@@ -1,40 +1,9 @@
 ﻿using System.Diagnostics;
-using System.IO.Compression;
-using CEF.Dictionary;
-
 namespace CEF.BarrElement;
 internal static class barrElement
 {
 
-    const int elemDim = 12;
-    
-
-    private static Dictionary<int,Dictionary<int,List<barDistrLoad>>> barDistrLoadsIndx = [];
-    private static Dictionary<int,Dictionary<int,List<barPunctLoad>>> barPunctoadsIndx = [];
-  
-    private static bool flagDics = false;
-    internal static void setUpLoadIndexes(ModelDB model)
-    {
-        if (flagDics) return;
-        foreach (var c in model.barDistrLoads)
-        {
-            if (!barDistrLoadsIndx.TryGetValue(c.BarID, out var byLoadCase))
-                barDistrLoadsIndx[c.BarID] = byLoadCase = new Dictionary<int, List<barDistrLoad>>();
-            if (!byLoadCase.TryGetValue(c.Case, out var list))
-                byLoadCase[c.Case] = list = new List<barDistrLoad>();
-            list.Add(c);
-        }
-        foreach (var c in model.barPunctLoads)
-        {
-            if (!barPunctoadsIndx.TryGetValue(c.BarID, out var byLoadCase))
-                barPunctoadsIndx[c.BarID] = byLoadCase = new Dictionary<int, List<barPunctLoad>>();
-            if (!byLoadCase.TryGetValue(c.Case, out var list))
-                byLoadCase[c.Case] = list = new List<barPunctLoad>();
-            list.Add(c);
-        }
-
-        flagDics = true;
-    }
+    const int elemDim = 12;      
    
     internal static void getTransMatrix(Bar barra,  double[,] trans, ModelDB m_mBD)
     {        
@@ -222,8 +191,8 @@ internal static class barrElement
         var deltaz = nodeJ.Z - nodeI.Z;
         var L = Math.Sqrt(deltax * deltax + deltay * deltay + deltaz * deltaz);
         barrElement.getTransMatrix(mBar,  trans,m_mBD);
-        if (barDistrLoadsIndx.TryGetValue(mBar.ID, out var byCase) &&
-    byCase.TryGetValue(currLoadCaseId, out var cargas))
+
+    if(m_mBD.getBarDistrLoadList(mBar.ID, currLoadCaseId, out var cargas))
 {
     // 3-point Gauss rule on [-1, 1]
     double[] gaussPoints = { -Math.Sqrt(0.6), 0.0, Math.Sqrt(0.6) };
@@ -237,8 +206,8 @@ internal static class barrElement
 
         // Load intensities at both ends of the loaded segment
         // TODO: replace with load.Fx1, load.Fx2, etc. when the rest of the project is adjusted
-        double[] f1 = { load.Fx, load.Fy, load.Fz };
-        double[] f2 = { load.Fx, load.Fy, load.Fz };
+        double[] f1 = { load.Flx, load.Fly, load.Flz };
+        double[] f2 = { load.Flx, load.Fly, load.Flz };
 
         if (load.Type == 0) // 0 = Global -> convert to local (Tt * F)
         {
@@ -314,8 +283,8 @@ internal static class barrElement
                 loadVect[k] += trans[k, j] * elemLocLoadVect[j]; // T * F
     }
 }
-       if (barPunctoadsIndx.TryGetValue(mBar.ID, out var porCaso2) &&
-    porCaso2.TryGetValue(currLoadCaseId, out var loads))
+
+    if(m_mBD.getBarPunctLoadList(mBar.ID, currLoadCaseId, out var loads))
 {
     foreach (var load in loads)
     {

@@ -448,16 +448,16 @@ namespace CEF.datamgr
                         switch (dir)
                         {
                             case "X":
-                                s.Fx = Uc.forceFromUserUnits(value);
+                                s.Flx = Uc.forceFromUserUnits(value);
                                 break;
                             case "Y":
-                                s.Fy = Uc.forceFromUserUnits(value);
+                                s.Fly = Uc.forceFromUserUnits(value);
                                 break;
                             case "Z":
-                                s.Fz = Uc.forceFromUserUnits(value);
+                                s.Flz = Uc.forceFromUserUnits(value);
                                 break;
                             case "Gravity":
-                                s.Fz = -Uc.forceFromUserUnits(value);
+                                s.Flz = -Uc.forceFromUserUnits(value);
                                 break;
                         }
                         break;

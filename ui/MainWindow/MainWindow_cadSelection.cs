@@ -1,6 +1,3 @@
-using static CEF.modelView;
-using static CEF.viewFrame;
-
 namespace CEF;
 
 // Selection helpers and select/clear handlers.

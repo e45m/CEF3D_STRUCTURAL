@@ -1,10 +1,7 @@
 ﻿using CEF.matrixImpl;
 using CEF.BarrElement;
 using CEF.AreaElement;
-using CEF.LUSolver;
 using CEF.MFC;
-using System.Diagnostics;
-using System.Runtime;
 using Mtrx = CEF.matrixImpl.BandedMatrix;
 namespace CEF.LinearAnalysis;
 internal class LinearAnal
@@ -35,6 +32,8 @@ internal class LinearAnal
         AnalysisDone = false;
         ModelConformed = false;
         constructSystem();
+        m_mDB.resetFlagIndexDics();
+       
     }
     private CalcState setUPKMem()
     {
@@ -475,7 +474,7 @@ internal class LinearAnal
         Array.Fill(d, 0);
         Array.Fill(p, 0);
         Array.Fill(Q, 0);
-        barrElement.setUpLoadIndexes(m_mDB);
+       m_mDB.setUpBarLoadIndexes(m_mDB);
         constructLoadVector();
         if (m_mDB.nodalConstraints.Count is 0)
         {

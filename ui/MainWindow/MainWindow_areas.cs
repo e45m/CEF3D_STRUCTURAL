@@ -1,6 +1,3 @@
-using static CEF.modelView;
-using static CEF.viewFrame;
-
 namespace CEF;
 
 // Area handlers. Real ones call AreaCadTools; the rest are TODO placeholders

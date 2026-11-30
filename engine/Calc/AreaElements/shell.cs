@@ -1,7 +1,4 @@
-﻿using System.IO.Compression;
-
-using CEF.Dictionary;
-
+﻿
 namespace CEF.AreaElement;
 //Mindlin-Reissner-Q4-MITC4
 internal static class Shell

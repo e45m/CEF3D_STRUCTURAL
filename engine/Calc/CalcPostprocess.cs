@@ -230,8 +230,8 @@ internal static class PostPorcess{
         {
             var l = dl[i];
             da[i] = l.l1 * L; db[i] = l.l2 * L;
-            if (l.Type == 1) { df[i] = new[] { l.Fx, l.Fy, l.Fz }; dm[i] = new[] { 0d, 0d, 0d}; }//Mi is allways 0
-            else { df[i] = GlobVecToLoc(l.Fx, l.Fy, l.Fz); dm[i] = dm[i] = new[] { 0d, 0d, 0d}; }
+            if (l.Type == 1) { df[i] = new[] { l.Flx, l.Fly, l.Flz }; dm[i] = new[] { 0d, 0d, 0d}; }//Mi is allways 0
+            else { df[i] = GlobVecToLoc(l.Flx, l.Fly, l.Flz); dm[i] = dm[i] = new[] { 0d, 0d, 0d}; }
         }
         var px = new double[npl];
         var pf = new double[npl][]; var pm = new double[npl][];

@@ -1,7 +1,3 @@
-using System;
-using System.Drawing;
-using System.Windows.Forms;
-
 //TODO: Debug. why navigate fais when new material is adde an restarts the dlag solve it?
 
 namespace CEF;

@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-
-namespace CEF;
+﻿namespace CEF;
 public class AppDB 
 {
     public DtaTable<Material> libMaterials;

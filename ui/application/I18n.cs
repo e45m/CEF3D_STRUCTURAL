@@ -1,5 +1,4 @@
 ﻿using System.Collections.Frozen;
-using Microsoft.VisualBasic.ApplicationServices;
 
 namespace CEF;
 

@@ -1,6 +1,3 @@
-using System;
-using System.ComponentModel;
-using static CEF.ModelDB;
 namespace CEF;
 public partial class viewFrame
 {
@@ -545,7 +542,7 @@ public partial class viewFrame
             var mqbp = Engine.getModel().barPunctLoads.Where(l => l.Case == casoActivo).ToList();
             var mqp = Engine.getModel().nodalLoads.Where(l => l.Case == casoActivo).ToList();
             if(mq.Count>0){
-            MaxQ1 = mq.Max( l => Math.Max(Math.Abs(l.Fy), Math.Max(Math.Abs(l.Fx), Math.Abs(l.Fz))));
+            MaxQ1 = mq.Max( l => Math.Max(Math.Abs(l.Fly), Math.Max(Math.Abs(l.Flx), Math.Abs(l.Flz))));
                 }
             if (mqp.Count > 0)
             {

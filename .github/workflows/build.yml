@@ -91,16 +91,17 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore CEF.csproj -r win-x64
+        run: dotnet restore CEF.csproj --runtime win-x64
 
       - name: Publish Windows x64
         run: >
           dotnet publish CEF.csproj
           --configuration Release
+          --framework net10.0-windows
           --runtime win-x64
           --self-contained true
           --output ./publish
-          --no-restore
+          /p:PublishSingleFile=false
 
       - name: Verify executable
         shell: pwsh

@@ -1,0 +1,166 @@
+
+name: CEF3D STRUCTURAL - Build and Weekly Release
+
+on:
+  push:
+    branches:
+      - main
+      - CteDesing
+
+  pull_request:
+    branches:
+      - main
+      - CteDesing
+
+  schedule:
+    - cron: '17 12 * * 1'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+
+  # ==========================================
+  # 1. DETECTAR CAMBIOS SEMANALES
+  # ==========================================
+  check_changes:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      branch: ${{ steps.check.outputs.branch }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check commits in both branches
+        id: check
+        shell: bash
+        run: |
+          git fetch origin main CteDesing
+
+          MAIN=$(git log -1 --since="7 days ago" --format="%H" origin/main)
+          DESIGN=$(git log -1 --since="7 days ago" --format="%H" origin/CteDesing)
+
+          if [ -n "$MAIN" ] && [ -n "$DESIGN" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "branch=main" >> "$GITHUB_OUTPUT"
+
+          elif [ -n "$MAIN" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "branch=main" >> "$GITHUB_OUTPUT"
+
+          elif [ -n "$DESIGN" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "branch=CteDesing" >> "$GITHUB_OUTPUT"
+
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "branch=none" >> "$GITHUB_OUTPUT"
+          fi
+
+  # ==========================================
+  # 2. COMPILAR APLICACIÓN
+  # ==========================================
+  build:
+    needs: check_changes
+
+    if: >-
+      always() &&
+      (github.event_name != 'schedule' ||
+      needs.check_changes.outputs.changed == 'true') &&
+      !cancelled()
+
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && needs.check_changes.outputs.branch || github.ref }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore CEF.csproj -r win-x64
+
+      - name: Publish Windows x64
+        run: >
+          dotnet publish CEF.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output ./publish
+          --no-restore
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "./publish" -Filter "*.exe"
+
+          if (!$exe) {
+            throw "ERROR: Executable not found."
+          }
+
+          Write-Host "Build completed successfully."
+
+      - name: Upload application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CEF3D-STRUCTURAL-Windows-x64
+          path: publish/
+          if-no-files-found: error
+          retention-days: 30
+
+  # ==========================================
+  # 3. CREAR RELEASE SEMANAL
+  # ==========================================
+  release:
+    needs: [check_changes, build]
+
+    if: >-
+      github.event_name == 'schedule' &&
+      needs.check_changes.outputs.changed == 'true' &&
+      needs.build.result == 'success'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download application
+        uses: actions/download-artifact@v4
+        with:
+          name: CEF3D-STRUCTURAL-Windows-x64
+          path: publish/
+
+      - name: Generate release version
+        id: meta
+        run: |
+          echo "date=$(date -u +'%Y.%m.%d')" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: weekly-${{ steps.meta.outputs.date }}
+          name: CEF3D STRUCTURAL ${{ steps.meta.outputs.date }}
+          body: |
+            # CEF3D STRUCTURAL
+
+            Weekly automated release.
+
+            - Platform: Windows x64
+            - Configuration: Release
+            - Runtime: Self-contained
+            - Source branch: ${{ needs.check_changes.outputs.branch }}
+
+          files: publish/**
+          generate_release_notes: true
+          fail_on_unmatched_files: true

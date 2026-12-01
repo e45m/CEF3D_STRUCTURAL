@@ -1,0 +1,69 @@
+
+name: CEF3D STRUCTURAL - Windows Build
+
+on:
+  push:
+    branches:
+      - main
+      - CteDesing
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows Forms x64
+    runs-on: windows-latest
+
+    steps:
+      # Descargar el repositorio
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Instalar .NET 10
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # Restaurar dependencias
+      - name: Restore dependencies
+        run: dotnet restore CEF.csproj
+
+      # Compilar en Release
+      - name: Build application
+        run: dotnet build CEF.csproj --configuration Release --no-restore
+
+      # Publicar aplicación para Windows x64
+      - name: Publish Windows x64
+        run: >
+          dotnet publish CEF.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output ./publish
+          --no-restore
+          /p:PublishSingleFile=false
+
+      # Comprobar que se generó el ejecutable
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          if (!(Test-Path "./publish/CEF.exe")) {
+            throw "ERROR: CEF.exe was not generated."
+          }
+          Write-Host "Build completed successfully."
+          Get-ChildItem ./publish
+
+      # Subir los archivos compilados
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: CEF3D-STRUCTURAL-Windows-x64
+          path: publish/
+          if-no-files-found: error
+          retention-days: 30

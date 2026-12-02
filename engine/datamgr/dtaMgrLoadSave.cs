@@ -82,6 +82,12 @@ internal static class DataMagrIO
          W("areas",
             mdb.areas.Select(x =>
                 $"ID={x.ID}\tlabel={x.label}\tSectionID={x.SectionID}\tSectionName={x.SectionName}\tNode1={x.Node1}\tNode2={x.Node2}\tNode3={x.Node3}\tNode4={x.Node4}"));
+        W("designBars",
+            mdb.designBars.Select(x =>
+                $"ID={x.ID}\tBarID={x.BarID}\tKind={x.Kind}\tCover={x.Cover}\tFy={x.Fy}\tStirrupIdx={x.StirrupIdx}\tLongIdx={x.LongIdx}\tDuctility={x.Ductility}\tSupportW={x.SupportW}\tK={x.K}"));
+        W("designFootings",
+            mdb.designFootings.Select(x =>
+                $"ID={x.ID}\tNodeID={x.NodeID}\tB={x.B}\tL={x.L}\tH={x.H}\tQa={x.Qa}\tCover={x.Cover}\tFy={x.Fy}\tColX={x.ColX}\tColY={x.ColY}\tServiceCombo={x.ServiceCombo}\tBarIdx={x.BarIdx}"));
 
 
         return sw.ToString();
@@ -195,8 +201,69 @@ internal static class DataMagrIO
                 case "areas":
                     areas(line);
                     break;
+                case "designBars":
+                    designBars(line);
+                    break;
+                case "designFootings":
+                    designFootings(line);
+                    break;
             }
         }
+    }
+
+    static void designBars(string linea)
+    {
+        var reg = new designBar() { Cover = 0.04, Fy = 420, StirrupIdx = 0, LongIdx = -1, Ductility = 0, SupportW = 0.4, K = 1.0 };
+        var l = linea.Split("\t");
+        foreach (var x in l)
+        {
+            if (string.IsNullOrWhiteSpace(x)) continue;
+            var l1 = x.Split('=', 2);
+            string varName = l1[0];
+            string value = l1.Length > 1 ? l1[1] : "";
+            switch (varName)
+            {
+                case "ID": reg.ID = int.Parse(value); break;
+                case "BarID": reg.BarID = int.Parse(value); break;
+                case "Kind": reg.Kind = int.Parse(value); break;
+                case "Cover": reg.Cover = double.Parse(value); break;
+                case "Fy": reg.Fy = double.Parse(value); break;
+                case "StirrupIdx": reg.StirrupIdx = int.Parse(value); break;
+                case "LongIdx": reg.LongIdx = int.Parse(value); break;
+                case "Ductility": reg.Ductility = int.Parse(value); break;
+                case "SupportW": reg.SupportW = double.Parse(value); break;
+                case "K": reg.K = double.Parse(value); break;
+            }
+        }
+        mdb.designBars.Add(reg);
+    }
+    static void designFootings(string linea)
+    {
+        var reg = new designFooting() { Qa = 150, Cover = 0.075, Fy = 420, ColX = 0.4, ColY = 0.4, ServiceCombo = "", BarIdx = -1 };
+        var l = linea.Split("\t");
+        foreach (var x in l)
+        {
+            if (string.IsNullOrWhiteSpace(x)) continue;
+            var l1 = x.Split('=', 2);
+            string varName = l1[0];
+            string value = l1.Length > 1 ? l1[1] : "";
+            switch (varName)
+            {
+                case "ID": reg.ID = int.Parse(value); break;
+                case "NodeID": reg.NodeID = int.Parse(value); break;
+                case "B": reg.B = double.Parse(value); break;
+                case "L": reg.L = double.Parse(value); break;
+                case "H": reg.H = double.Parse(value); break;
+                case "Qa": reg.Qa = double.Parse(value); break;
+                case "Cover": reg.Cover = double.Parse(value); break;
+                case "Fy": reg.Fy = double.Parse(value); break;
+                case "ColX": reg.ColX = double.Parse(value); break;
+                case "ColY": reg.ColY = double.Parse(value); break;
+                case "ServiceCombo": reg.ServiceCombo = value; break;
+                case "BarIdx": reg.BarIdx = int.Parse(value); break;
+            }
+        }
+        mdb.designFootings.Add(reg);
     }
     static void programParams(string linea)
     {

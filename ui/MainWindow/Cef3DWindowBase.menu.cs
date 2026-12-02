@@ -44,7 +44,7 @@ public partial class Cef3DWindowBase
         MainMenuCEF.Items.AddRange(new ToolStripItem[]
         {
             buildFileMenu(), buildViewMenu(), buildEditMenu(), buildSelectMenu(), buildDrawMenu(),
-            buildModelMenu(), buildAnalysisMenu(), mnuResults, buildWindowsMenu(), buildHelpMenu()
+            buildModelMenu(), buildAnalysisMenu(), mnuResults, buildDesignMenu(), buildWindowsMenu(), buildHelpMenu()
         });
     }
 
@@ -147,6 +147,46 @@ public partial class Cef3DWindowBase
         menuItem(I18n.LinearElasticAnalysis, mw.runLinearAnalysis,Keys.F5),
         menuItem(I18n.LinearAnalysisWithPd, mw.runLinearPDAnalysis, Keys.Shift|Keys.F5),
         menuItem(I18n.Options, mw.analysisOptionsDlg));
+
+    // ---- Concrete design (beams, columns, footings, detailing) ----
+    static ToolStripMenuItem tagged(string text, EventHandler onClick, object tag)
+    {
+        var m = menuItem(text, onClick);
+        m.Tag = tag;
+        return m;
+    }
+
+    ToolStripMenuItem buildDesignMenu()
+    {
+        var codeMenu = submenu(DT.T("Design code", "Norma de diseño"),
+            tagged("NSR-10", mw.designSetCode, 0),
+            tagged("ACI 318-19", mw.designSetCode, 1),
+            new ToolStripSeparator(),
+            tagged(DT.T("Positive bending moment = tension at the bottom", "Momento flector positivo = tracción inferior"), mw.designToggleFlag, RcParams.MomentPositiveBottom),
+            tagged(DT.T("Positive axial force = tension", "Fuerza axial positiva = tracción"), mw.designToggleFlag, RcParams.AxialTensionPositive));
+        codeMenu.DropDownOpening += (s, e) =>
+        {
+            var mdl = Engine.getModel();
+            if (mdl == null) return;
+            int cv = mdl.getParamValue(RcParams.Code);
+            ((ToolStripMenuItem)codeMenu.DropDownItems[0]).Checked = cv != 1;
+            ((ToolStripMenuItem)codeMenu.DropDownItems[1]).Checked = cv == 1;
+            ((ToolStripMenuItem)codeMenu.DropDownItems[3]).Checked = mdl.getParamValue(RcParams.MomentPositiveBottom) != 0;
+            ((ToolStripMenuItem)codeMenu.DropDownItems[4]).Checked = mdl.getParamValue(RcParams.AxialTensionPositive) != 0;
+        };
+        mnuDesignRun = menuItem(DT.T("Run design...", "Ejecutar diseño..."), mw.designRunDlg, Keys.F6);
+        mnuDesignRun.Enabled = false;
+        var m = submenu(DT.T("Design", "Diseño"),
+            editOnly(codeMenu, "DesignCode"),
+            new ToolStripSeparator(),
+            editOnly(menuItem(DT.T("Assign beams / columns to selected bars...", "Asignar vigas / columnas a barras seleccionadas..."), mw.designAssignBarsDlg), "DesignAssignBars"),
+            editOnly(menuItem(DT.T("Assign footings to selected nodes...", "Asignar zapatas a nodos seleccionados..."), mw.designAssignFootingsDlg), "DesignAssignFootings"),
+            editOnly(menuItem(DT.T("Remove assignments from selection", "Quitar asignaciones de la selección"), mw.designClearAssign), "DesignClearAssign"),
+            new ToolStripSeparator(),
+            mnuDesignRun);
+        m.Name = "Design";
+        return m;
+    }
 
     ToolStripMenuItem buildResultsMenu()
     {

@@ -30,6 +30,8 @@ public class ModelDB
         areas= [];
         areaSections = [];
         areaInternalForces = [];
+        designBars = [];
+        designFootings = [];
 
     }
     public DtaTable<programParam> programParams;    
@@ -54,6 +56,8 @@ public class ModelDB
     public DtaTable<Area> areas ;       
     public DtaTable<areaSection> areaSections ;       
     public DtaTable<areaInternalForce> areaInternalForces ;       
+    public DtaTable<designBar> designBars ;          // concrete design assignments (beams/columns)
+    public DtaTable<designFooting> designFootings ; // isolated footings under supports
    
 
 //Indexes

@@ -19,6 +19,7 @@ public partial class Cef3DWindowBase : Form
     // Menus and buttons that only work while the model is editable (not calculated)
     readonly List<ToolStripItem> editOnlyItems = [];
     internal ToolStripMenuItem mnuResults;
+    internal ToolStripMenuItem mnuDesignRun;   // concrete design: enabled only when the model is calculated
 
     public Cef3DWindowBase()
     {
@@ -50,6 +51,8 @@ public partial class Cef3DWindowBase : Form
             it.Enabled = editable;
         if (mnuResults != null)
             mnuResults.Enabled = !editable;
+        if (mnuDesignRun != null)
+            mnuDesignRun.Enabled = !editable;
     }
 
     internal void otherControlsSetUp()

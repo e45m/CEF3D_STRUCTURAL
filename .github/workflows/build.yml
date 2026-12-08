@@ -5,12 +5,12 @@ on:
   push:
     branches:
       - main
-      - CteDesing
+    
 
   pull_request:
     branches:
       - main
-      - CteDesing
+      
 
   schedule:
     - cron: '17 12 * * 1'
@@ -31,9 +31,9 @@ jobs:
 
     outputs:
       main_changed: ${{ steps.check.outputs.main_changed }}
-      ctedesign_changed: ${{ steps.check.outputs.ctedesign_changed }}
+     
       main_sha: ${{ steps.check.outputs.main_sha }}
-      ctedesign_sha: ${{ steps.check.outputs.ctedesign_sha }}
+      
 
     steps:
       - name: Checkout repository
@@ -46,14 +46,13 @@ jobs:
         shell: bash
         run: |
           git fetch origin \
-            '+refs/heads/main:refs/remotes/origin/main' \
-            '+refs/heads/CteDesing:refs/remotes/origin/CteDesing'
+            '+refs/heads/main:refs/remotes/origin/main' 
 
           MAIN_SHA=$(git rev-parse origin/main)
-          DESIGN_SHA=$(git rev-parse origin/CteDesing)
+         
 
           echo "main_sha=$MAIN_SHA" >> "$GITHUB_OUTPUT"
-          echo "ctedesign_sha=$DESIGN_SHA" >> "$GITHUB_OUTPUT"
+         
 
           if [ -n "$(git log -1 --since='7 days ago' --format='%H' origin/main)" ]; then
             echo "main_changed=true" >> "$GITHUB_OUTPUT"
@@ -61,11 +60,7 @@ jobs:
             echo "main_changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-          if [ -n "$(git log -1 --since='7 days ago' --format='%H' origin/CteDesing)" ]; then
-            echo "ctedesign_changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ctedesign_changed=false" >> "$GITHUB_OUTPUT"
-          fi
+
 
   # ==========================================
   # 2. BUILD MAIN
@@ -133,72 +128,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # ==========================================
-  # 3. BUILD CTEDESING
-  # ==========================================
-  build_ctedesign:
-    needs: check_changes
-
-    if: >-
-      always() &&
-      !cancelled() &&
-      (
-        (github.event_name == 'schedule' &&
-        needs.check_changes.outputs.ctedesign_changed == 'true') ||
-        (github.event_name == 'push' &&
-        github.ref == 'refs/heads/CteDesing') ||
-        (github.event_name == 'pull_request' &&
-        github.base_ref == 'CteDesing') ||
-        (github.event_name == 'workflow_dispatch' &&
-        github.ref == 'refs/heads/CteDesing')
-      )
-
-    runs-on: windows-latest
-
-    steps:
-      - name: Checkout CTEDESING
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'schedule' && needs.check_changes.outputs.ctedesign_sha || github.sha }}
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10.0.x
-
-      - name: Publish CTEDESING
-        run: >
-          dotnet publish CEF.csproj
-          --configuration Release
-          --self-contained true
-          --output ./publish
-          /p:PublishSingleFile=false
-
-      - name: Verify executable
-        shell: pwsh
-        run: |
-          $exe = Get-ChildItem "./publish" -Filter "*.exe" -File
-
-          if (!$exe) {
-            throw "CTEDESING executable not found."
-          }
-
-      - name: Create CTEDESING ZIP
-        shell: pwsh
-        run: |
-          Compress-Archive `
-            -Path "./publish/*" `
-            -DestinationPath "./CEF3D-STRUCTURAL-CTEDESING-Windows-x64.zip" `
-            -Force
-
-      - name: Upload CTEDESING artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-ctedesign
-          path: CEF3D-STRUCTURAL-CTEDESING-Windows-x64.zip
-          if-no-files-found: error
-          retention-days: 7
-
+ 
   # ==========================================
   # 4. RELEASE MAIN
   # ==========================================
@@ -245,50 +175,5 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           token: ${{ secrets.GITHUB_TOKEN }}
-
-  # ==========================================
-  # 5. RELEASE CTEDESING
-  # ==========================================
-  release_ctedesign:
-    needs: [check_changes, build_ctedesign]
-
-    if: >-
-      github.event_name == 'schedule' &&
-      needs.check_changes.outputs.ctedesign_changed == 'true' &&
-      needs.build_ctedesign.result == 'success'
-
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Download CTEDESING ZIP
-        uses: actions/download-artifact@v4
-        with:
-          name: release-ctedesign
-          path: release-assets
-
-      - name: Generate version
-        id: version
-        run: |
-          echo "date=$(date -u +'%Y.%m.%d')" >> "$GITHUB_OUTPUT"
-
-      - name: Create CTEDESING GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: weekly-ctedesing-${{ steps.version.outputs.date }}
-          target_commitish: ${{ needs.check_changes.outputs.ctedesign_sha }}
-          name: CEF3D STRUCTURAL - CTEDESING - ${{ steps.version.outputs.date }}
-          body: |
-            # CEF3D STRUCTURAL - CTEDESING
-
-            Weekly automated release.
-
-            Branch: CteDesing
-            Platform: Windows x64
-            Framework: .NET 10
-            Configuration: Release
-            Runtime: Self-contained
-
-          files: release-assets/CEF3D-STRUCTURAL-CTEDESING-Windows-x64.zip
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          token: ${{ secrets.GITHUB_TOKEN }}
+ 
+  

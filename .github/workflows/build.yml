@@ -1,0 +1,179 @@
+
+name: CEF3D STRUCTURAL - Weekly Releases
+
+on:
+  push:
+    branches:
+      - main
+    
+
+  pull_request:
+    branches:
+      - main
+      
+
+  schedule:
+    - cron: '17 12 * * 1'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+
+  # ==========================================
+  # 1. DETECTAR CAMBIOS EN LAS DOS RAMAS
+  # ==========================================
+  check_changes:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+
+    outputs:
+      main_changed: ${{ steps.check.outputs.main_changed }}
+     
+      main_sha: ${{ steps.check.outputs.main_sha }}
+      
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check weekly commits
+        id: check
+        shell: bash
+        run: |
+          git fetch origin \
+            '+refs/heads/main:refs/remotes/origin/main' 
+
+          MAIN_SHA=$(git rev-parse origin/main)
+         
+
+          echo "main_sha=$MAIN_SHA" >> "$GITHUB_OUTPUT"
+         
+
+          if [ -n "$(git log -1 --since='7 days ago' --format='%H' origin/main)" ]; then
+            echo "main_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "main_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+
+
+  # ==========================================
+  # 2. BUILD MAIN
+  # ==========================================
+  build_main:
+    needs: check_changes
+
+    if: >-
+      always() &&
+      !cancelled() &&
+      (
+        (github.event_name == 'schedule' &&
+        needs.check_changes.outputs.main_changed == 'true') ||
+        (github.event_name == 'push' &&
+        github.ref == 'refs/heads/main') ||
+        (github.event_name == 'pull_request' &&
+        github.base_ref == 'main') ||
+        (github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/main')
+      )
+
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout MAIN
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && needs.check_changes.outputs.main_sha || github.sha }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish MAIN
+        run: >
+          dotnet publish CEF.csproj
+          --configuration Release
+          --self-contained true
+          --output ./publish
+          /p:PublishSingleFile=false
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "./publish" -Filter "*.exe" -File
+
+          if (!$exe) {
+            throw "MAIN executable not found."
+          }
+
+      - name: Create MAIN ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive `
+            -Path "./publish/*" `
+            -DestinationPath "./CEF3D-STRUCTURAL-MAIN-Windows-x64.zip" `
+            -Force
+
+      - name: Upload MAIN artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-main
+          path: CEF3D-STRUCTURAL-MAIN-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 7
+
+ 
+  # ==========================================
+  # 4. RELEASE MAIN
+  # ==========================================
+  release_main:
+    needs: [check_changes, build_main]
+
+    if: >-
+      github.event_name == 'schedule' &&
+      needs.check_changes.outputs.main_changed == 'true' &&
+      needs.build_main.result == 'success'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download MAIN ZIP
+        uses: actions/download-artifact@v4
+        with:
+          name: release-main
+          path: release-assets
+
+      - name: Generate version
+        id: version
+        run: |
+          echo "date=$(date -u +'%Y.%m.%d')" >> "$GITHUB_OUTPUT"
+
+      - name: Create MAIN GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: weekly-main-${{ steps.version.outputs.date }}
+          target_commitish: ${{ needs.check_changes.outputs.main_sha }}
+          name: CEF3D STRUCTURAL - MAIN - ${{ steps.version.outputs.date }}
+          body: |
+            # CEF3D STRUCTURAL - MAIN
+
+            Weekly automated release.
+
+            Branch: main
+            Platform: Windows x64
+            Framework: .NET 10
+            Configuration: Release
+            Runtime: Self-contained
+
+          files: release-assets/CEF3D-STRUCTURAL-MAIN-Windows-x64.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+ 
+  

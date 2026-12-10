@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 public class defineAreaSection : Form
 {
@@ -32,20 +32,20 @@ public class defineAreaSection : Form
     private void InitializeComponent()
     {
         dlgStyle.applyForm(this);
-        Text = I18n.sections;
+        Text = I18n.T("Sections");
 
         // --- Action bar
         var bar = dlgStyle.actionBar();
 
-        btCreate = dlgStyle.button(I18n.New, 10, 8, 110);
-        btEdit = dlgStyle.button(I18n.Edit, 130, 8, 110);
+        btCreate = dlgStyle.button(I18n.T("New"), 10, 8, 110);
+        btEdit = dlgStyle.button(I18n.T("Edit"), 130, 8, 110);
 
-        btPrev = dlgStyle.button(I18n.leftArrow, 10, 44, 40);
-        btNext = dlgStyle.button(I18n.rightArrow, 55, 44, 40);
+        btPrev = dlgStyle.button(I18n.T("<"), 10, 44, 40);
+        btNext = dlgStyle.button(I18n.T(">"), 55, 44, 40);
         lblIndex = new Label { Left = 105, Top = 49, Width = 120 };
 
-        btSave = dlgStyle.button(I18n.Save, 250, 44, 100, true);
-        btCancel = dlgStyle.button(I18n.DlgCancelText, 360, 44, 100);
+        btSave = dlgStyle.button(I18n.T("Save"), 250, 44, 100, true);
+        btCancel = dlgStyle.button(I18n.T("Cancel"), 360, 44, 100);
         btSave.Visible = false;
         btCancel.Visible = false;
 
@@ -53,14 +53,14 @@ public class defineAreaSection : Form
 
         // --- Properties group
         int top = dlgStyle.BarHeight + 8;
-        var gb = dlgStyle.group(I18n.sections, 10, top, 480, 170);
+        var gb = dlgStyle.group(I18n.T("Sections"), 10, top, 480, 170);
 
        
-        txtNombre = dlgStyle.field(gb, I18n.Name, 10, 52, 95, 355);
-        cbKind = dlgStyle.combo(gb, I18n.Type, 10, 80, 95, 355, Enum.GetNames(typeof(areaKind)));
+        txtNombre = dlgStyle.field(gb, I18n.T("Name"), 10, 52, 95, 355);
+        cbKind = dlgStyle.combo(gb, I18n.T("Type"), 10, 80, 95, 355, Enum.GetNames(typeof(areaKind)));
         kindVals = Enum.GetValues<areaKind>().Select(v => (int)v).ToArray();
 
-        dlgStyle.label(gb, I18n.MaterialLabel, 10, 108, 95);
+        dlgStyle.label(gb, I18n.T("Material"), 10, 108, 95);
         txtMaterial = dlgStyle.textBox(gb, 105, 108, 315);
         btMaterial = dlgStyle.button("…", 428, 107, 32);
         gb.Controls.Add(btMaterial);

@@ -107,6 +107,19 @@ public partial class MainWindow
   internal void OpcionesVerTSMI_Click(object sender, EventArgs e)
   {
   }
+
+  internal void refreshAfterFhe()
+  {
+      LoadCasesList(tsCasoActivo2, null);
+      tsCasoActivo2.SelectedIndex = Engine.getModel().loadCases.FindIndexByID(App.currLoadCase);
+      Refresh();
+  }
+  internal void fheDlg(object sender, EventArgs e)
+  {
+      var vbd = new fheWizard();
+      vbd.Show(this);
+  }
+
   internal void mfconstraintsDlg(object sender, EventArgs e)
   {
       var vbd = new addNodalMFC();

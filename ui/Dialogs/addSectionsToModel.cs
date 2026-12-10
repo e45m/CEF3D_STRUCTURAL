@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 public class addSectionsToModel : Form
 {
@@ -33,24 +33,24 @@ public class addSectionsToModel : Form
     private void InitializeComponent()
     {
         dlgStyle.applyForm(this);
-        Text = I18n.sections;
+        Text = I18n.T("Sections");
         ClientSize = new Size(500, 444);
 
         // --- Action bar
         var bar = dlgStyle.actionBar();
 
-        btLoad = dlgStyle.button(I18n.LoadDB, 10, 8, 110);
-        btCalc = dlgStyle.button(I18n.CalProps, 10, 8, 110);
+        btLoad = dlgStyle.button(I18n.T("Load DB"), 10, 8, 110);
+        btCalc = dlgStyle.button(I18n.T("Calculate Properties"), 10, 8, 110);
         btCalc.Visible = false;
-        btImport = dlgStyle.button(I18n.Import, 130, 8, 110);
-        btCreate = dlgStyle.button(I18n.EditCreateDelete, 250, 8, 160);
+        btImport = dlgStyle.button(I18n.T("Import..."), 130, 8, 110);
+        btCreate = dlgStyle.button(I18n.T("Edit/Create/Delete"), 250, 8, 160);
 
-        btPrev = dlgStyle.button(I18n.leftArrow, 10, 44, 40);
-        btNext = dlgStyle.button(I18n.rightArrow, 55, 44, 40);
+        btPrev = dlgStyle.button(I18n.T("<"), 10, 44, 40);
+        btNext = dlgStyle.button(I18n.T(">"), 55, 44, 40);
         lblIndex = new Label { Left = 105, Top = 49, Width = 120 };
 
-        btSave = dlgStyle.button(I18n.Save, 250, 44, 100, true);
-        btCancel = dlgStyle.button(I18n.DlgCancelText, 360, 44, 100);
+        btSave = dlgStyle.button(I18n.T("Save"), 250, 44, 100, true);
+        btCancel = dlgStyle.button(I18n.T("Cancel"), 360, 44, 100);
         btSave.Visible = false;
         btCancel.Visible = false;
 
@@ -58,14 +58,14 @@ public class addSectionsToModel : Form
 
         // --- Geometry group
         int top = dlgStyle.BarHeight + 8;
-        var gbGeom = dlgStyle.group(I18n.sections, 10, top, 480, 170);
+        var gbGeom = dlgStyle.group(I18n.T("Sections"), 10, top, 480, 170);
 
-        txtNombre = dlgStyle.field(gbGeom, I18n.Name, 10, 24, 95, 355);
-        cbTipo = dlgStyle.combo(gbGeom, I18n.Type, 10, 52, 95, 355, Enum.GetNames(typeof(sectType)));
+        txtNombre = dlgStyle.field(gbGeom, I18n.T("Name"), 10, 24, 95, 355);
+        cbTipo = dlgStyle.combo(gbGeom, I18n.T("Type"), 10, 52, 95, 355, Enum.GetNames(typeof(sectType)));
         
         secTypeVals = Enum.GetValues<sectType>().Select(v => (int)v).ToArray();
 
-        dlgStyle.label(gbGeom, I18n.MaterialLabel, 10, 80, 95);
+        dlgStyle.label(gbGeom, I18n.T("Material"), 10, 80, 95);
         txtMaterial = dlgStyle.textBox(gbGeom, 105, 80, 315);
         btMaterial = dlgStyle.button("…", 428, 79, 32);
         gbGeom.Controls.Add(btMaterial);
@@ -76,7 +76,7 @@ public class addSectionsToModel : Form
         txtTf = dlgStyle.field(gbGeom, "tf", 250, 136, 75, 135);
 
         // --- Properties group (three columns)
-        var gbProps = dlgStyle.group(I18n.CalProps, 10, top + 178, 480, 168);
+        var gbProps = dlgStyle.group(I18n.T("Calculate Properties"), 10, top + 178, 480, 168);
 
         txtAg = dlgStyle.field(gbProps, "Ag", 10, 24, 45, 90);
         txtIyy = dlgStyle.field(gbProps, "Iyy", 10, 50, 45, 90);
@@ -127,7 +127,7 @@ public class addSectionsToModel : Form
     {
         if (!File.Exists(path))
         {
-            MessageBox.Show(I18n.CannotLoadDB);
+            MessageBox.Show(I18n.T("Could not load database."));
             return false;
         }
 
@@ -135,7 +135,7 @@ public class addSectionsToModel : Form
 
         if (!Engine.getAppData().libSections.Any())
         {
-            MessageBox.Show(I18n.CannotLoadDB);
+            MessageBox.Show(I18n.T("Could not load database."));
             return false;
         }
         return true;

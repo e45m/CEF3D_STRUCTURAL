@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 namespace CEF;
 
 public class defineNewCoordSys : Form
@@ -41,14 +41,14 @@ public class defineNewCoordSys : Form
     {
         dlgStyle.applyForm(this);
         ClientSize = new Size(450, 368);
-        Text = I18n.coordSys;
+        Text = I18n.T("Coordinate System");
         TopMost = true;
 
         // --- Header: axes image + system name
         var bar = dlgStyle.actionBar();
 
 
-        lblName = new Label { Text = I18n.coordSys, Left = 50, Top = 12, Width = 340 };
+        lblName = new Label { Text = I18n.T("Coordinate System"), Left = 50, Top = 12, Width = 340 };
         cbSCName = new ComboBox { Left = 50, Top = 36, Width = 340 };
         cbSCName.TextChanged += CbSCNameChanged;
 
@@ -68,7 +68,7 @@ public class defineNewCoordSys : Form
             g.DataError += (_, e) => e.ThrowException = false;   // no default error dialog on bad input
             grids[a] = g;
 
-            var b = dlgStyle.button(I18n.BatchImput, 8, 196, 124);
+            var b = dlgStyle.button(I18n.T("Use text commands"), 8, 196, 124);
             b.Tag = a;
             b.Click += Space_Click;
             spaceBtns[a] = b;
@@ -81,9 +81,9 @@ public class defineNewCoordSys : Form
         // --- Bottom buttons
         int by = groupTop + groupH + 10;
 
-        btRemove = dlgStyle.button(I18n.Delete, 10, by, 90);
-        btCancel = dlgStyle.button(I18n.DlgCancelText, 260, by, 85);
-        btOK = dlgStyle.button(I18n.DlgOKText, 355, by, 85, true);
+        btRemove = dlgStyle.button(I18n.T("Delete"), 10, by, 90);
+        btCancel = dlgStyle.button(I18n.T("Cancel"), 260, by, 85);
+        btOK = dlgStyle.button(I18n.T("OK"), 355, by, 85, true);
 
         btCancel.DialogResult = DialogResult.Cancel;
         btRemove.Click += BtRemove;
@@ -349,15 +349,15 @@ public class defineNewCoordSys : Form
         using var dlg = new Form();
         dlgStyle.applyForm(dlg);
         dlg.ClientSize = new Size(300, 150);
-        dlg.Text = I18n.BatchImput;
+        dlg.Text = I18n.T("Use text commands");
 
-        dlgStyle.label(dlg, I18n.ImputSpacing, 20, 8, 260);
-        dlgStyle.label(dlg, I18n.ImputSpacingExample, 20, 32, 260);
-        dlgStyle.label(dlg, I18n.Spacing, 20, 66, 95);
+        dlgStyle.label(dlg, I18n.T("Enter spacings separated by ,."), 20, 8, 260);
+        dlgStyle.label(dlg, I18n.T("Example: 2@3.5 or 1,5.3,3"), 20, 32, 260);
+        dlgStyle.label(dlg, I18n.T("Spacings: "), 20, 66, 95);
 
         var tb = new TextBox { Left = 120, Top = 66, Width = 160, Text = "0" };
-        var btOk = dlgStyle.button(I18n.DlgOKText, 195, 108, 85, true);
-        var btCan = dlgStyle.button(I18n.DlgCancelText, 100, 108, 85);
+        var btOk = dlgStyle.button(I18n.T("OK"), 195, 108, 85, true);
+        var btCan = dlgStyle.button(I18n.T("Cancel"), 100, 108, 85);
         btCan.DialogResult = DialogResult.Cancel;
 
         tb.TextChanged += (_, _) => tb.BackColor = SystemColors.Window;

@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 // Bar internal actions view.
 // Reads the precomputed stations in uiConect.getAppData().barStatiosForces (see calculeBarInternalForcesStations).
@@ -24,17 +24,17 @@ public class viewInternalBarActions : Form
     // Action sets; mask: bit0=N, bit1=Vy, bit2=Vz, bit3=Mx, bit4=My, bit5=Mz
     static readonly string[] SetNames =
     {
-        I18n.ActionSetAll,
-        I18n.ActionSetPlaneXY,
-        I18n.ActionSetPlaneXZ,
-        I18n.ActionSetShears,
-        I18n.ActionSetMoments,
-        I18n.ActionAxial,
-        I18n.ActionShearY,
-        I18n.ActionShearZ,
-        I18n.ActionTorsion,
-        I18n.ActionMomentY,
-        I18n.ActionMomentZ
+        I18n.T("All (N, Vy, Vz, Mx, My, Mz)"),
+        I18n.T("XY plane: N, Vy, Mz"),
+        I18n.T("XZ plane: N, Vz, My"),
+        I18n.T("Shears: Vy, Vz"),
+        I18n.T("Moments: My, Mz"),
+        I18n.T("N - Axial"),
+        I18n.T("Vy - Shear along y"),
+        I18n.T("Vz - Shear along z"),
+        I18n.T("Mx - Torsion"),
+        I18n.T("My - Moment about y"),
+        I18n.T("Mz - Moment about z ")
     };
     static readonly int[] SetMasks = { 63, 1 | 2 | 32, 1 | 4 | 16, 2 | 4, 16 | 32, 1, 2, 4, 8, 16, 32 };
     const int DefaultSet = 1;
@@ -113,23 +113,23 @@ public class viewInternalBarActions : Form
         loadCase = addComboBox(477, 61, 340, Case_Changed);
         cb_internalAction = addComboBox(477, 90, 340, Action_Changed);
 
-        lblElement = addLabel(I18n.Element + ":", 356, 33);
-        lblCase = addLabel(I18n.CaseOrCombination, 356, 64);
-        lblAction = addLabel(I18n.Action, 356, 94);
+        lblElement = addLabel(I18n.T("Element") + ":", 356, 33);
+        lblCase = addLabel(I18n.T("Case/Combination"), 356, 64);
+        lblAction = addLabel(I18n.T("Action"), 356, 94);
 
         // === Element summary ===
         gbElData = new GroupBox
         {
-            Text = I18n.ElementSummary,
+            Text = I18n.T("Element summary"),
             Location = new Point(12, 12),
             Size = new Size(292, 170)
         };
         gbElData.Controls.AddRange(new Control[]
         {
             addLabel("Id", 24, 30),
-            addLabel(I18n.Type, 24, 62),
-            addLabel(I18n.Length, 24, 94),
-            addLabel(I18n.Nodes + ":", 24, 126),
+            addLabel(I18n.T("Type"), 24, 62),
+            addLabel(I18n.T("Length"), 24, 94),
+            addLabel(I18n.T("Nodes") + ":", 24, 126),
             EleId    = addTextBox(100, 26),
             EleTipo  = addTextBox(100, 58),
             EleLong  = addTextBox(100, 90),
@@ -153,13 +153,13 @@ public class viewInternalBarActions : Form
         // === Values on the right (active panel / under the cursor) ===
         lblPanel = addLabel("", 668, 198);
         lblPanel.Font = new Font(Font.FontFamily, 9f, FontStyle.Bold);
-        lbl_I = addLabel(I18n.ValueAtStartNode, 668, 232);
+        lbl_I = addLabel(I18n.T("Value at start Node"), 668, 232);
         valI = addTextBox(668, 250, 220);
-        lbl_J = addLabel(I18n.ValueAtEndNode, 668, 284);
+        lbl_J = addLabel(I18n.T("Value at end Node"), 668, 284);
         valJ = addTextBox(668, 302, 220);
-        lblMax = addLabel(I18n.max, 668, 336);
+        lblMax = addLabel(I18n.T("max"), 668, 336);
         maxVal = addTextBox(668, 354, 220);
-        lblMin = addLabel(I18n.min, 668, 388);
+        lblMin = addLabel(I18n.T("min"), 668, 388);
         minVal = addTextBox(668, 406, 220);
         foreach (var c in new Control[] { lblPanel, lbl_I, valI, lbl_J, valJ, lblMax, maxVal, lblMin, minVal })
             c.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -167,7 +167,7 @@ public class viewInternalBarActions : Form
         // === Buttons ===
         exit = new Button
         {
-            Text = I18n.Exit,
+            Text = I18n.T("Exit"),
             Location = new Point(774, 565),
             Size = new Size(114, 23),
             DialogResult = DialogResult.Cancel,
@@ -176,7 +176,7 @@ public class viewInternalBarActions : Form
         exit.Click += Exit_Click;
         btnTable = new Button
         {
-            Text = I18n.TableView,
+            Text = I18n.T("Table View"),
             Location = new Point(654, 565),
             Size = new Size(114, 23),
             Anchor = AnchorStyles.Bottom | AnchorStyles.Right
@@ -191,7 +191,7 @@ public class viewInternalBarActions : Form
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        Text = I18n.BarInternalForces;
+        Text = I18n.T("Bar Internal Forces");
         CancelButton = exit;
 
         Controls.AddRange(new Control[]
@@ -252,7 +252,7 @@ public class viewInternalBarActions : Form
             RowHeadersVisible = false,
             AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells
         };
-        grid.Columns.Add("c", I18n.Case);
+        grid.Columns.Add("c", I18n.T("Case"));
         grid.Columns.Add("s", "#");
         grid.Columns.Add("x", "x [" + lenUnit + "]");
         for (int side = 0; side < 2; side++)
@@ -283,7 +283,7 @@ public class viewInternalBarActions : Form
 
         var f = new Form
         {
-            Text = I18n.TableView + " - " + I18n.Element + " " + barId,
+            Text = I18n.T("Table View") + " - " + I18n.T("Element") + " " + barId,
             Size = new Size(1100, 500),
             StartPosition = FormStartPosition.CenterParent,
             ShowInTaskbar = false
@@ -549,7 +549,7 @@ public class viewInternalBarActions : Form
         int n = curves.Count;
         if (n == 0 || barL <= 0d)
         {
-            g.DrawString(I18n.NoResultsForSelection, fontSmall, Brushes.Gray, 10f, 10f);
+            g.DrawString(I18n.T("No results for the selection"), fontSmall, Brushes.Gray, 10f, 10f);
             return;
         }
         computeLayout();

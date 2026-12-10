@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 public class setAreaSection : Form
 {
@@ -19,16 +19,16 @@ public class setAreaSection : Form
 
         int y = 45;
 
-        txName = dlgStyle.field ( this,I18n.Name, 10, y+=26,80,80);
+        txName = dlgStyle.field ( this,I18n.T("Name"), 10, y+=26,80,80);
         txThick = dlgStyle.field(this, "t", 10, y+=26,80,80);
-        txType = dlgStyle.field(this, I18n.Type, 10, y+=26,80,80);
+        txType = dlgStyle.field(this, I18n.T("Type"), 10, y+=26,80,80);
 
 
         y += 52;
 
 
-        btAccept = dlgStyle.button(I18n.DlgOKText,180,y,80,true);
-        btCancel = dlgStyle.button( I18n.DlgCancelText,270,y,80);
+        btAccept = dlgStyle.button(I18n.T("OK"),180,y,80,true);
+        btCancel = dlgStyle.button( I18n.T("Cancel"),270,y,80);
 
         CancelButton = btCancel;
         AcceptButton = btAccept;
@@ -37,7 +37,7 @@ public class setAreaSection : Form
         btAccept.Click += OnAccept;
         btCancel.Click += (_, _) => Close();
 
-        Text = I18n.AreaSections;
+        Text = I18n.T("Area Sections");
         Width = 380;
         Height = y + 90;
       

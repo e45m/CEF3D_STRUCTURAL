@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 // Area internal actions view.
 // Reads the solved vertex values in Engine.getModel().areaInternalForces (one row per area/case, 4 vertex values per action).
@@ -88,22 +88,22 @@ public class viewInternalAreaActions : Form
         loadCase = addComboBox(477, 61, 340, Case_Changed);
         cb_internalAction = addComboBox(477, 90, 340, Action_Changed);
 
-        lblElement = addLabel(I18n.Element + ":", 356, 33);
-        lblCase = addLabel(I18n.CaseOrCombination, 356, 64);
-        lblAction = addLabel(I18n.Action, 356, 94);
+        lblElement = addLabel(I18n.T("Element") + ":", 356, 33);
+        lblCase = addLabel(I18n.T("Case/Combination"), 356, 64);
+        lblAction = addLabel(I18n.T("Action"), 356, 94);
 
         // === Element summary ===
         gbElData = new GroupBox
         {
-            Text = I18n.ElementSummary,
+            Text = I18n.T("Element summary"),
             Location = new Point(12, 12),
             Size = new Size(292, 140)
         };
         gbElData.Controls.AddRange(new Control[]
         {
             addLabel("Id", 24, 30),
-            addLabel(I18n.Type, 24, 62),
-            addLabel(I18n.Nodes + ":", 24, 94),
+            addLabel(I18n.T("Type"), 24, 62),
+            addLabel(I18n.T("Nodes") + ":", 24, 94),
             EleId    = addTextBox(100, 26),
             EleTipo  = addTextBox(100, 58),
             EleNudos = addTextBox(100, 90)
@@ -134,9 +134,9 @@ public class viewInternalAreaActions : Form
             valVert[k] = addTextBox(668, 250 + k * 52, 220);
             side.Add(lblVert[k]); side.Add(valVert[k]);
         }
-        lblMax = addLabel(I18n.max, 668, 232 + 4 * 52);
+        lblMax = addLabel(I18n.T("max"), 668, 232 + 4 * 52);
         maxVal = addTextBox(668, 250 + 4 * 52, 220);
-        lblMin = addLabel(I18n.min, 668, 232 + 5 * 52);
+        lblMin = addLabel(I18n.T("min"), 668, 232 + 5 * 52);
         minVal = addTextBox(668, 250 + 5 * 52, 220);
         side.AddRange(new Control[] { lblMax, maxVal, lblMin, minVal });
         foreach (var c in side) c.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -144,7 +144,7 @@ public class viewInternalAreaActions : Form
         // === Buttons ===
         exit = new Button
         {
-            Text = I18n.Exit,
+            Text = I18n.T("Exit"),
             Location = new Point(774, 565),
             Size = new Size(114, 23),
             DialogResult = DialogResult.Cancel,
@@ -153,7 +153,7 @@ public class viewInternalAreaActions : Form
         exit.Click += Exit_Click;
         btnTable = new Button
         {
-            Text = I18n.TableView,
+            Text = I18n.T("Table View"),
             Location = new Point(654, 565),
             Size = new Size(114, 23),
             Anchor = AnchorStyles.Bottom | AnchorStyles.Right
@@ -168,7 +168,7 @@ public class viewInternalAreaActions : Form
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        Text = I18n.AreaInternalForces;   
+        Text = I18n.T("Area Internal Forces");   
         CancelButton = exit;
 
         Controls.AddRange(new Control[]
@@ -276,7 +276,7 @@ public class viewInternalAreaActions : Form
             RowHeadersVisible = false,
             AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells
         };
-        grid.Columns.Add("c", I18n.Case);
+        grid.Columns.Add("c", I18n.T("Case"));
         for (int a = 0; a < 6; a++)
             for (int k = 0; k < 4; k++)
                 grid.Columns.Add("a" + a + k, ActionNames[a] + (k + 1) + " [" + unitOf(a) + "]");
@@ -299,7 +299,7 @@ public class viewInternalAreaActions : Form
 
         var f = new Form
         {
-            Text = I18n.TableView + " - " + I18n.Element + " " + areaId,
+            Text = I18n.T("Table View") + " - " + I18n.T("Element") + " " + areaId,
             Size = new Size(1300, 500),
             StartPosition = FormStartPosition.CenterParent,
             ShowInTaskbar = false
@@ -471,7 +471,7 @@ public class viewInternalAreaActions : Form
         var g = e.Graphics;
         if (!hasData)
         {
-            g.DrawString(I18n.NoResultsForSelection, fontSmall, Brushes.Gray, 10f, 10f);
+            g.DrawString(I18n.T("No results for the selection"), fontSmall, Brushes.Gray, 10f, 10f);
             return;
         }
         computeLayout();

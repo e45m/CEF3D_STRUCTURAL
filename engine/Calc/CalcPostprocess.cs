@@ -134,6 +134,8 @@ internal static class PostPorcess{
             if (!dlMap.TryGetValue(key, out var lst)) dlMap[key] = lst = new List<barDistrLoad>();
             lst.Add(l);
         }
+        // Self weight (not stored in the tables) joins the distributed loads of its case
+        SelfWeight.AddToBarLoadMap(model, dlMap, pairKey);
         var plMap = new Dictionary<long, List<barPunctLoad>>();
         int np = model.barPunctLoads.Count;
         for (int i = 0; i < np; i++)

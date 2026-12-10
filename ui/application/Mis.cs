@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 
 namespace CEF;
 
@@ -50,8 +50,8 @@ public static string[] InputBoxN(string title, string[] prompts, string[] defaul
         y += boxes[i].Height + 12;
     }
  
-    var ok = dlgStyle.button(I18n.DlgOKText, W - 185, y, 85, true);
-    var cancel = dlgStyle.button(I18n.DlgCancelText, W - 95, y, 75);
+    var ok = dlgStyle.button(I18n.T("OK"), W - 185, y, 85, true);
+    var cancel = dlgStyle.button(I18n.T("Cancel"), W - 95, y, 75);
     ok.DialogResult = DialogResult.OK;
     cancel.DialogResult = DialogResult.Cancel;
     f.Controls.AddRange(new Control[] { ok, cancel });

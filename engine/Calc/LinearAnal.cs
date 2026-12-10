@@ -367,6 +367,16 @@ internal class LinearAnal
             Q[indexA + 4] += load.My;
             Q[indexA + 5] += load.Mz;
         }
+        // Self weight of the areas (bars are handled in getBarDistrLoadList)
+        if (SelfWeight.IsSelfWeightCase(m_mDB, currLoadCaseId))
+        {
+            foreach (var kv in SelfWeight.AreaNodalForces(m_mDB))
+            {
+                var nIdx = nodes.FindIndexByID(kv.Key);
+                if (nIdx == -1) throw new Exception();
+                Q[nIdx * DOFbyNode + 2] += kv.Value;
+            }
+        }
         var basrs = m_mDB.bars;
         foreach(var Bar in basrs)
         {

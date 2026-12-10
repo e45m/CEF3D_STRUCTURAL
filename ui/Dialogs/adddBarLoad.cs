@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public class adddBarLoad:Form
 {
 
@@ -12,7 +12,7 @@ public class adddBarLoad:Form
     private void InitializeComponent()
     {
 
-        GroupBox1 = dlgStyle.group(I18n.Loads,20,8,398,200);
+        GroupBox1 = dlgStyle.group(I18n.T("Loads"),20,8,398,200);
         GroupBox2 = dlgStyle.group("",20,210,200,63);
         GroupBox3 = dlgStyle.group("",220,210,200,63);
 
@@ -30,26 +30,26 @@ public class adddBarLoad:Form
         b.Text = "1";
 
 
-        Caso = dlgStyle.combo(GroupBox1, I18n.Case,44,25,48,180,[]);  
+        Caso = dlgStyle.combo(GroupBox1, I18n.T("Case"),44,25,48,180,[]);  
 
-        RDFrac = dlgStyle.radioButton(GroupBox2,I18n.Fraction,8,22,70);
-        RDDist = dlgStyle.radioButton(GroupBox2,I18n.Distance,91,22,70);
+        RDFrac = dlgStyle.radioButton(GroupBox2,I18n.T("Fraction"),8,22,70);
+        RDDist = dlgStyle.radioButton(GroupBox2,I18n.T("Distance"),91,22,70);
 
-        RBGlobal = dlgStyle.radioButton(GroupBox3,I18n.Global,8,22,70);
-        RBLocal = dlgStyle.radioButton(GroupBox3,I18n.Local,91,22,70);
+        RBGlobal = dlgStyle.radioButton(GroupBox3,I18n.T("Global"),8,22,70);
+        RBLocal = dlgStyle.radioButton(GroupBox3,I18n.T("Local"),91,22,70);
         RDFrac.Checked=RBLocal.Checked = true;
 
 
-        ok = dlgStyle.button(I18n.DlgOKText,20,280,90,true);
+        ok = dlgStyle.button(I18n.T("OK"),20,280,90,true);
         ok.Click += ok_Click;
 
-        No= dlgStyle.button(I18n.DlgCancelText,115,280,90);
+        No= dlgStyle.button(I18n.T("Cancel"),115,280,90);
         No.Click += No_Click;
  
-        btnDel= dlgStyle.button(I18n.Delete,210,280,90);
+        btnDel= dlgStyle.button(I18n.T("Delete"),210,280,90);
         btnDel.Click += BtnDel_Click;
 
-        btnReplace = dlgStyle.button(I18n.Replace,305,280,90);
+        btnReplace = dlgStyle.button(I18n.T("Replace"),305,280,90);
         btnReplace.Click += BtnReplace_Click; 
 
         
@@ -57,7 +57,7 @@ public class adddBarLoad:Form
         CancelButton = No;
         ClientSize = new Size(425, 320);   
         
-        Text = I18n.barDistrLoads;
+        Text = I18n.T("Distributed Loads on Bars");
         Load += loadForm;
         dlgStyle.applyForm(this);
 

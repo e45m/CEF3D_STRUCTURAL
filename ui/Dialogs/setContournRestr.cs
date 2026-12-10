@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 public class setContournRestr : Form
 {
@@ -22,16 +22,16 @@ public class setContournRestr : Form
 
     private void InitializeComponent()
     {
-        No = dlgStyle.button(I18n.DlgCancelText, 0, 0, 88);
-        ok = dlgStyle.button(I18n.DlgOKText, 0, 0, 88, true);
+        No = dlgStyle.button(I18n.T("Cancel"), 0, 0, 88);
+        ok = dlgStyle.button(I18n.T("OK"), 0, 0, 88, true);
 
-        GroupBox1 = dlgStyle.group(I18n.nodalRestraints, 112, 12, 278, 184);
-        GroupBox3 = dlgStyle.group(I18n.Displacements, 16, 30, 116, 132);
-        GroupBox2 = dlgStyle.group(I18n.Rotation, 143, 30, 116, 132);
+        GroupBox1 = dlgStyle.group(I18n.T("Nodal Restraints"), 112, 12, 278, 184);
+        GroupBox3 = dlgStyle.group(I18n.T("Displacements"), 16, 30, 116, 132);
+        GroupBox2 = dlgStyle.group(I18n.T("Rotation"), 143, 30, 116, 132);
 
         Label1 = new Label
         {
-            Text = I18n.Restrain,
+            Text = I18n.T("Restrain"),
             AutoSize = true,
             BorderStyle = BorderStyle.FixedSingle,
             Left = 109,
@@ -46,10 +46,10 @@ public class setContournRestr : Form
         GiroY = new CheckBox { Text = "Y", AutoSize = true, Checked = true, Left = 38, Top = 57 };
         GiroZ = new CheckBox { Text = "Z", AutoSize = true, Checked = true, Left = 38, Top = 89 };
 
-        BttEmp = dlgStyle.button(I18n.Fixed, 12, 40, 88);
-        BttLib = dlgStyle.button(I18n.Free, 12, 80, 88);
-        BttBis = dlgStyle.button(I18n.Hinge, 12, 120, 88);
-        BttPatin = dlgStyle.button(I18n.Roller, 12, 160, 88);
+        BttEmp = dlgStyle.button(I18n.T("Fixed"), 12, 40, 88);
+        BttLib = dlgStyle.button(I18n.T("Free"), 12, 80, 88);
+        BttBis = dlgStyle.button(I18n.T("Hinge"), 12, 120, 88);
+        BttPatin = dlgStyle.button(I18n.T("Roller"), 12, 160, 88);
 
         BttEmp.Click += BttEmp_Click;
         BttLib.Click += BttLib_Click;
@@ -80,7 +80,7 @@ public class setContournRestr : Form
         });
 
         dlgStyle.applyForm(this);
-        Text = I18n.BoundaryConditions;
+        Text = I18n.T("Boundary Conditions");
         ClientSize = new Size(402, 258);
         AcceptButton = ok;
         CancelButton = No;

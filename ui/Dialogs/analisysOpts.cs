@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public class analysisOptions: Form
 {
     #region UI
@@ -11,20 +11,20 @@ public class analysisOptions: Form
     {
         int x0,y0;
         x0=25;y0=25;
-        AutoMeshBars = dlgStyle.checkBox(this,I18n.BarAutomesh,x0,y0+=25,80,true);
-        AutoMeshAreas = dlgStyle.checkBox(this,I18n.AreaAutomesh,x0,y0+=25,80,true);
+        AutoMeshBars = dlgStyle.checkBox(this,I18n.T("Automesh Bars"),x0,y0+=25,80,true);
+        AutoMeshAreas = dlgStyle.checkBox(this,I18n.T("Automesh Areas"),x0,y0+=25,80,true);
         //Use EditableField to allow modifications
         Iters = dlgStyle.field(this,paramDefaults.pDeltaIters,x0,y0+=25,150,50);
         dlgStyle.label(this,$"1.0D+0.25L -> {{0,1}}{{1.0,0.25}}", x0,y0+=35,200);
         PdCom = dlgStyle.editableField(this,paramDefaults.pDeltaLoadComb,x0,y0+=25,150,150);
 
-        ok = dlgStyle.button(I18n.DlgOKText,10,250,90,true);
+        ok = dlgStyle.button(I18n.T("OK"),10,250,90,true);
         ok.Click += ok_Click;
-        No= dlgStyle.button(I18n.DlgCancelText,105,250,90);
+        No= dlgStyle.button(I18n.T("Cancel"),105,250,90);
         No.Click += No_Click;     
                
         dlgStyle.applyForm(this);
-        Text = I18n.AnalysisOptions;
+        Text = I18n.T("AnalysisOptions");
         Controls.AddRange([No,ok]);   
              
        // Load += FormLoad;

@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public  class setInsertBarPoint : Form
 {
     #region UI
@@ -12,19 +12,19 @@ public  class setInsertBarPoint : Form
     private void InitializeComponent()
     { 
 
-        GroupBox1 = dlgStyle.group(I18n.InsertionPoints,14,14,364,162);
+        GroupBox1 = dlgStyle.group(I18n.T("Insertion Points"),14,14,364,162);
         cBOffsetY = dlgStyle.combo(GroupBox1,"YY",47,115,40,263,[]);
         cBOffsetZ = dlgStyle.combo(GroupBox1,"ZZ",47,48,40,263,[]);
         cBOffsetY.Enabled =  cBOffsetZ.Enabled = true;
 
-        ok = dlgStyle.button(I18n.DlgOKText,140,240,80,true);
+        ok = dlgStyle.button(I18n.T("OK"),140,240,80,true);
         ok.Click += ok_Click;
-        No = dlgStyle.button(I18n.DlgCancelText,234,240,80);
+        No = dlgStyle.button(I18n.T("Cancel"),234,240,80);
         No.Click += No_Click;
         AcceptButton = ok;
         CancelButton = No;
 
-        tBAng = dlgStyle.editableField(this,I18n.RotationAngle,23,193,105,200 );
+        tBAng = dlgStyle.editableField(this,I18n.T("Rotation Angle (°)"),23,193,105,200 );
         dlgStyle.applyForm(this);
 
         ClientSize = new Size(411, 300);
@@ -33,7 +33,7 @@ public  class setInsertBarPoint : Form
         Controls.Add(No);
         Controls.Add(ok);
         Controls.Add(GroupBox1);       
-        Text = I18n.InsertionPoints;
+        Text = I18n.T("Insertion Points");
         Load += FormLoad;
 
     }
@@ -74,13 +74,13 @@ public  class setInsertBarPoint : Form
     }
     private void FormLoad(object sender, EventArgs e)
     {
-        cBOffsetZ.Items.Add(I18n.ip_center);
-        cBOffsetZ.Items.Add(I18n.ip_up);
-        cBOffsetZ.Items.Add(I18n.ip_down);
+        cBOffsetZ.Items.Add(I18n.T("Center"));
+        cBOffsetZ.Items.Add(I18n.T("Down (-zz)"));
+        cBOffsetZ.Items.Add(I18n.T("Up (+zz)"));
         cBOffsetZ.SelectedIndex = 0;
-        cBOffsetY.Items.Add(I18n.ip_center);
-        cBOffsetY.Items.Add(I18n.ip_left);
-        cBOffsetY.Items.Add(I18n.ip_right);
+        cBOffsetY.Items.Add(I18n.T("Center"));
+        cBOffsetY.Items.Add(I18n.T("Left (-yy)"));
+        cBOffsetY.Items.Add(I18n.T("Right (+yy)"));
         cBOffsetY.SelectedIndex = 0;
     }
 }

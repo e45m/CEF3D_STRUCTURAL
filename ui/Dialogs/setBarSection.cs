@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 public class setBarSection : Form
 {
@@ -28,8 +28,8 @@ public class setBarSection : Form
 
         int y = 45;
 
-        txtNombre = AddField(I18n.Name, ref y);
-        cbTipo = AddCombo(I18n.Type, ref y, Enum.GetNames(typeof(sectType)));
+        txtNombre = AddField(I18n.T("Name"), ref y);
+        cbTipo = AddCombo(I18n.T("Type"), ref y, Enum.GetNames(typeof(sectType)));
 
         txtH = AddField("h", ref y);
         txtB = AddField("b", ref y);
@@ -53,8 +53,8 @@ public class setBarSection : Form
         txtRzz = AddField("rzz", ref y);
 
         y += 52;
-        btAccept = dlgStyle.button(I18n.DlgOKText, 180,y,80,true);
-        btCancel= dlgStyle.button(I18n.DlgCancelText,270,  y, 80);
+        btAccept = dlgStyle.button(I18n.T("OK"), 180,y,80,true);
+        btCancel= dlgStyle.button(I18n.T("Cancel"),270,  y, 80);
         AcceptButton = btAccept;
         CancelButton = btCancel;
 
@@ -64,7 +64,7 @@ public class setBarSection : Form
         btAccept.Click += OnAccept;
         btCancel.Click += (_, _) => Close();
 
-        Text = I18n.AssignSectionToBars;
+        Text = I18n.T("Assign Section");
         Width = 380;
         Height = y + 70;
         FormBorderStyle = FormBorderStyle.FixedToolWindow;

@@ -235,7 +235,7 @@ public partial class MainWindow
 
         if (toSelect.Count == 0)
         {
-            MessageBox.Show(I18n.NoOverlappedBarsFound);
+            MessageBox.Show(I18n.T("No overlapping bars found"));
             return;
         }
 

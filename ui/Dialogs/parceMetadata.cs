@@ -219,9 +219,9 @@ public static class parseMetadata
                                                                                           "Mx4", "My4", "Mz4","Mx5", "My5", "Mz5","Mx6", "My6", "Mz6"
                                                                                              };
         public static readonly IReadOnlySet<string> lenFields = new HashSet<string>() { "a","b", "dx", "dy", "dz", "Pos", "h", "tw", "tf", "ryy", "rzz", "X", "Y", "Z", 
-                                                                                        "offsetY", "offsetZ", "Coord" ,"Thickness"};
+                                                                                        "offsetY", "offsetZ", "Coord" ,"Thickness","B","L","H","Cover"};
         public static readonly IReadOnlySet<string> areaFields = new HashSet<string>() { "Ag", "Acyy", "Aczz" };
-        public static readonly IReadOnlySet<string> pressFields = new HashSet<string>() { "E", "G", "fc", "fy", "fu" };
+        public static readonly IReadOnlySet<string> pressFields = new HashSet<string>() { "E", "G", "fc", "fy", "fu","Qa" };
         public static readonly IReadOnlySet<string> len3Fields = new HashSet<string>() { "Szz", "Syy" };
         public static readonly IReadOnlySet<string> massFields = new HashSet<string>() { "M" };
         public static readonly IReadOnlySet<string> len4Fields = new HashSet<string>() { "Iyy", "Izz", "Iyz", "Tor", "Pyy", "Pzz" };

@@ -63,39 +63,39 @@ public partial class Cef3DWindowBase
         var t = toolBarTop2;
 
         // File
-        addToolButton(t, R.FileNew, I18n.New, mw.addNewFile);
-        addToolButton(t, R.FileOpen, I18n.Open, mw.openFile);
-        addToolButton(t, R.FileSave, I18n.Save, mw.saveFile);
+        addToolButton(t, R.FileNew, I18n.T("New"), mw.addNewFile);
+        addToolButton(t, R.FileOpen, I18n.T("Open"), mw.openFile);
+        addToolButton(t, R.FileSave, I18n.T("Save"), mw.saveFile);
         t.Items.Add(new ToolStripSeparator());
 
         // Edit
-        addToolButton(t, R.EditUndo, I18n.Undo, mw.undoLastAction, true);
-        addToolButton(t, R.EditCopy, I18n.Copy, mw.copySelected, true);
-        addToolButton(t, R.EditReplicate, I18n.Replicate, mw.replicateSelected, true);
-        addToolButton(t, R.EditMove, I18n.Move, mw.moveSelected, true);
-        addToolButton(t, R.EditRotate, I18n.Rotate, mw.rotateSelected, true);
-        addToolButton(t, R.EditDelete, I18n.Delete, mw.deleteSelected, true);
+        addToolButton(t, R.EditUndo, I18n.T("Undo"), mw.undoLastAction, true);
+        addToolButton(t, R.EditCopy, I18n.T("Copy"), mw.copySelected, true);
+        addToolButton(t, R.EditReplicate, I18n.T("Replicate"), mw.replicateSelected, true);
+        addToolButton(t, R.EditMove, I18n.T("Move"), mw.moveSelected, true);
+        addToolButton(t, R.EditRotate, I18n.T("Rotate"), mw.rotateSelected, true);
+        addToolButton(t, R.EditDelete, I18n.T("Delete"), mw.deleteSelected, true);
         t.Items.Add(new ToolStripSeparator());
 
         // Draw
-        addToolButton(t, R.DrawNode, I18n.NodeGraphically, mw.addNewNodeOnScreen, true);
-        addToolButton(t, R.DrawBar, I18n.Bar, mw.addNewFrame, true);
-        addToolButton(t, R.DrawArea, I18n.Area, mw.addNewArea, true);
+        addToolButton(t, R.DrawNode, I18n.T("Node (graphically)"), mw.addNewNodeOnScreen, true);
+        addToolButton(t, R.DrawBar, I18n.T("Bar"), mw.addNewFrame, true);
+        addToolButton(t, R.DrawArea, I18n.T("Area"), mw.addNewArea, true);
         t.Items.Add(new ToolStripSeparator());
 
         // Selection
-        addToolButton(t, R.SelAll, I18n.SelectAll, mw.selectAllBtn);
-        addToolButton(t, R.SelClear, I18n.DeselectAll, mw.clearSelectionBtn);
+        addToolButton(t, R.SelAll, I18n.T("Select all"), mw.selectAllBtn);
+        addToolButton(t, R.SelClear, I18n.T("Deselect all"), mw.clearSelectionBtn);
         t.Items.Add(new ToolStripSeparator());
 
         // View
-        addToolButton(t, R.ZoomWindow, I18n.ZoomWindow, mw.zoomBox);
-        addToolButton(t, R.ZoomExtents, I18n.ZoomExtents, mw.zommAll);
-        addToolButton(t, R.ZoomSelection, I18n.ZoomToSelection, mw.zoomToSelected);
+        addToolButton(t, R.ZoomWindow, I18n.T("Zoom Window"), mw.zoomBox);
+        addToolButton(t, R.ZoomExtents, I18n.T("Zoom Extents"), mw.zommAll);
+        addToolButton(t, R.ZoomSelection, I18n.T("Zoom to Selection"), mw.zoomToSelected);
         t.Items.Add(new ToolStripSeparator());
-        addToolButton(t, R.ViewXY, I18n.XY, mw.setXYView);
-        addToolButton(t, R.ViewXZ, I18n.XZ, mw.setXZView);
-        addToolButton(t, R.ViewYZ, I18n.YZ, mw.setYZView);
-        addToolButton(t, R.View3D, I18n.View3D, mw.set3DView);
+        addToolButton(t, R.ViewXY, I18n.T("XY"), mw.setXYView);
+        addToolButton(t, R.ViewXZ, I18n.T("XZ"), mw.setXZView);
+        addToolButton(t, R.ViewYZ, I18n.T("YZ"), mw.setYZView);
+        addToolButton(t, R.View3D, I18n.T("3D"), mw.set3DView);
     }
 }

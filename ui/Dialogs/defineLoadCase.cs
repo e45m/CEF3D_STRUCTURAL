@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public  class defineLoadCase:Form
 {
 
@@ -15,18 +15,18 @@ public  class defineLoadCase:Form
 
         DataGridView1 = new DataGridView();
 
-        Aceptar = dlgStyle.button(I18n.DlgOKText,180,242,80,true);
+        Aceptar = dlgStyle.button(I18n.T("OK"),180,242,80,true);
         Aceptar.Click += Aceptar_Click;
 
-        Cancelar = dlgStyle.button(I18n.DlgCancelText,260,242,80);
+        Cancelar = dlgStyle.button(I18n.T("Cancel"),260,242,80);
         CancelButton = Cancelar;
         Cancelar.Click += Cancelar_Click;
 
           
-        BttAdd = dlgStyle.button(I18n.Add,20,242,80);        
+        BttAdd = dlgStyle.button(I18n.T("Add"),20,242,80);        
         BttAdd.Click += BttAdd_Click;
         
-        BttDel =dlgStyle.button(I18n.Delete,100,242,80);
+        BttDel =dlgStyle.button(I18n.T("Delete"),100,242,80);
         BttDel.Click += BttDel_Click;  
         
         DataGridView1 = new DataGridView() {
@@ -52,7 +52,7 @@ public  class defineLoadCase:Form
         Controls.Add(Aceptar);
         Controls.Add(BttDel);
 
-        Text = I18n.AddNewLoadCase;
+        Text = I18n.T("New Load Case");
         Load += NCasoC_Load;
 
         dlgStyle.applyForm(this);
@@ -68,8 +68,8 @@ public  class defineLoadCase:Form
     private void NCasoC_Load(object sender, EventArgs e)
     {
         DataGridView1.Columns.Add("ID", "ID");
-        DataGridView1.Columns.Add(I18n.Name, I18n.Name);
-        DataGridView1.Columns.Add(I18n.Type, I18n.Type);
+        DataGridView1.Columns.Add(I18n.T("Name"), I18n.T("Name"));
+        DataGridView1.Columns.Add(I18n.T("Type"), I18n.T("Type"));
         NCasoC_Load(); }
     private void NCasoC_Load()
     {
@@ -106,8 +106,8 @@ public  class defineLoadCase:Form
         var tbName = new TextBox() { Left = 20, Top = 10, Width = 120 };
         tbName.Text = $"NewCaseName{lcCount}";
 
-        var btNO = new Button() {Text = I18n.DlgCancelText, DialogResult= DialogResult.Cancel, Top = 35, Left = 80 };
-        var btOK = new Button() {Text = I18n.DlgOKText, DialogResult= DialogResult.OK, Top = 35, Left = 150 };
+        var btNO = new Button() {Text = I18n.T("Cancel"), DialogResult= DialogResult.Cancel, Top = 35, Left = 80 };
+        var btOK = new Button() {Text = I18n.T("OK"), DialogResult= DialogResult.OK, Top = 35, Left = 150 };
         form.Controls.AddRange([typeCombo,tbName,btNO,btOK]);
         btNO.Click += (_, _) => form.Close();
         btOK.Click += (_, _) => {
@@ -153,8 +153,8 @@ public  class defineLoadCase:Form
         caseCombo.SelectedIndex = 0;
 
 
-        var btNO = new Button() { Text = I18n.DlgCancelText, DialogResult = DialogResult.Cancel, Top = 35, Left = 10 };
-        var btOK = new Button() { Text = I18n.DlgOKText, DialogResult = DialogResult.OK, Top = 35, Left = 90 };
+        var btNO = new Button() { Text = I18n.T("Cancel"), DialogResult = DialogResult.Cancel, Top = 35, Left = 10 };
+        var btOK = new Button() { Text = I18n.T("OK"), DialogResult = DialogResult.OK, Top = 35, Left = 90 };
         form.Controls.AddRange([caseCombo, btNO, btOK]);
         btNO.Click += (_, _) => form.Close();
         btOK.Click += (_, _) => {

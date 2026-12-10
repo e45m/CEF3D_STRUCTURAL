@@ -10,16 +10,16 @@ internal static class cadAreaDialogs
         int width = margin * 2 + lblW + tbW;
         int btnY = margin + rowH * 2 + 4;
 
-        using var f = new Form { Text = I18n.DivideAreasXY, ClientSize = new Size(width, btnY + btnH + margin) };
+        using var f = new Form { Text = I18n.T("Divide areas into NX x NY"), ClientSize = new Size(width, btnY + btnH + margin) };
         dlgStyle.applyForm(f);
 
-        var tbX = dlgStyle.editableField(f, I18n.AreaDivisionsX, margin, margin, lblW, tbW);
-        var tbY = dlgStyle.editableField(f, I18n.AreaDivisionsY, margin, margin + rowH, lblW, tbW);
+        var tbX = dlgStyle.editableField(f, I18n.T("Divisions along nodes 1-2 (NX)"), margin, margin, lblW, tbW);
+        var tbY = dlgStyle.editableField(f, I18n.T("Divisions along nodes 1-4 (NY)"), margin, margin + rowH, lblW, tbW);
         tbX.Text = $"{defaultDiv}";
         tbY.Text = $"{defaultDiv}";
 
-        var ok = dlgStyle.button(I18n.DlgOKText, width - margin - btnW * 2 - 8, btnY, btnW, true);
-        var cancel = dlgStyle.button(I18n.DlgCancelText, width - margin - btnW, btnY, btnW);
+        var ok = dlgStyle.button(I18n.T("OK"), width - margin - btnW * 2 - 8, btnY, btnW, true);
+        var cancel = dlgStyle.button(I18n.T("Cancel"), width - margin - btnW, btnY, btnW);
         ok.DialogResult = DialogResult.OK;
         cancel.DialogResult = DialogResult.Cancel;
         f.AcceptButton = ok;
@@ -33,7 +33,7 @@ internal static class cadAreaDialogs
         {
             if (f.DialogResult != DialogResult.OK) return;
             if (int.TryParse(tbX.Text, out vx) && int.TryParse(tbY.Text, out vy) && vx >= 1 && vy >= 1) return;
-            MessageBox.Show(I18n.CheckInput);
+            MessageBox.Show(I18n.T("Check input data"));
             ev.Cancel = true;
         };
 

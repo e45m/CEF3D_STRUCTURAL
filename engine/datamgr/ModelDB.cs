@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 namespace CEF;
 public class ModelDB
 {
@@ -30,6 +30,9 @@ public class ModelDB
         areas= [];
         areaSections = [];
         areaInternalForces = [];
+        designBars = [];
+        designFootings = [];
+        designRecs = [];
 
     }
     public DtaTable<programParam> programParams;    
@@ -54,6 +57,9 @@ public class ModelDB
     public DtaTable<Area> areas ;       
     public DtaTable<areaSection> areaSections ;       
     public DtaTable<areaInternalForce> areaInternalForces ;       
+    public DtaTable<designBar> designBars ;          // concrete design assignments (beams/columns)
+    public DtaTable<designFooting> designFootings ; // isolated footings under supports
+    public DtaTable<designRec> designRecs ;         // design configuration, steel/area assignments and persisted results (SI units)
    
 
 //Indexes
@@ -94,14 +100,17 @@ public class ModelDB
 
     public  bool  getBarDistrLoadList(int BarID, int currLoadCaseId, out List<barDistrLoad> cargas){
     cargas = null;
-      return barDistrLoadsIndx.TryGetValue(BarID, out var byCase) &&
+      bool has = barDistrLoadsIndx.TryGetValue(BarID, out var byCase) &&
         byCase.TryGetValue(currLoadCaseId, out  cargas);
+      // Self weight is not stored in the tables: it is merged here, at calculation time
+      return SelfWeight.MergeBarLoads(this, BarID, currLoadCaseId, has, ref cargas);
     }
     public  bool getBarPunctLoadList(int BarID, int currLoadCaseId, out List<barPunctLoad> cargas){
     cargas = null;
       return barPunctLoadsIndx.TryGetValue(BarID, out var byCase) &&
         byCase.TryGetValue(currLoadCaseId, out  cargas);
     }
+
 
 //--
     public int getParamValue(string varName)

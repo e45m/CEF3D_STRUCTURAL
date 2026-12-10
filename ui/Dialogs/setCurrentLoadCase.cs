@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public class setCurrentLoadCase : Form
 {
     #region UI
@@ -26,7 +26,7 @@ public class setCurrentLoadCase : Form
         Button2.Margin = new Padding(4, 3, 4, 3);
         Button2.Size = new Size(88, 25);
         Button2.TabIndex = 4;
-        Button2.Text = I18n.DlgOKText;
+        Button2.Text = I18n.T("OK");
         Button2.UseVisualStyleBackColor = true;
         Button2.Click += Button2_Click;
         // 
@@ -36,7 +36,7 @@ public class setCurrentLoadCase : Form
         Button1.Margin = new Padding(4, 3, 4, 3);
         Button1.Size = new Size(88, 25);
         Button1.TabIndex = 3;
-        Button1.Text = I18n.DlgCancelText;
+        Button1.Text = I18n.T("Cancel");
         Button1.UseVisualStyleBackColor = true;
         Button1.Click += Button1_Click;
         // 
@@ -53,7 +53,7 @@ public class setCurrentLoadCase : Form
         MaximizeBox = false;
         MinimizeBox = false;
         ShowInTaskbar = false;
-        Text = I18n.SelectActiveCase;
+        Text = I18n.T("Select Active Case");
         Load += AsignaCasoCargaActivo_Load;
         ResumeLayout(false);
     }

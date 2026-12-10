@@ -26,7 +26,7 @@ public class selectMaterial : Form
     private void InitializeComponent()
     {
         dlgStyle.applyForm(this, true);
-        Text = I18n.SelectMaterial;
+        Text = I18n.T("Select material");
         ClientSize = new Size(580, 340);
         MinimumSize = Size;
 
@@ -44,22 +44,22 @@ public class selectMaterial : Form
             Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right
         };
         lv.Columns.Add("ID", 50);
-        lv.Columns.Add(I18n.Name, 170);
-        lv.Columns.Add(I18n.Type, 90);
+        lv.Columns.Add(I18n.T("Name"), 170);
+        lv.Columns.Add(I18n.T("Type"), 90);
         lv.Columns.Add("E", 90);
         lv.Columns.Add("fc", 80);
         lv.Columns.Add("Fy", 80);
         lv.DoubleClick += (_, _) => Accept();
 
-        btNew = dlgStyle.button(I18n.NewMaterial, 10, 302, 120);
+        btNew = dlgStyle.button(I18n.T("New..."), 10, 302, 120);
         btNew.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
         btNew.Click += OnNewClick;
 
-        btAccept = dlgStyle.button(I18n.DlgOKText, 380, 302, 90, true);
+        btAccept = dlgStyle.button(I18n.T("OK"), 380, 302, 90, true);
         btAccept.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
         btAccept.Click += (_, _) => Accept();
 
-        btCancel = dlgStyle.button(I18n.DlgCancelText, 480, 302, 90);
+        btCancel = dlgStyle.button(I18n.T("Cancel"), 480, 302, 90);
         btCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
         btCancel.DialogResult = DialogResult.Cancel;
 

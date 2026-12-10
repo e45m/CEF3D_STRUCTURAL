@@ -120,16 +120,16 @@ public partial class MainWindow
         var ids = selectedNodeIds();
         if (ids.Length != 2)
         {
-            MessageBox.Show(I18n.OutPutInstr1, I18n.Distance);
+            MessageBox.Show(I18n.T("Exactly two points must be selected"), I18n.T("Distance"));
             return;
         }
         var db = Engine.getModel();
         var na = db.nodes.FindByID(ids[0]);
         var nb = db.nodes.FindByID(ids[1]);
         var dis = Math.Round(space3d.calcDist(na, nb), 3);
-        var text = $"{I18n.Nodes}: \n" +
+        var text = $"{I18n.T("Nodes")}: \n" +
                    $"n1: {na.ID} n2: {nb.ID} l = {Uc.lenToUserUnits(dis)} \n";
-        MessageBox.Show(text, I18n.Distance);
+        MessageBox.Show(text, I18n.T("Distance"));
     }
 
     internal void showSelectBarsInfo(object sender, EventArgs e)
@@ -138,7 +138,7 @@ public partial class MainWindow
         if (ids.Length == 0) return;
         var db = Engine.getModel();
 
-        var text = $"{I18n.Info}: \n";
+        var text = $"{I18n.T("Info")}: \n";
         for (int i = 0; i < ids.Length; i++)
         {
             var ba = db.bars.FindByID(ids[i]);
@@ -146,9 +146,9 @@ public partial class MainWindow
             var na = db.nodes.FindByID(ba.startNode);
             var nb = db.nodes.FindByID(ba.endNode);
             var dis = Math.Round(space3d.calcDist(na, nb), 3);
-            text += $"{I18n.Bar}  {ba.ID} n1:  {na.ID} n2:  {nb.ID}   l = {Uc.lenToUserUnits(dis)} \n";
+            text += $"{I18n.T("Bar")}  {ba.ID} n1:  {na.ID} n2:  {nb.ID}   l = {Uc.lenToUserUnits(dis)} \n";
         }
-        MessageBox.Show(text, I18n.Info);
+        MessageBox.Show(text, I18n.T("Info"));
     }
 
     internal void showSelectAreasInfo(object sender, EventArgs e)
@@ -157,14 +157,14 @@ public partial class MainWindow
         if (ids.Length == 0) return;
         var db = Engine.getModel();
 
-        var text = $"{I18n.Info}: \n";
+        var text = $"{I18n.T("Info")}: \n";
         for (int i = 0; i < ids.Length; i++)
         {
             var a = db.areas.FindByID(ids[i]);
             if (a == null) continue;
             var n = AreaCadTools.AreaNodeIds(a);
-            text += $"{I18n.Area}  {a.ID} n1: {n[0]} n2: {n[1]} n3: {n[2]} n4: {n[3]}   {I18n.SectionName}: {a.SectionName} \n";
+            text += $"{I18n.T("Area")}  {a.ID} n1: {n[0]} n2: {n[1]} n3: {n[2]} n4: {n[3]}   {I18n.T("Section Name")}: {a.SectionName} \n";
         }
-        MessageBox.Show(text, I18n.Info);
+        MessageBox.Show(text, I18n.T("Info"));
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 
 namespace CEF;
 
@@ -29,7 +29,7 @@ public class viewModelDBTree : Form
         ClientSize = new Size(380, 640);
         MinimumSize = new Size(260, 300);
         KeyPreview = true;
-        Text = I18n.TreeView;
+        Text = I18n.T("Tree View");
         Controls.Add(treeView1);
         KeyDown += onKeyDown;
         Load += (s, e) => fillTree();
@@ -101,11 +101,11 @@ public class viewModelDBTree : Form
     {
         if (e.Node.Tag is not FieldTag ft) return;
         if (parseMetadata.isReadOnly(ft.Row.GetType(), ft.Field)) return;
-        string text = Mis.InputBox(I18n.TreeView, I18n.TableEnterValue)?.ToString();
+        string text = Mis.InputBox(I18n.T("Tree View"), I18n.T("Enter the value"))?.ToString();
         if (string.IsNullOrEmpty(text)) return;
         if (!parseMetadata.tryParseCell(ft.Row, ft.Field, text))
         {
-            MessageBox.Show(I18n.TableInvalidValue);
+            MessageBox.Show(I18n.T("Invalid value"));
             return;
         }
         e.Node.Text = fieldText(ft.Row, ft.Field);

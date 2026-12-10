@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public class LicenceNotice:Form
 {
 const string stdText = @"Se concede el uso de este programa bajo los términos de la licencia MIT.
@@ -45,7 +45,7 @@ Contact: ing.easm@gmail.com";
         MinimizeBox = false;
         ShowIcon = false;
         ShowInTaskbar = false;
-        Text = I18n.About;
+        Text = I18n.T("About");
         TransparencyKey = Color.Silver;
         Activated += reponerTexto; 
         

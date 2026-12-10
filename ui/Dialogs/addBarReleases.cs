@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public  class addBarReleases:Form
 {
     
@@ -17,13 +17,13 @@ public  class addBarReleases:Form
             cbRels[i] = new() { AutoSize = true, Location = new Point(x, y), Margin = new Padding(4, 3, 4, 3), Size = new Size(33, 19), TabIndex = 5, Text = cbNames[i], UseVisualStyleBackColor = true };           
         }
 
-      var  label1 = new Label() { Text = I18n.startNode,AutoSize = true, Location = new Point( 40, 20), Size = new Size(44, 15), TabIndex = 8,};
-      var  label2 = new Label() { Text = I18n.endNode,AutoSize = true, Location = new Point(140, 20), Size = new Size(44, 15), TabIndex = 9,};
+      var  label1 = new Label() { Text = I18n.T("Start Node"),AutoSize = true, Location = new Point( 40, 20), Size = new Size(44, 15), TabIndex = 8,};
+      var  label2 = new Label() { Text = I18n.T("End Node"),AutoSize = true, Location = new Point(140, 20), Size = new Size(44, 15), TabIndex = 9,};
 
-      var  bttOk = dlgStyle.button(I18n.DlgOKText,40,250,80,true);
+      var  bttOk = dlgStyle.button(I18n.T("OK"),40,250,80,true);
         bttOk.Click += ok_Click;
 
-      var  bttNo = dlgStyle.button(I18n.DlgCancelText,140,250,80);
+      var  bttNo = dlgStyle.button(I18n.T("Cancel"),140,250,80);
         bttNo.Click += No_Click;
         
         AcceptButton = bttOk;
@@ -38,7 +38,7 @@ public  class addBarReleases:Form
 
         dlgStyle.applyForm(this);
 
-        Text = I18n.ReleaseDegreeOfFreedom;
+        Text = I18n.T("Release Degree of Freedom");
       
     } 
 

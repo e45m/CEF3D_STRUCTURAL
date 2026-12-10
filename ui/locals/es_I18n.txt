@@ -1,305 +1,889 @@
-Acerca de
-Archivo
-Nuevo
-Abrir
-Guardar
-Guardar como
-Exportar...
-Exportar a DXF
-Importar...
-Importar SAP2000 S2K
-Salir
-Editar
-Copiar
-Replicar
-Mover
-Rotar
-Eliminar
-Dividir
-Dividir por longitud o elementos
-Dividir en la intersección con barras seleccionadas
-Dividir en la intersección con nodos seleccionados
-Mover nodo gráficamente
-Eliminar nodos huérfanos
-Eliminar nodos superpuestos
-Fusionar barras seleccionadas
-Deshacer
-Dibujar
-Nodo
-Nodo (gráficamente)
-Barra
-Seleccionar
-Seleccionar nodos superpuestos
-Seleccionar barras superpuestas
-Seleccionar todo
-Deseleccionar todo
-Modelo
-Materiales
-Secciones
-Nodos
-Condiciones de borde
-Cargas
-Desplazamientos
-Restricciones cinemáticas
-Barras
-Cargas...
-Cargas distribuidas
-Cargas puntuales
-Liberar grado de libertad
-Puntos de inserción
-Sistemas de coordenadas
-Nuevo/Editar...
-Casos de carga
-Editar/Crear/Eliminar
-Seleccionar caso activo
-Combinaciones de carga
-Bases de datos
-Vista de árbol
-Vista de tabla
-Unidades
-Análisis
-Análisis lineal elástico
-Análisis lineal con P-Δ
-Opciones
-Resultados
-Ver tablas
-Desplazamientos de nodos
-Reacciones de nodos
-Fuerzas internas de barras
-Diagramas
-Borrar resultados
-Ver
-Opciones de visualización
-Restaurar vista
-Marcos de vista
-1
-2
-3
-4
-Vistas
-XY
-XZ
-YZ
-3D
-Zoom
-Zoom ventana
-Zoom extensión
-Zoom a la selección
-Información
-Medir distancia entre dos nodos
-Información de barras seleccionadas
-Ventanas
-Nueva ventana
-Ayuda
-Manual de referencia
-Licencia
-Prueba
-Pto
-Fin
-Cen
-Cer
-Per
-Coordenadas X
-Coordenadas Y
-Coordenadas Z
-Cargas térmicas en barras
-Parámetros del programa
-Combinaciones de carga
-Casos de carga
-Desplazamientos nodales
-Reacciones nodales
-Restricciones nodales
-Nodos
-Cargas nodales
-Barras
-Cargas distribuidas en barras
-Cargas puntuales en barras
-Fuerzas internas en barras
-Restricciones cinemáticas
-Nombre
-Tipo
-Valor
-Coordenada
-Sistema de coordenadas
-Etiqueta
-Nodo inicial
-Nodo final
-Caso
-Distancia
-ID de material
-ID de sección
-Nombre del material
-Nombre de la sección
-Sin uso
-Rotación
-Liberaciones de GDL
-Punto de inserción Y
-Punto de inserción Z
-Nodo maestro
-Lista de nodos
-Nuevo nodo
-Ingrese coordenadas, ejemplo: 1.2,3.4,4.5
-Debe seleccionar exactamente dos puntos
-Ingrese desfases para x, y, z
-Desfase X
-Desfase Y
-Desfase Z
-Ingrese ángulos de rotación en ° p. ej.: 45:
-Rotación X (r1)
-Rotación Y (r2)
-Rotación Z (r3)
-Ingrese dirección de replicación:
-Dirección X
-Dirección Y
-Dirección Z
-Ingrese centro de rotación:
-Centro X
-Centro Y
-Centro Z
-Ingrese espaciamientos separados por ,.
-Ejemplo: 2@3.5 o 1,5.3,3
-Espaciamientos: 
-Dividir usando elementos L/l: 
-Dividir en elementos de máx. x 
-Ingrese número de divisiones: 
-Dividir en elementos de máx. x 
-No se encontraron barras superpuestas
-Aceptar
-Cancelar
-Cargar BD
-Editar/Crear
-<
->
-No se pudo cargar la base de datos.
-Diafragma
-Placa
-Cuerpo
-Soldadura
-Viga
-Igual
-Verifique los datos de entrada
-Reemplazar
-Asignar cargas nodales
-Asignar cargas puntuales a barras
-Fracción
-Global
-Local
-Calcular propiedades
-Agregar
-Nuevo caso de carga
-Asignar material a barras
-Asignar sección
-Restringir
-Empotrado
-Libre
-Articulado
-Rodillo
-Ángulo de rotación (°)
-Centro
-Arriba (+zz)
-Abajo (-zz)
-Izquierda (-yy)
-Derecha (+yy)
-mín
-máx
-Valor en nodo inicial
-Valor en nodo final
-Usar comandos de texto
-Alcance
-Lienzo
-Elementos del modelo
-Seleccionar
-Apariencia
-Cargas
-Resultados
-Fuentes y texto
-Elementos auxiliares
-Estilos
-Aplicar a todas las ventanas
-Aplicar a nuevas ventanas
-Color de fondo del lienzo
-Color de nodos
-Color de sombra de barras
-Grosor de nodos
-Color de líneas de barras
-Grosor de líneas de barras
-Color de selección
-Color de cargas
-Color de cargas puntuales
-Color de la forma deformada
-Color de fondo de apoyos
-Fuente
-Color de líneas de cuadrícula
-Grosor de líneas de cuadrícula
-Divisiones de renderizado
-Mostrar ID de nodos
-Mostrar cuadrícula
-Mostrar cargas en barras
-Mostrar forma deformada
-Mostrar cargas en nodos
-Mostrar nodos
-Mostrar nodos seleccionados
-Estilo de renderizado
-Estilo de líneas de cuadrícula
-Tema visual
-Escala de deformación dx, dy, dz
-Escala de deformación rx, ry, rz
-Número de segmentos en el render, rec. 6
-0/Otro- Líneas, 1- Extruido, 2- Alambre
-Estilo general del lienzo
-Elemento
-Resumen del elemento
-Longitud
-Caso/Combinación
-Acción
-Sin resultados para la selección
-Todo (N, Vy, Vz, Mx, My, Mz)
-Plano XY: N, Vy, Mz
-Plano XZ: N, Vz, My
-Cortantes: Vy, Vz
-Momentos: My, Mz
-N - Axial
-Vy - Cortante a lo largo de y
-Vz - Cortante a lo largo de z
-Mx - Torsión
-My - Momento respecto a y
-Mz - Momento respecto a z 
-Buscar
-Caso
-IDs (1,5,10-20)
-Todo
-Ocultar filas en cero
-Copiar
-Filas
-Ingrese el valor
-Valor inválido
-Seleccionar material
-Material
-Nuevo...
-Base de datos CEF
-No hay materiales en el modelo. Cree o importe uno primero.
-Área
-Secciones de área
-Áreas
-Dividir áreas en NX x NY
-Dividir áreas en nodos seleccionados
-Seleccionar áreas superpuestas
-Asignar sección a áreas
-Cargas con patrón de coordenadas
-Liberaciones de borde de área
-Fuerzas de área
-Información de áreas seleccionadas
-Divisiones a lo largo de nodos 1-2 (NX)
-Divisiones a lo largo de nodos 1-4 (NY)
-Secciones de área
-Opciones de análisis
-Malla automática de áreas
-Malla automática de barras
-Factor
-Fuerzas internas de área
-Invertir nodos de barra 
-Alinear selección de barras con la primera barra seleccionada
-Invertir ejes de área (intercambiar caras)
-Alinear área con la primera área seleccionada
-Desplazar nodos de área en sentido antihorario
-Conectividad
+Wall design failed: →Falló el diseño del muro: 
+Slab design failed: →Falló el diseño de la losa: 
+The area is not a quadrilateral with four nodes.→El área no es un cuadrilátero de cuatro nudos.
+The area is degenerate.→El área es degenerada.
+The area has no stiffness or size.→El área no tiene rigidez ni tamaño.
+The area is inclined: assign it as wall or slab.→El área está inclinada: asígnela como muro o losa.
+Slab→Losa
+The strength combinations have no results for the slab.→Las combinaciones de resistencia no tienen resultados para la losa.
+The bottom moment exceeds the section strength: increase the thickness.→El momento inferior excede la resistencia de la sección: aumente el espesor.
+The top moment exceeds the section strength: increase the thickness.→El momento superior excede la resistencia de la sección: aumente el espesor.
+Interior column→Columna interior
+Edge column→Columna de borde
+Corner column→Columna esquinera
+Bottom, direction 1→Inferior, dirección 1
+Bottom, direction 2→Inferior, dirección 2
+Top, direction 1→Superior, dirección 1
+Top, direction 2→Superior, dirección 2
+One-way shear per meter→Cortante en una dirección por metro
+Minimum thickness→Espesor mínimo
+Elevation→Elevación
+Areas→Áreas
+Columns→Columnas
+Bottom→Inferior
+Top→Superior
+Zones of additional top bars→Zonas de barras superiores adicionales
+NOTE: →NOTA: 
+Area→Área
+Wall→Muro
+The pier is short: it behaves as a column, check it with the column design.→El segmento de muro (pier) es corto: se comporta como columna, verifíquelo con el diseño de columnas.
+The strength combinations have no results for the wall.→Las combinaciones de resistencia no tienen resultados para el muro.
+The shear exceeds the maximum strength of the section.→El cortante excede la resistencia máxima de la sección.
+No horizontal mesh satisfies the shear: increase the thickness.→Ninguna malla horizontal cumple con el cortante: aumente el espesor.
+No reinforcement option is available: check the bar limits in the settings.→No hay opciones de refuerzo disponibles: revise los límites de barras en la configuración.
+The axial-moment demand exceeds the section strength: increase the thickness or the length.→La demanda axial-momento excede la resistencia de la sección: aumente el espesor o la longitud.
+Axial-moment in the plane→Flexocompresión en el plano
+Shear in the plane→Cortante en el plano
+Shear section limit→Límite de sección por cortante
+Out-of-plane bending, vertical bars→Flexión fuera del plano, barras verticales
+Out-of-plane bending, horizontal bars→Flexión fuera del plano, barras horizontales
+Vertical reinforcement ratio→Cuantía de refuerzo vertical
+Horizontal reinforcement ratio→Cuantía de refuerzo horizontal
+Curtains→Mallas (cortinas)
+Vertical→Vertical
+Horizontal→Horizontal
+Boundary elements→Elementos de borde
+ties→estribos
+The bar does not exist.→La barra no existe.
+The bar has no section.→La barra no tiene sección.
+The section has no material.→La sección no tiene material.
+The material is not steel.→El material no es acero.
+Section type not supported for steel design.→Tipo de sección no soportado para diseño en acero.
+The material is not concrete.→El material no es concreto.
+The section is not rectangular.→La sección no es rectangular.
+The area does not exist.→El área no existe.
+The area has no section.→El área no tiene sección.
+The area is not a shell.→El área no es un elemento tipo cascarón (shell).
+The thickness is not defined.→El espesor no está definido.
+Design error: →Error de diseño: 
+Reinforced concrete→Concreto reforzado
+Beam-column joints→Nudos viga-columna
+Steel members→Elementos de acero
+Base plates→Placas base
+Walls and slabs→Muros y losas
+Beam→Viga
+Column→Columna
+Footing→Zapata
+Steel member→Elemento de acero
+Joint→Nudo
+Base plate→Placa base
+Element→Elemento
+Omitted→Omitido
+Coordinate system→Sistema de coordenadas
+Coordinate system and elements→Sistema de coordenadas y elementos
+Columns, walls and supports→Columnas, muros y apoyos
+Axes→Ejes
+axis→eje
+Plan→Planta
+Details→Detalles
+Section→Sección
+Node→Nudo
+Plan at level→Planta en el nivel
+Scale→Escala
+Elevation on axis→Elevación en el eje
+Reinforcement summary→Resumen de refuerzo
+Left support→Apoyo izquierdo
+Midspan→Centro de luz
+Right support→Apoyo derecho
+Invalid geometry.→Geometría inválida.
+No results for the selected combinations.→Sin resultados para las combinaciones seleccionadas.
+Insufficient effective depth (check the cover).→Altura efectiva insuficiente (revise el recubrimiento).
+More than 2 layers of longitudinal reinforcement are required.→Se requieren más de 2 capas de refuerzo longitudinal.
+Positive bending (bottom tension) - →Flexión positiva (tracción inferior) - 
+ (section insufficient)→ (sección insuficiente)
+Negative bending (top tension) - →Flexión negativa (tracción superior) - 
+Capacity shear (C.21.5.4): Ve = Vg + sum Mpr / ln with Mpr from 1.25 fy; Vg is the largest simple-span shear of the design combinations.→Cortante por capacidad (C.21.5.4): Ve = Vg + sum Mpr / ln con Mpr a partir de 1.25 fy; Vg es el mayor cortante isostático de las combinaciones de diseño.
+Capacity shear (C.21.3.3): Ve = Vg + sum Mn / ln with the nominal moments of the provided steel; Vg is the largest simple-span shear of the design combinations.→Cortante por capacidad (C.21.3.3): Ve = Vg + sum Mn / ln con los momentos nominales del acero suministrado; Vg es el mayor cortante isostático de las combinaciones de diseño.
+Shear section limit Vs ≤ 0.66 sqrt(f'c) bw d - →Límite de sección por cortante Vs ≤ 0.66 sqrt(f'c) bw d - 
+Stirrup spacing < 50 mm at →Espaciamiento de estribos < 50 mm en 
+: increase the stirrup diameter or the section.→: aumente el diámetro del estribo o la sección.
+Shear - →Cortante - 
+Hook anchorage in the left support→Anclaje con gancho en el apoyo izquierdo
+Hook anchorage in the right support→Anclaje con gancho en el apoyo derecho
+DES: reinforcement ratio ≤ 0.025 (C.21.5.2.1)→DES: cuantía de refuerzo ≤ 0.025 (C.21.5.2.1)
+end sections→secciones extremas
+DES: width ≥ 250 mm (C.21.5.1.3)→DES: ancho ≥ 250 mm (C.21.5.1.3)
+DES: bw/h ≥ 0.3 (C.21.5.1.3)→DES: bw/h ≥ 0.3 (C.21.5.1.3)
+DES: clear span ≥ 4d (C.21.5.1.2)→DES: luz libre ≥ 4d (C.21.5.1.2)
+Design moments are taken at the support faces; the nodes of the model are at the member axes.→Los momentos de diseño se toman a caras de apoyo; los nudos del modelo están en los ejes de los elementos.
+BEAM  -  →VIGA  -  
+axis to axis→eje a eje
+supports →apoyos 
+cover→recubrimiento
+ductility→ductilidad
+Combinations evaluated (→Combinaciones evaluadas (
+All the checks pass.→Todas las verificaciones cumplen.
+Zone          Mu+[kN-m] Mu-[kN-m]  As bot req/prov [cm2]  As top req/prov [cm2]  Vu[kN]  s[mm]→Zona          Mu+[kN-m] Mu-[kN-m]  As inf req/sum [cm2]  As sup req/sum [cm2]  Vu[kN]  s[mm]
+Continuous bottom reinforcement: →Refuerzo inferior continuo: 
+ layers)→ capas)
+Continuous top reinforcement: →Refuerzo superior continuo: 
+Extra top bars at each support: →Barras superiores adicionales en cada apoyo: 
+length →longitud 
+ m from the support axis→ m desde el eje del apoyo
+ top layers)→ capas superiores)
+Stirrups →Estribos 
+over →en 
+ m at each support, c/→ m en cada apoyo, c/
+ mm at midspan→ mm en el centro de la luz
+Governing demand/capacity ratio: →Relación demanda/capacidad gobernante: 
+CODE CHECKS (governing combination and location of each one)→VERIFICACIONES NORMATIVAS (combinación y ubicación gobernante de cada una)
+Check→Verificación
+Combination→Combinación
+Location→Ubicación
+Demand→Demanda
+Capacity→Capacidad
+Status→Estado
+FAILS→NO CUMPLE
+demand →demanda 
+capacity →capacidad 
+ - combination → - combinación 
+ - at → - en 
+No bar layout satisfies the reinforcement ratio and clear spacing: change the section or the bar size.→Ninguna distribución de barras cumple con la cuantía y el espaciamiento libre: cambie la sección o el calibre de barra.
+Feasible bar layout (ratio and spacing)→Distribución factible de barras (cuantía y espaciamiento)
+Section insufficient for axial load and bending with the maximum reinforcement ratio: increase the section or f'c.→Sección insuficiente para carga axial y flexión con la cuantía máxima de refuerzo: aumente la sección o f'c.
+Capacity shear Ve = 2 M / lu with the column strength at both ends; the limit given by the strength of the beams at the joints is not applied (conservative).→Cortante por capacidad Ve = 2 M / lu con la resistencia de la columna en ambos extremos; no se aplica el límite dado por la resistencia de las vigas en los nudos (conservador).
+Tie spacing < 50 mm: increase the tie diameter or the section.→Espaciamiento de estribos < 50 mm: aumente el diámetro del estribo o la sección.
+Axial load + biaxial bending (load contour)→Carga axial + flexión biaxial (contorno de carga)
+Maximum axial strength phiPn,max→Resistencia axial máxima phiPn,max
+Shear Vz (ties parallel to z)→Cortante Vz (estribos paralelos a z)
+Shear Vy (ties parallel to y)→Cortante Vy (estribos paralelos a y)
+Shear section limit Vs ≤ 0.66 sqrt(f'c) bw d→Límite de sección por cortante Vs ≤ 0.66 sqrt(f'c) bw d
+DES: smaller dimension ≥ 300 mm (C.21.6.1.1)→DES: dimensión menor ≥ 300 mm (C.21.6.1.1)
+DES: ratio of dimensions (C.21.6.1.2)→DES: relación de dimensiones (C.21.6.1.2)
+DMO: smaller dimension ≥ 250 mm (C.21.3.5.1)→DMO: dimensión menor ≥ 250 mm (C.21.3.5.1)
+DMO: tie diameter ≥ 9.5 mm (C.21.3.5.8)→DMO: diámetro de estribo ≥ 9.5 mm (C.21.3.5.8)
+Slenderness klu/r ≤ 100 (C.10.10)→Esbeltez klu/r ≤ 100 (C.10.10)
+COLUMN  -  →COLUMNA  -  
+local y axis→eje local y
+local z axis→eje local z
+height→altura
+Longitudinal reinforcement: →Refuerzo longitudinal: 
+ per b face, → por cara b, 
+ per h face)→ por cara h)
+ratio→cuantía
+load contour exponent →exponente de contorno de carga 
+Ties →Estribos 
+ legs // y, → ramas // y, 
+ legs // z): c/→ ramas // z): c/
+ m at each end, c/→ m en cada extremo, c/
+ mm elsewhere→ mm en el resto
+Capacity shear→Cortante por capacidad
+DMO column that does not satisfy the strong column check: confinement ties over the full height (C.21.3.6.3).→Columna DMO que no cumple la verificación de columna fuerte: estribos de confinamiento en toda la altura (C.21.3.6.3).
+Compression lap→Traslapo a compresión
+ mm, hook anchorage in the footing→ mm, anclaje con gancho en la zapata
+There are no load combinations or assigned load cases. Create the combinations (or assign load cases) first and then select them in Design > Design combinations.→No hay combinaciones de carga ni casos de carga asignados. Cree las combinaciones (o asigne casos de carga) primero y luego selecciónelos en Diseño > Combinaciones de diseño.
+Strength: →Resistencia: 
+ (all combinations; assign them explicitly in Design > Design combinations)→ (todas las combinaciones; asígnelas explícitamente en Diseño > Combinaciones de diseño)
+Service (footings): →Servicio (zapatas): 
+not assigned, factored / 1.4 is used→no asignado, se usa mayorado / 1.4
+There are no bar analysis results: run the analysis before designing beams and columns.→No hay resultados de análisis de barras: ejecute el análisis antes de diseñar vigas y columnas.
+No bar results for: →Sin resultados de barra para: 
+ (was the analysis run with them?)→ (¿se ejecutó el análisis con ellos?)
+Footing node →Nudo de zapata 
+The member has no results for the selected combinations.→El elemento no tiene resultados para las combinaciones seleccionadas.
+The bending plane is the weak local axis (the bar has local y vertical).→El plano de flexión es el eje local débil (la barra tiene el eje local y vertical).
+Bot →Inf 
+Top →Sup 
+/support→/apoyo
+Stir →Est 
+Tie →Est 
+Strong column - weak beam (sum Mnc >= →Columna fuerte - viga débil (sum Mnc >= 
+ sum Mnb), → sum Mnb), 
+plane about y→plano alrededor de y
+plane about z→plano alrededor de z
+node →nudo 
+Columns of the story that do not satisfy sum Mnc >= →Columnas del piso que no cumplen sum Mnc >= 
+ sum Mnb (C.21.3.6.3)→ sum Mnb (C.21.3.6.3)
+story z = →piso z = 
+DMO: this column supports a joint where sum Mnc < →DMO: esta columna soporta un nudo donde sum Mnc < 
+ sum Mnb; ties of the confinement zone are placed over the full height (C.21.3.6.3) and the column is not counted in the lateral strength and stiffness.→ sum Mnb; los estribos de la zona de confinamiento se colocan en toda la altura (C.21.3.6.3) y la columna no se considera en la resistencia ni rigidez lateral.
+Strong column - weak beam: Mnc nominal with the factored axial load of lowest strength; Mnb nominal with the provided steel.→Columna fuerte - viga débil: Mnc nominal con la carga axial mayorada de menor resistencia; Mnb nominal con el acero suministrado.
+The node no longer exists in the model.→El nudo ya no existe en el modelo.
+No vertical column arrives at this node (a beam is supported): the footing is designed with the node reactions and the support dimensions you entered.→Ninguna columna vertical llega a este nudo (apoya una viga): la zapata se diseña con las reacciones del nudo y las dimensiones de apoyo ingresadas.
+The node has no reactions for the selected combinations (is it a restrained node and was the analysis run?).→El nudo no tiene reacciones para las combinaciones seleccionadas (¿es un nudo restringido y se ejecutó el análisis?).
+The service cases have no reactions at this node: factored / 1.4 is used.→Los casos de servicio no tienen reacciones en este nudo: se usa mayorado / 1.4.
+CEF3D - Reinforced concrete design - →CEF3D - Diseño de concreto reforzado - 
+Units: kN, m, MPa, cm2, mm (unless stated otherwise)→Unidades: kN, m, MPa, cm2, mm (a menos que se indique lo contrario)
+SUMMARY→RESUMEN
+FAILS →NO CUMPLE 
+ on b, → en b, 
+ on h)→ en h)
+, clear cover →, recubrimiento libre 
+   Top: →   Superior: 
+lap→traslapo
+The hook of the bottom bars (12db) does not fit in the depth h.→El gancho de las barras inferiores (12db) no cabe en la altura h.
+The hook of the top bars (12db) does not fit in the depth h.→El gancho de las barras superiores (12db) no cabe en la altura h.
+The hook of the extra top bars (12db) does not fit in the depth h.→El gancho de las barras superiores adicionales (12db) no cabe en la altura h.
+The width bw is insufficient for the cover and the stirrup.→El ancho bw es insuficiente para el recubrimiento y el estribo.
+Clear spacing between bottom bars is less than max(db, 25 mm): two layers are required.→El espaciamiento libre entre barras inferiores es menor que máx(db, 25 mm): se requieren dos capas.
+Clear spacing between top bars at the support is less than max(db, 25 mm): two layers are required.→El espaciamiento libre entre barras superiores en el apoyo es menor que máx(db, 25 mm): se requieren dos capas.
+No splice position outside the forbidden zones: check the bar lengths.→No hay posición de traslapo fuera de las zonas prohibidas: revise las longitudes de las barras.
+ pieces, splice → tramos, traslapo 
+Tension class A→Tracción clase A
+Tension class B→Tracción clase B
+at →en 
+ per support→ por apoyo
+ (supports) · c/→ (apoyos) · c/
+ (midspan)→ (centro de luz)
+Clear span→Luz libre
+Axis to axis→Eje a eje
+ m from the axis→ m desde el eje
+The hook foot (12db) crosses the column axis; verify the foundation.→La pata del gancho (12db) cruza el eje de la columna; verifique la cimentación.
+At least 2 bars per face are required.→Se requieren al menos 2 barras por cara.
+Clear spacing between bars is less than max(40 mm, 1.5db).→El espaciamiento libre entre barras es menor que máx(40 mm, 1.5db).
+Bars spaced more than 150 mm apart: supplementary crossties are required (not drawn).→Barras espaciadas más de 150 mm: se requieren estribos suplementarios (no dibujados).
+DES: splices only in the central half of the column; verify the position of the splice drawn at the floor.→DES: traslapos solo en la mitad central de la columna; verifique la posición del traslapo dibujado en el piso.
+The bar is longer than the commercial length: split it with a splice in the central half.→La barra supera la longitud comercial: divídala con un traslapo en la mitad central.
+Compression→Compresión
+at the top of the column→en la parte superior de la columna
+ (zones)→ (zonas)
+lower beam / joint (h→viga inferior / nudo (h
+foundation→cimentación
+beam (h→viga (h
+ dowel→ arranque (dowel)
+SECTION X-X→SECCIÓN X-X
+SECTION Y-Y→SECCIÓN Y-Y
+The hook of the X bars is trimmed to →El gancho de las barras en X se recorta a 
+ mm (12db does not fit in h).→ mm (12db no cabe en h).
+The hook of the Y bars is trimmed to →El gancho de las barras en Y se recorta a 
+Bar spacing greater than 300 mm.→Espaciamiento de barras mayor a 300 mm.
+Cover less than 70 mm (concrete cast against the soil).→Recubrimiento menor a 70 mm (concreto fundido contra el suelo).
+dowel above the footing→arranque (dowel) sobre la zapata
+Mark→Marca
+SPLICE SCHEDULE→CUADRO DE TRASLAPOS
+Splices→Traslapos
+Bar→Barra
+Type→Tipo
+Lap mm→Traslapo mm
+Mark;Quantity;Bar;Description;Segments (m);Cut length (m);Total length (m);Mass (kg)
+→Marca;Cantidad;Barra;Descripción;Segmentos (m);Longitud de corte (m);Longitud total (m);Masa (kg)
+
+Splice→Traslapo
+at the top of the wall→en la parte superior del muro
+along the height→a lo largo de la altura
+DES: the splices of the vertical bars must be staggered; verify them in the construction drawings.→DES: los traslapos de las barras verticales deben ir alternados; verifíquelos en los planos constructivos.
+The pier is short: it behaves as a column.→El segmento de muro (pier) es corto: se comporta como columna.
+boundary→borde
+SECTION A-A→SECCIÓN A-A
+WALL DETAIL - ELEVATION→DETALLE DE MURO - ELEVACIÓN
+Tension→Tracción
+in the span→en el vano
+at midspan→en el centro de la luz
+The additional top bars have many groups; the schedule lists the first 12.→Las barras superiores adicionales tienen muchos grupos; la cartilla lista los primeros 12.
+Bar quantities are for the panel bounding box; adjust them at the openings and the edges.→Las cantidades de barras corresponden al rectángulo envolvente del panel; ajústelas en los vanos y bordes.
+SLAB PANEL - PLAN→PANEL DE LOSA - PLANTA
+Direction 1 at →Dirección 1 a 
+ deg from the global X axis→ grados desde el eje X global
+TYPICAL SECTION (vertical scale exaggerated)→SECCIÓN TÍPICA (escala vertical exagerada)
+service combinations→combinaciones de servicio
+factored envelope / →envolvente mayorada / 
+No reactions for the selected combinations.→Sin reacciones para las combinaciones seleccionadas.
+The vertical reaction does not compress the soil in any combination (check the sign of Fz).→La reacción vertical no comprime el suelo en ninguna combinación (revise el signo de Fz).
+Net compression on the soil→Compresión neta sobre el suelo
+Invalid bearing capacity.→Capacidad portante inválida.
+The footing is smaller than the column.→La zapata es más pequeña que la columna.
+base of the footing→base de la zapata
+Soil pressure (service)→Presión en el suelo (servicio)
+most loaded corner→esquina más cargada
+Net compression with self weight (no uplift)→Compresión neta con peso propio (sin levantamiento)
+Overturning about Y (FS)→Volcamiento alrededor de Y (FS)
+Overturning about X (FS)→Volcamiento alrededor de X (FS)
+Sliding was not checked (friction coefficient is 0).→No se verificó deslizamiento (coeficiente de fricción es 0).
+Punching shear (with moment transfer)→Punzonamiento (con transferencia de momento)
+perimeter at d/2 from the column→perímetro a d/2 de la columna
+One-way shear, direction X→Cortante en una dirección, dirección X
+section at d from the column face→sección a d de la cara de la columna
+One-way shear, direction Y→Cortante en una dirección, dirección Y
+column face (per m)→cara de la columna (por m)
+ (thickness insufficient)→ (espesor insuficiente)
+Flexure, bars parallel to X→Flexión, barras paralelas a X
+Flexure, bars parallel to Y→Flexión, barras paralelas a Y
+Minimum steel (shrinkage and temperature), X→Acero mínimo (retracción y temperatura), X
+Minimum steel (shrinkage and temperature), Y→Acero mínimo (retracción y temperatura), Y
+Depth above the bottom steel ≥ 150 mm (C.15.7)→Altura sobre el acero inferior ≥ 150 mm (C.15.7)
+Maximum bar spacing (3h or 450 mm)→Espaciamiento máximo de barras (3h o 450 mm)
+Development of the bars (straight bar does not fit: 90-degree hook)→Desarrollo de las barras (barra recta no cabe: gancho a 90 grados)
+Development of the bars (straight)→Desarrollo de las barras (recta)
+from the column face to the edge→desde la cara de la columna hasta el borde
+Bearing on the footing (C.10.14 / C.15.8)→Aplastamiento sobre la zapata (C.10.14 / C.15.8)
+column-footing interface→interfaz columna-zapata
+Dowel area ≥ 0.005 Ag (C.15.8.2.1)→Área de arranques (dowels) ≥ 0.005 Ag (C.15.8.2.1)
+Excess bearing carried by dowels (phi fy As)→Exceso de aplastamiento tomado por los arranques (phi fy As)
+Compression development of the dowels in the footing→Desarrollo a compresión de los arranques en la zapata
+footing depth above the bottom steel→altura de la zapata sobre el acero inferior
+Service loads include the footing self weight; the weight of the soil above the footing is not included. Horizontal reactions are applied at the footing thickness.→Las cargas de servicio incluyen el peso propio de la zapata; no se incluye el peso del suelo sobre la zapata. Las reacciones horizontales se aplican en el espesor de la zapata.
+ISOLATED FOOTING  -  →ZAPATA AISLADA  -  
+Column / support →Columna / apoyo 
+Strength combinations (→Combinaciones de resistencia (
+Service loads: →Cargas de servicio: 
+Reinforcement parallel to X: As→Refuerzo paralelo a X: As
+Reinforcement parallel to Y: As→Refuerzo paralelo a Y: As
+Dowels: →Arranques (dowels): 
+, lap →, traslapo 
+Development: ld→Desarrollo: ld
+ mm, available→ mm, disponible
+The column local axes are not available.→Los ejes locales de la columna no están disponibles.
+plane of local y→plano de y local
+plane of local z→plano de z local
+Joint shear→Cortante en el nudo
+Capacity design→Diseño por capacidad
+Bearing at the beam-column contact→Aplastamiento en el contacto viga-columna
+Column f'c against floor f'c→f'c de la columna frente a f'c del entrepiso
+Column f'c is lower than the allowed ratio of the floor f'c: extend the column concrete into the floor or use the reduced strength procedure.→El f'c de la columna es menor que la relación permitida respecto al f'c del entrepiso: extienda el concreto de la columna en el entrepiso o use el procedimiento de resistencia reducida.
+Column shear in the joint estimated as sum of probable beam moments / average column height; bearing area A2 spread at 1:2 and limited by the column width.→Cortante de columna en el nudo estimado como suma de momentos probables de vigas / altura promedio de columna; área de apoyo A2 proyectada 1:2 y limitada por el ancho de la columna.
+bar→barra
+nodes→nudos
+bar →barra 
+from node →desde nudo 
+the selected bars do not form a single continuous chain (branches, loops or gaps).→las barras seleccionadas no forman una única cadena continua (ramificaciones, bucles o discontinuidades).
+the bars are not connected in sequence.→las barras no están conectadas en secuencia.
+the bars are not collinear (the member would not be straight).→las barras no son colineales (el elemento no sería recto).
+Concrete bearing [fraction of the strength]→Aplastamiento del concreto [fracción de la resistencia]
+Plate thickness, required against provided→Espesor de placa, requerido frente a suministrado
+Plate overhang beyond the column→Voladizo de la placa más allá de la columna
+Anchor rod tension, steel→Tracción en perno de anclaje, acero
+Anchor group tension, concrete breakout→Tracción en grupo de anclajes, arrancamiento del concreto
+Anchor rod shear, steel→Cortante en perno de anclaje, acero
+Anchor tension and shear combined→Tracción y cortante combinados en anclajes
+Anchor distance to the pedestal edge→Distancia del anclaje al borde del pedestal
+Anchor distance to the plate edge→Distancia del anclaje al borde de la placa
+Design Guide 1 method; biaxial moments are checked one axis at a time with the full axial load.→Método de la Guía de Diseño 1; los momentos biaxiales se verifican un eje a la vez con la carga axial completa.
+Anchors: headed rods, steel area 0.75 Ab, cracked concrete without edge reduction; pullout is not checked.→Anclajes: barras con cabeza, área de acero 0.75 Ab, concreto fisurado sin reducción por borde; no se verifica extracción (pullout).
+Shear is first resisted by friction with the compression force; anchors take the rest, shared by all rods.→El cortante es resistido primero por fricción con la fuerza de compresión; los anclajes toman el resto, repartido entre todos los pernos.
+Base plate: profile not supported.→Placa base: perfil no soportado.
+The bar has no analysis results.→La barra no tiene resultados de análisis.
+The bar has no analysis results for the design combinations.→La barra no tiene resultados de análisis para las combinaciones de diseño.
+Demands are the end forces of the column bar at its base.→Las demandas son las fuerzas en el extremo de la barra de columna en su base.
+The tube wall is too slender for compression.→La pared del tubo es demasiado esbelta para compresión.
+Slender elements in compression: Q reduction applied.→Elementos esbeltos en compresión: se aplica reducción Q.
+Torsional buckling governs.→Gobierna el pandeo torsional.
+Slender web in flexure is not implemented.→Alma esbelta en flexión no está implementada.
+Noncompact web.→Alma no compacta.
+Slender flange.→Aleta (patín) esbelta.
+Noncompact flange.→Aleta (patín) no compacta.
+Lateral-torsional buckling governs.→Gobierna el pandeo lateral-torsional.
+Slender tube walls in flexure are not implemented.→Paredes de tubo esbeltas en flexión no están implementadas.
+Bending of angles is not implemented.→Flexión de ángulos no está implementada.
+Noncompact wall.→Pared no compacta.
+Slender wall.→Pared esbelta.
+The tube wall is too slender for flexure.→La pared del tubo es demasiado esbelta para flexión.
+Line→Línea
+Two parallel lines→Dos líneas paralelas
+C shape→En forma de C
+Box→En caja
+Bolt pattern longer than 965 mm: fnv reduced to 83.3 % (Table F.2.10.3-2).→Patrón de pernos más largo de 965 mm: fnv reducido al 83.3 % (Tabla F.2.10.3-2).
+Bolt shear→Cortante en pernos
+Bolt tension→Tracción en pernos
+Bolt shear and tension combined→Cortante y tracción combinados en pernos
+Bearing and tear-out→Aplastamiento y desgarramiento
+The bolt grade has no pretension: slip-critical check omitted.→El grado del perno no tiene pretensión: se omite verificación por deslizamiento crítico.
+Slip resistance→Resistencia al deslizamiento
+Minimum spacing along x→Espaciamiento mínimo a lo largo de x
+Minimum spacing along y→Espaciamiento mínimo a lo largo de y
+Minimum edge distance→Distancia mínima al borde
+Block shear, load along y→Bloque de cortante, carga a lo largo de y
+Block shear, load along x→Bloque de cortante, carga a lo largo de x
+Plate tension, yielding and rupture→Tracción en placa, fluencia y rotura
+Plate shear, yielding and rupture→Cortante en placa, fluencia y rotura
+Elastic method with the worst sign combination of the forces; prying action and plate bending are not checked.→Método elástico con la peor combinación de signos de las fuerzas; no se verifican el efecto palanca (prying action) ni la flexión de la placa.
+Tear-out uses the smallest clear distance of the group; the plate section is the strip of the bolt group.→El desgarramiento usa la menor distancia libre del grupo; la sección de la placa es la franja del grupo de pernos.
+The weld group has no length or no size.→El grupo de soldadura no tiene longitud o no tiene tamaño.
+Welded connection→Conexión soldada
+Weld force per length [kN/m]→Fuerza de soldadura por longitud [kN/m]
+Weld leg size, required against provided→Tamaño de cateto de soldadura, requerido frente a suministrado
+Base metal shear rupture [kN/m]→Rotura por cortante del metal base [kN/m]
+Minimum leg size→Tamaño mínimo de cateto
+Maximum leg size→Tamaño máximo de cateto
+Minimum length of each fillet weld segment (4 x leg size)→Longitud mínima de cada segmento de soldadura de filete (4 x tamaño de cateto)
+Vector elastic method with the worst sign combination; the force normal to the plane is added to the perpendicular component.→Método elástico vectorial con la peor combinación de signos; la fuerza normal al plano se suma a la componente perpendicular.
+Directional strength increase not used.→No se usa incremento direccional de resistencia.
+The material has no yield stress fy.→El material no tiene esfuerzo de fluencia fy.
+The bar has no nodes.→La barra no tiene nudos.
+The bar has no length.→La barra no tiene longitud.
+No design combinations selected.→No se seleccionaron combinaciones de diseño.
+Tension, yielding→Tracción, fluencia
+Tension, rupture→Tracción, rotura
+Flexure about local y→Flexión alrededor de y local
+Flexure about local z→Flexión alrededor de z local
+Shear along local z→Cortante a lo largo de z local
+Shear along local y→Cortante a lo largo de y local
+Combined axial force and bending→Fuerza axial y flexión combinadas
+Slenderness KL/r→Esbeltez KL/r
+Slenderness L/r→Esbeltez L/r
+Flexural-torsional buckling of channels and shear center eccentricity are not checked.→No se verifican el pandeo flexotorsional de canales ni la excentricidad del centro de cortante.
+Angles: axial force only, the eccentricity of the connection is not considered.→Ángulos: solo fuerza axial, no se considera la excentricidad de la conexión.
+Fillets are neglected in the section properties.→Se desprecian los filetes (radios de acuerdo) en las propiedades de la sección.
+Moments amplified with B1 (Cm from the settings, K1: 1); use the second order option when the analysis includes P-Delta.→Momentos amplificados con B1 (Cm de la configuración, K1: 1); use la opción de segundo orden cuando el análisis incluya P-Delta.
+Material→Material
+Length→Longitud
+The section dimensions are incomplete.→Las dimensiones de la sección están incompletas.
+OK→Aceptar
+Cancel→Cancelar
+Walls and slabs - assign to selected areas→Muros y losas - asignar a áreas seleccionadas
+Element type→Tipo de elemento
+Automatic (by orientation)→Automático (por orientación)
+Clear cover [mm] (0: settings)→Recubrimiento libre [mm] (0: configuración)
+Reinforcement fy [MPa] (0: settings)→fy del refuerzo [MPa] (0: configuración)
+Concrete fc [MPa] (0: material)→f'c del concreto [MPa] (0: material)
+Energy dissipation capacity→Capacidad de disipación de energía
+Main bar (wall: vertical, slab: direction 1)→Barra principal (muro: vertical, losa: dirección 1)
+Secondary bar (wall: horizontal, slab: direction 2)→Barra secundaria (muro: horizontal, losa: dirección 2)
+Wall curtains→Mallas del muro
+Automatic→Automático
+Wall boundary elements→Elementos de borde del muro
+Always→Siempre
+Never→Nunca
+Slab direction 1 angle from global X [deg]→Ángulo de dirección 1 de losa desde X global [grados]
+Only shell areas with a concrete material are designed. Walls use the plane vertical direction, slabs use the angle above.→Solo se diseñan áreas tipo shell con material de concreto. Los muros usan la dirección vertical del plano, las losas usan el ángulo anterior.
+Select areas first.→Seleccione áreas primero.
+Invalid value.→Valor inválido.
+ area(s) assigned.→ área(s) asignada(s).
+ skipped (not a concrete shell).→ omitida(s) (no es shell de concreto).
+Concrete design - assign to selected bars→Diseño de concreto - asignar a barras seleccionadas
+Member type→Tipo de elemento
+Automatic (by slope)→Automático (por pendiente)
+Clear cover to the stirrup [cm]→Recubrimiento libre al estribo [cm]
+Stirrup / tie bar→Barra de estribo
+Longitudinal bar→Barra longitudinal
+Beams: support width if no column arrives [cm]→Vigas: ancho de apoyo si no llega columna [cm]
+Columns: effective length factor K→Columnas: factor de longitud efectiva K
+Complete member (support to support)→Elemento completo (apoyo a apoyo)
+Detect automatically→Detectar automáticamente
+Group the selected bars as ONE member→Agrupar las barras seleccionadas como UN solo elemento
+Each bar on its own→Cada barra por separado
+Automatic: collinear bars of the same section are joined; a beam stops at columns and supports, a column stops at beams and supports. Use the group option to force the bars of a member.→Automático: se unen barras colineales de igual sección; una viga se detiene en columnas y apoyos, una columna se detiene en vigas y apoyos. Use la opción de agrupar para forzar las barras de un elemento.
+Select bars first.→Seleccione barras primero.
+Select at least two bars to group them.→Seleccione al menos dos barras para agruparlas.
+ bar(s) assigned.→ barra(s) asignada(s).
+ skipped (not a rectangular concrete section).→ omitida(s) (no es sección rectangular de concreto).
+Footing design - assign to selected nodes→Diseño de zapatas - asignar a nudos seleccionados
+Net allowable bearing pressure qa [kPa]→Capacidad portante admisible neta qa [kPa]
+Plan dimension B along X [m] (0: auto)→Dimensión en planta B a lo largo de X [m] (0: auto)
+Plan dimension L along Y [m] (0: auto)→Dimensión en planta L a lo largo de Y [m] (0: auto)
+Thickness h [m] (0: auto)→Espesor h [m] (0: auto)
+Column / support dimension along X [cm]→Dimensión de columna / apoyo a lo largo de X [cm]
+Column / support dimension along Y [cm]→Dimensión de columna / apoyo a lo largo de Y [cm]
+If a beam (not a column) bears on the footing, enter the dimensions of the support (pedestal or bearing width). The footing is designed with the node reactions.→Si una viga (no una columna) apoya sobre la zapata, ingrese las dimensiones del apoyo (pedestal o ancho de apoyo). La zapata se diseña con las reacciones del nudo.
+Clear cover to the soil [cm]→Recubrimiento libre contra el suelo [cm]
+Bar size→Calibre de barra
+(automatic: service cases of Design combinations, or factored / 1.4)→(automático: casos de servicio de Combinaciones de diseño, o mayorado / 1.4)
+Service case / combination→Caso / combinación de servicio
+The model has no load cases or combinations: create them first (the footing design uses the node reactions).→El modelo no tiene casos ni combinaciones de carga: créelos primero (el diseño de zapatas usa las reacciones de los nudos).
+Soil-concrete friction coefficient (0: no sliding check)→Coeficiente de fricción suelo-concreto (0: sin verificación de deslizamiento)
+Select nodes first.→Seleccione nudos primero.
+ footing(s) assigned.→ zapata(s) asignada(s).
+ node(s) have no restraints (no reactions will be available).→ nudo(s) no tienen restricciones (no habrá reacciones disponibles).
+Steel design - assign to selected bars→Diseño en acero - asignar a barras seleccionadas
+Effective length factor Ky (about local y)→Factor de longitud efectiva Ky (alrededor de y local)
+Effective length factor Kz (about local z)→Factor de longitud efectiva Kz (alrededor de z local)
+Unbraced length Ly [m] (0: bar length)→Longitud no arriostrada Ly [m] (0: longitud de barra)
+Unbraced length Lz [m] (0: bar length)→Longitud no arriostrada Lz [m] (0: longitud de barra)
+Lateral-torsional length Lb [m] (0: bar length)→Longitud lateral-torsional Lb [m] (0: longitud de barra)
+Torsional length Lt [m] (0: bar length)→Longitud torsional Lt [m] (0: longitud de barra)
+Moment gradient factor Cb (0: computed)→Factor de gradiente de momento Cb (0: calculado)
+Shear lag factor U (0: settings)→Factor de rezago de cortante U (0: configuración)
+Net area / gross area (0: settings)→Área neta / área bruta (0: configuración)
+Base plate on supports→Placa base en apoyos
+Settings→Configuración
+No→No
+Yes→Sí
+The analysis includes second order effects (no B1 amplification)→El análisis incluye efectos de segundo orden (sin amplificación B1)
+Each bar is one member. Local y is the strong axis. Only bars with a steel material and a supported profile are designed.→Cada barra es un elemento. El eje local y es el eje fuerte. Solo se diseñan barras con material de acero y perfil soportado.
+ skipped (not a steel profile).→ omitida(s) (no es perfil de acero).
+Interaction diagram→Diagrama de interacción
+Governing demand→Demanda gobernante
+Apply→Aplicar
+This column has no stored interaction data.→Esta columna no tiene datos de interacción almacenados.
+The axial load is outside the section capacity.→La carga axial está fuera de la capacidad de la sección.
+Design combinations→Combinaciones de diseño
+There are no load cases or combinations in the model. Create the load cases and the combinations first, run the analysis, and then select here the ones used for the design.→No hay casos ni combinaciones de carga en el modelo. Cree los casos y combinaciones de carga primero, ejecute el análisis y luego seleccione aquí los que se usarán para el diseño.
+Mark the combinations (or load cases) used by the design. [C]: combination. Each one must have analysis results. Strength: beams, columns and footings. Service: soil pressure, overturning and sliding of footings (if none is marked, factored / 1.4 is used).→Marque las combinaciones (o casos de carga) usados por el diseño. [C]: combinación. Cada uno debe tener resultados de análisis. Resistencia: vigas, columnas y zapatas. Servicio: presión en el suelo, volcamiento y deslizamiento de zapatas (si no se marca ninguno, se usa mayorado / 1.4).
+Strength design→Diseño por resistencia
+Service (footings)→Servicio (zapatas)
+All combinations→Todas las combinaciones
+None→Ninguna
+Mark at least one combination or load case for the strength design.→Marque al menos una combinación o caso de carga para el diseño por resistencia.
+Design settings→Configuración de diseño
+Defaults→Valores por defecto
+Parameters→Parámetros
+Reinforcement bars→Barras de refuerzo
+Group→Grupo
+Description→Descripción
+Value→Valor
+Unit→Unidad
+Name→Nombre
+Diameter→Diámetro
+Invalid value: →Valor inválido: 
+Invalid reinforcement bar: name, diameter and area are required.→Barra de refuerzo inválida: se requieren nombre, diámetro y área.
+The catalog needs at least two bars.→El catálogo necesita al menos dos barras.
+Bars must be sorted by increasing diameter.→Las barras deben ordenarse por diámetro creciente.
+Connections and base plates→Conexiones y placas base
+Calculate→Calcular
+Save report→Guardar memoria
+Sketch DXF→Esquema DXF
+Connection→Conexión
+Bolted→Apernada
+Welded→Soldada
+Bolt grade→Grado del perno
+Bolt diameter→Diámetro del perno
+Shear plane→Plano de corte
+Threads included→Roscas incluidas
+Threads excluded→Roscas excluidas
+Slip-critical connection→Conexión de deslizamiento crítico
+Bolts along x→Pernos a lo largo de x
+Bolts along y→Pernos a lo largo de y
+Spacing along x [mm]→Espaciamiento a lo largo de x [mm]
+Spacing along y [mm]→Espaciamiento a lo largo de y [mm]
+Edge distance along y [mm]→Distancia al borde a lo largo de y [mm]
+Edge distance along x [mm]→Distancia al borde a lo largo de x [mm]
+Plate thickness [mm]→Espesor de placa [mm]
+Plate fy [MPa]→fy de la placa [MPa]
+Plate fu [MPa]→fu de la placa [MPa]
+Block shear factor Ubs→Factor de bloque de cortante Ubs
+Force along x [kN]→Fuerza a lo largo de x [kN]
+Force along y [kN]→Fuerza a lo largo de y [kN]
+Tension normal to the plane [kN]→Tracción normal al plano [kN]
+Moment in the plane [kN-m]→Momento en el plano [kN-m]
+Weld group→Grupo de soldadura
+Length of the lines [mm]→Longitud de las líneas [mm]
+Width of the group [mm]→Ancho del grupo [mm]
+Fillet leg size [mm]→Tamaño del cateto de filete [mm]
+Thinner part thickness [mm]→Espesor de la parte más delgada [mm]
+Force normal to the plane [kN]→Fuerza normal al plano [kN]
+The lines are vertical (along y); x is the horizontal axis of the group.→Las líneas son verticales (a lo largo de y); x es el eje horizontal del grupo.
+Column depth d [mm]→Altura de columna d [mm]
+Column width bf [mm]→Ancho de columna bf [mm]
+Flange thickness tf [mm]→Espesor de aleta tf [mm]
+Plate N along d [mm] (0: automatic)→Placa N a lo largo de d [mm] (0: automático)
+Plate B along bf [mm] (0: automatic)→Placa B a lo largo de bf [mm] (0: automático)
+Plate thickness [mm] (0: automatic)→Espesor de placa [mm] (0: automático)
+Pedestal f'c [MPa]→f'c del pedestal [MPa]
+Anchor rods (even number)→Pernos de anclaje (número par)
+Anchor rod diameter [mm]→Diámetro de perno de anclaje [mm]
+Anchor embedment depth [mm]→Profundidad de embebido del anclaje [mm]
+Anchor distance to the plate edge [mm]→Distancia del anclaje al borde de la placa [mm]
+Axial force Pu [kN] (compression +)→Fuerza axial Pu [kN] (compresión +)
+Moment about the strong axis [kN-m]→Momento alrededor del eje fuerte [kN-m]
+Moment about the weak axis [kN-m]→Momento alrededor del eje débil [kN-m]
+Shear Vu [kN]→Cortante Vu [kN]
+Nodes→Nudos
+Input→Entrada
+Calculate first.→Calcule primero.
+Design drawings (DXF)→Planos de diseño (DXF)
+Active system→Sistema activo
+Automatic (columns, walls and supports)→Automático (columnas, muros y apoyos)
+Axes from the coordinate system→Ejes del sistema de coordenadas
+Folder→Carpeta
+Scale: 1 to→Escala: 1 a
+Text height on paper [mm]→Altura de texto en papel [mm]
+Labels→Etiquetas
+Names and sections→Nombres y secciones
+Names, sections and reinforcement→Nombres, secciones y refuerzo
+Axes drawing→Plano de ejes
+Plans by level→Plantas por nivel
+Elevations by axis→Elevaciones por eje
+Reinforcement details of all the elements (batch)→Detalles de refuerzo de todos los elementos (lote)
+Levels→Niveles
+The reinforcement labels come from the last design run. Layer colors and sizes: Design settings.→Las etiquetas de refuerzo provienen de la última ejecución de diseño. Colores y tamaños de capa: Configuración de diseño.
+Export→Exportar
+Choose a folder.→Elija una carpeta.
+Design results→Resultados de diseño
+Recalculate→Recalcular
+Reinforcement detail→Detalle de refuerzo
+All DXF files→Todos los archivos DXF
+Connection design→Diseño de conexiones
+All→Todos
+Does not pass→No cumple
+Reinforcement→Refuerzo
+Ratio→Cuantía / Relación
+What fails (check [combination])→Qué falla (verificación [combinación])
+Nothing assigned: use the Design menu to assign beams, columns, footings, walls and slabs.→Nada asignado: use el menú Diseño para asignar vigas, columnas, zapatas, muros y losas.
+The results could not be stored: →No se pudieron almacenar los resultados: 
+OUTDATED: the model or the design parameters changed after this run. Use Recalculate.→DESACTUALIZADO: el modelo o los parámetros de diseño cambiaron después de esta ejecución. Use Recalcular.
+Error→Error
+Code: →Código: 
+This element has no design to detail.→Este elemento no tiene diseño para detallar.
+Select a designed column.→Seleccione una columna diseñada.
+ detail(s) exported.→ detalle(s) exportado(s).
+Shell forces of the selected areas→Fuerzas en elementos shell de las áreas seleccionadas
+Element mean→Promedio del elemento
+Gauss points→Puntos de Gauss
+The model has no load cases.→El modelo no tiene casos de carga.
+No results for this case.→Sin resultados para este caso.
+Element mean from nodal forces.→Promedio del elemento a partir de fuerzas nodales.
+Consistency displacements / nodal forces→Consistencia desplazamientos / fuerzas nodales
+Reinforcement detail - →Detalle de refuerzo - 
+Fit→Ajustar
+Export DXF→Exportar DXF
+Bar schedule CSV→Cartilla de hierro CSV
+Wheel: zoom - drag: pan - double click: fit→Rueda: zoom - arrastrar: desplazar - doble clic: ajustar
+Start Node→Nudo inicial
+End Node→Nudo final
+Release Degree of Freedom→Liberar grados de libertad
+Loads→Cargas
+Case→Caso
+Fraction→Fracción
+Distance→Distancia
+Global→Global
+Local→Local
+Delete→Eliminar
+Replace→Reemplazar
+Distributed Loads on Bars→Cargas distribuidas en barras
+Materials→Materiales
+Load DB→Cargar BD
+Import...→Importar...
+Edit/Create→Editar/Crear
+<→<
+>→>
+Save→Guardar
+Could not load database.→No se pudo cargar la base de datos.
+Kinematic Constraints→Restricciones cinemáticas
+New→Nuevo
+Diaphragm→Diafragma
+Plate→Placa
+Body→Cuerpo rígido
+Weld→Soldadura
+Equal→Igualdad
+Check input data→Verificar datos de entrada
+Assign Nodal Loads→Asignar cargas nodales
+Sections→Secciones
+Calculate Properties→Calcular propiedades
+Edit/Create/Delete→Editar/Crear/Eliminar
+Automesh Bars→Enmallar barras automáticamente
+Automesh Areas→Enmallar áreas automáticamente
+AnalysisOptions→Opciones de análisis
+Enter offsets for x, y, z→Ingrese desplazamientos para x, y, z
+Offset X→Desplazamiento X
+Offset Y→Desplazamiento Y
+Offset Z→Desplazamiento Z
+Enter rotation angles in ° e.g.: 45:→Ingrese ángulos de rotación en ° ej.: 45:
+Rotation X (r1)→Rotación X (r1)
+Rotation Y (r2)→Rotación Y (r2)
+Rotation Z (r3)→Rotación Z (r3)
+Enter rotation center:→Ingrese centro de rotación:
+Center X→Centro X
+Center Y→Centro Y
+Center Z→Centro Z
+Enter replication direction:→Ingrese dirección de replicación:
+Direction X→Dirección X
+Direction Y→Dirección Y
+Direction Z→Dirección Z
+Enter spacings separated by ,.→Ingrese espaciamientos separados por ,.
+Example: 2@3.5 or 1,5.3,3→Ejemplo: 2@3.5 o 1,5.3,3
+Spacings: →Espaciamientos: 
+Divide using L/l elements: →Dividir usando L/l elementos: 
+Divide into elements of max x →Dividir en elementos de máx x 
+Enter number of divisions: →Ingrese número de divisiones: 
+Edit→Editar
+Add→Agregar
+New Load Case→Nuevo caso de carga
+Coordinate System→Sistema de coordenadas
+Use text commands→Usar comandos de texto
+CEF database→Base de datos CEF
+Equivalent Lateral Force (ELF)→Fuerza Horizontal Equivalente (FHE)
+Weight and masses→Peso y masas
+Seismic parameters→Parámetros sísmicos
+Results→Resultados
+Close→Cerrar
+Self weight is added to case→El peso propio se suma al caso
+Masses are derived from the cases (ids)→Las masas se derivan de los casos (ids)
+Save and calculate totals→Guardar y calcular totales
+The self weight is computed at calculation time and is never stored in the load tables.→El peso propio se calcula en tiempo de ejecución y nunca se guarda en las tablas de carga.
+Method→Método
+Soil profile→Perfil de suelo
+Fa, Fv from table→Fa, Fv de tabla
+Use group (I = 1.0, II = 1.1, III = 1.25, IV = 1.5)→Grupo de uso (I = 1.0, II = 1.1, III = 1.25, IV = 1.5)
+Base elevation Z (empty = auto)→Elevación de la base Z (vacío = auto)
+Level tolerance (m)→Tolerancia de nivel (m)
+Accidental torsion→Torsión accidental
+One case (+e)→Un caso (+e)
+Two cases (+e, -e)→Dos casos (+e, -e)
+Mesh the model before creating the diaphragms (as the analysis does)→Enmalle el modelo antes de crear los diafragmas (como lo hace el análisis)
+Direction→Dirección
+Enabled→Habilitado
+System (Ct, alpha)→Sistema (Ct, alfa)
+Manual T (s)→T manual (s)
+Eccentricity e→Excentricidad e
+Preview→Vista previa
+Generate diaphragms and loads→Generar diafragmas y cargas
+Copy CSV→Copiar CSV
+Invalid value→Valor inválido
+Custom→Personalizado
+Self weight case→Caso de peso propio
+Bars weight→Peso de barras
+Areas weight→Peso de áreas
+Total self weight→Peso propio total
+Mass source cases→Casos fuente de masa
+Seismic weight→Peso sísmico
+Seismic mass→Masa sísmica
+The self weight case is not in the mass source cases: the self weight does not count as mass.→El caso de peso propio no está en los casos fuente de masa: el peso propio no cuenta como masa.
+Level→Nivel
+Mass→Masa
+Weight→Peso
+Diaphragms (FHE_D*), master nodes (FHE_M*) and cases FHE_X / FHE_Y were generated.→Se generaron diafragmas (FHE_D*), nudos maestros (FHE_M*) y casos FHE_X / FHE_Y.
+Preview only: the model was not modified.→Solo vista previa: el modelo no fue modificado.
+About→Acerca de
+Load Cases→Casos de carga
+Load Combinations→Combinaciones de carga
+Factor→Factor
+Select material→Seleccionar material
+New...→Nuevo...
+Area Sections→Secciones de área
+Assign Section→Asignar sección
+Nodal Restraints→Restricciones nodales
+Displacements→Desplazamientos
+Rotation→Rotación
+Restrain→Restringir
+Fixed→Empotrado
+Free→Libre
+Hinge→Articulado
+Roller→Rodillo
+Boundary Conditions→Condiciones de frontera
+Select Active Case→Seleccionar caso activo
+Insertion Points→Puntos de inserción
+Rotation Angle (°)→Ángulo de rotación (°)
+Center→Centro
+Down (-zz)→Abajo (-zz)
+Up (+zz)→Arriba (+zz)
+Left (-yy)→Izquierda (-yy)
+Right (+yy)→Derecha (+yy)
+Case/Combination→Caso/Combinación
+Action→Acción
+Element summary→Resumen de elementos
+max→máx
+min→mín
+Exit→Salir
+Table View→Vista de tabla
+Area Internal Forces→Fuerzas internas en áreas
+No results for the selection→Sin resultados para la selección
+All (N, Vy, Vz, Mx, My, Mz)→Todas (N, Vy, Vz, Mx, My, Mz)
+XY plane: N, Vy, Mz→Plano XY: N, Vy, Mz
+XZ plane: N, Vz, My→Plano XZ: N, Vz, My
+Shears: Vy, Vz→Cortantes: Vy, Vz
+Moments: My, Mz→Momentos: My, Mz
+N - Axial→N - Axial
+Vy - Shear along y→Vy - Cortante a lo largo de y
+Vz - Shear along z→Vz - Cortante a lo largo de z
+Mx - Torsion→Mx - Torsión
+My - Moment about y→My - Momento alrededor de y
+Mz - Moment about z →Mz - Momento alrededor de z 
+Value at start Node→Valor en el nudo inicial
+Value at end Node→Valor en el nudo final
+Bar Internal Forces→Fuerzas internas en barras
+Search→Buscar
+IDs (1,5,10-20)→IDs (1,5,10-20)
+Hide zero rows→Ocultar filas en cero
+Copy→Copiar
+Rows→Filas
+Tree View→Vista de árbol
+Enter the value→Ingrese el valor
+Divide areas into NX x NY→Dividir áreas en NX x NY
+Divisions along nodes 1-2 (NX)→Divisiones a lo largo de nudos 1-2 (NX)
+Divisions along nodes 1-4 (NY)→Divisiones a lo largo de nudos 1-4 (NY)
+Run design again→Ejecutar diseño nuevamente
+Run design→Ejecutar diseño
+Run design (requires analysis)→Ejecutar diseño (requiere análisis)
+View design (outdated: parameters changed)→Ver diseño (desactualizado: cambiaron parámetros)
+View design→Ver diseño
+File→Archivo
+Open→Abrir
+Save As→Guardar como
+Export...→Exportar...
+Export to DXF→Exportar a DXF
+Import SAP2000 S2K→Importar SAP2000 S2K
+Split→Dividir
+Split by length or elements→Dividir por longitud o elementos
+Split at intersection with selected bars→Dividir en intersección con barras seleccionadas
+Split at intersection with selected nodes→Dividir en intersección con nudos seleccionados
+Divide areas at selected nodes→Dividir áreas en nudos seleccionados
+Conectivity→Conectividad
+Invert Bar Nodes →Invertir nudos de barra 
+Align Bar Selection With First selected Bar→Alinear selección de barras con la primera barra seleccionada
+Invert Area Axes (Swap Faces)→Invertir ejes de área (intercambiar caras)
+Align Area With First Selected Area→Alinear área con la primera área seleccionada
+Shift Area Nodes Counter Clockwise→Rotar nudos de área en sentido antihorario
+Replicate→Replicar
+Move→Mover
+Rotate→Rotar
+Move Node graphically→Mover nudo gráficamente
+Remove orphan nodes→Eliminar nudos huérfanos
+Remove overlapping nodes→Eliminar nudos superpuestos
+Merge selected bars→Unir barras seleccionadas
+Undo→Deshacer
+Draw→Dibujar
+Node (graphically)→Nudo (gráficamente)
+Select→Seleccionar
+Select overlapping nodes→Seleccionar nudos superpuestos
+Select overlapping bars→Seleccionar barras superpuestas
+Select overlapping areas→Seleccionar áreas superpuestas
+Select all→Seleccionar todo
+Deselect all→Deseleccionar todo
+Bars→Barras
+Distributed Loads→Cargas distribuidas
+Point Loads on Bars→Cargas puntuales en barras
+Assign Section to Areas→Asignar sección a áreas
+Point Loads→Cargas puntuales
+Coordinate Pattern Loads→Cargas por patrón de coordenadas
+Area Edge Releases→Liberaciones de borde de área
+Databases→Bases de datos
+Model→Modelo
+Equivalent Lateral Force (ELF)...→Fuerza Horizontal Equivalente (FHE)...
+Analysis→Análisis
+Linear Elastic Analysis→Análisis elástico lineal
+Linear Analysis with P-Δ→Análisis lineal con P-Δ
+Options→Opciones
+Design code→Norma de diseño
+Positive bending moment: tension at the bottom→Momento flector positivo: tracción en la fibra inferior
+Positive axial force: tension→Fuerza axial positiva: tracción
+Design→Diseño
+Design combinations...→Combinaciones de diseño...
+Design settings...→Configuración de diseño...
+Connections and base plates...→Conexiones y placas base...
+Assign beams / columns to selected bars...→Asignar vigas / columnas a barras seleccionadas...
+Assign steel profiles to selected bars...→Asignar perfiles de acero a barras seleccionadas...
+Assign footings to selected nodes...→Asignar zapatas a nudos seleccionados...
+Assign walls / slabs to selected areas...→Asignar muros / losas a áreas seleccionadas...
+Remove assignments from selection→Quitar asignaciones de la selección
+Shell forces of selected areas...→Fuerzas en elementos shell de áreas seleccionadas...
+Design drawings (DXF)...→Planos de diseño (DXF)...
+View Tables→Ver tablas
+Node Displacements→Desplazamientos de nudos
+Node Reactions→Reacciones de nudos
+Area Forces→Fuerzas en áreas
+Diagrams→Diagramas
+Clear Results→Borrar resultados
+View→Ver
+Display Options→Opciones de visualización
+Restore View→Restaurar vista
+Viewframes→Ventanas de vista
+1→1
+2→2
+3→3
+4→4
+Views→Vistas
+XY→XY
+XZ→XZ
+YZ→YZ
+3D→3D
+Zoom→Zoom
+Zoom Window→Zoom ventana
+Zoom Extents→Zoom extensión
+Zoom to Selection→Zoom a selección
+Info→Información
+Measure distance between two nodes→Medir distancia entre dos nudos
+Selected bars information→Información de barras seleccionadas
+Selected areas information→Información de áreas seleccionadas
+Windows→Ventanas
+New window→Nueva ventana
+Help→Ayuda
+Reference Manual→Manual de referencia
+License→Licencia
+Test→Prueba
+New Node→Nuevo nudo
+Enter coordinates, example: 1.2,3.4,4.5→Ingrese coordenadas, ejemplo: 1.2,3.4,4.5
+No overlapping bars found→No se encontraron barras superpuestas
+Exactly two points must be selected→Se deben seleccionar exactamente dos puntos
+Section Name→Nombre de sección
+The selection has no design assignments.→La selección no tiene asignaciones de diseño.
+The model has not been analysed. Run the analysis first; the design needs its results.→El modelo no ha sido analizado. Ejecute el análisis primero; el diseño requiere sus resultados.
+There is no design yet. Use Run design first.→Aún no hay diseño. Use Ejecutar diseño primero.

@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Text;
 
 namespace CEF;
@@ -60,18 +60,18 @@ public class viewModelDBTable : Form
             WrapContents = false,
             Padding = new Padding(4, 2, 4, 2)
         };
-        addLabel(I18n.TableSearch);
+        addLabel(I18n.T("Search"));
         txtSearch = addTextBox(150);
         txtSearch.TextChanged += filterChanged;
-        addLabel(I18n.TableCase);
+        addLabel(I18n.T("Case"));
         cmbCase = addComboBox(150, filterChanged);
-        addLabel(I18n.TableIds);
+        addLabel(I18n.T("IDs (1,5,10-20)"));
         txtIds = addTextBox(110);
         txtIds.TextChanged += filterChanged;
-        chkHideZeros = new CheckBox { Text = I18n.TableHideZeros, AutoSize = true, Checked = true, Margin = new Padding(12, 6, 3, 3) };
+        chkHideZeros = new CheckBox { Text = I18n.T("Hide zero rows"), AutoSize = true, Checked = true, Margin = new Padding(12, 6, 3, 3) };
         chkHideZeros.CheckedChanged += filterChanged;
         pnlTop.Controls.Add(chkHideZeros);
-        btnCopy = new Button { Text = I18n.TableCopy, AutoSize = true, Margin = new Padding(12, 1, 3, 1) };
+        btnCopy = new Button { Text = I18n.T("Copy"), AutoSize = true, Margin = new Padding(12, 1, 3, 1) };
         btnCopy.Click += btnCopy_Click;
         pnlTop.Controls.Add(btnCopy);
 
@@ -81,7 +81,7 @@ public class viewModelDBTable : Form
         ClientSize = new Size(1000, 700);
         MinimumSize = new Size(640, 400);
         KeyPreview = true;
-        Text = I18n.TableView;
+        Text = I18n.T("Table View");
         Controls.Add(tabControl1);
         Controls.Add(pnlTop);
         Controls.Add(lblStatus);
@@ -146,7 +146,7 @@ public class viewModelDBTable : Form
         int n = Engine.getModel().loadCases.Count;
         caseIds = new int[n];
         cmbCase.Items.Clear();
-        cmbCase.Items.Add(I18n.TableAll);
+        cmbCase.Items.Add(I18n.T("All"));
         int sel = 0;
         for (int i = 0; i < n; i++)
         {
@@ -290,7 +290,7 @@ public class viewModelDBTable : Form
         cell.Value = parseMetadata.formatCell(rr.Obj, f);
         if (!ok)
         {
-            lblStatus.Text = I18n.TableInvalidValue;
+            lblStatus.Text = I18n.T("Invalid value");
             return;
         }
         if (st.ZeroTable)
@@ -361,7 +361,7 @@ public class viewModelDBTable : Form
             if (ok) visible++;
         }
         grid.ResumeLayout();
-        lblStatus.Text = $"{I18n.TableRows}: {visible} / {grid.Rows.Count}";
+        lblStatus.Text = $"{I18n.T("Rows")}: {visible} / {grid.Rows.Count}";
     }
 
     static int readInt(object obj, FieldInfo f)

@@ -16,13 +16,13 @@ internal static class cadDialogs
         double x = 0, y = 0, z = 0;
         dx = dy = dz = 0;
 
-        using var f = newForm(I18n.ImputOffests);
-        var gb = dlgStyle.group(I18n.ImputOffests, 10, 10, W - 20, 118);
+        using var f = newForm(I18n.T("Enter offsets for x, y, z"));
+        var gb = dlgStyle.group(I18n.T("Enter offsets for x, y, z"), 10, 10, W - 20, 118);
         f.Controls.Add(gb);
 
-        var tx = row(gb, I18n.offsetX2, 24);
-        var ty = row(gb, I18n.offsetY2, 52);
-        var tz = row(gb, I18n.offsetZ2, 80);
+        var tx = row(gb, I18n.T("Offset X"), 24);
+        var ty = row(gb, I18n.T("Offset Y"), 52);
+        var tz = row(gb, I18n.T("Offset Z"), 80);
 
         bool ok = run(f, owner, 140, () =>
         {
@@ -51,17 +51,17 @@ internal static class cadDialogs
         double rx = 0, ry = 0, rz = 0, x = 0, y = 0, z = 0;
         ax = ay = az = cx = cy = cz = 0;
 
-        using var f = newForm(I18n.ImputRotation);
+        using var f = newForm(I18n.T("Enter rotation angles in ° e.g.: 45:"));
 
-        var gbAng = dlgStyle.group(I18n.ImputRotation, 10, 10, W - 20, 118);
-        var tax = row(gbAng, I18n.RotationX, 24);
-        var tay = row(gbAng, I18n.RotationY, 52);
-        var taz = row(gbAng, I18n.RotationZ, 80);
+        var gbAng = dlgStyle.group(I18n.T("Enter rotation angles in ° e.g.: 45:"), 10, 10, W - 20, 118);
+        var tax = row(gbAng, I18n.T("Rotation X (r1)"), 24);
+        var tay = row(gbAng, I18n.T("Rotation Y (r2)"), 52);
+        var taz = row(gbAng, I18n.T("Rotation Z (r3)"), 80);
 
-        var gbCen = dlgStyle.group(I18n.ImputRotationCent, 10, 136, W - 20, 118);
-        var tcx = row(gbCen, I18n.RotCenX, 24);
-        var tcy = row(gbCen, I18n.RotCenY, 52);
-        var tcz = row(gbCen, I18n.RotCenZ, 80);
+        var gbCen = dlgStyle.group(I18n.T("Enter rotation center:"), 10, 136, W - 20, 118);
+        var tcx = row(gbCen, I18n.T("Center X"), 24);
+        var tcy = row(gbCen, I18n.T("Center Y"), 52);
+        var tcz = row(gbCen, I18n.T("Center Z"), 80);
 
         f.Controls.AddRange(new Control[] { gbAng, gbCen });
 
@@ -107,16 +107,16 @@ internal static class cadDialogs
         dx = dy = dz = 0;
         steps = Array.Empty<double>();
 
-        using var f = newForm(I18n.ImputDireVect);
+        using var f = newForm(I18n.T("Enter replication direction:"));
 
-        var gbDir = dlgStyle.group(I18n.ImputDireVect, 10, 10, W - 20, 118);
-        var tdx = row(gbDir, I18n.DireVectX, 24);
-        var tdy = row(gbDir, I18n.DireVectY, 52);
-        var tdz = row(gbDir, I18n.DireVectZ, 80);
+        var gbDir = dlgStyle.group(I18n.T("Enter replication direction:"), 10, 10, W - 20, 118);
+        var tdx = row(gbDir, I18n.T("Direction X"), 24);
+        var tdy = row(gbDir, I18n.T("Direction Y"), 52);
+        var tdz = row(gbDir, I18n.T("Direction Z"), 80);
 
-        var gbSp = dlgStyle.group(I18n.ImputSpacing, 10, 136, W - 20, 92);
-        dlgStyle.label(gbSp, I18n.ImputSpacingExample, 10, 20, W - 40);
-        var tsp = row(gbSp, I18n.Spacing, 52);
+        var gbSp = dlgStyle.group(I18n.T("Enter spacings separated by ,."), 10, 136, W - 20, 92);
+        dlgStyle.label(gbSp, I18n.T("Example: 2@3.5 or 1,5.3,3"), 10, 20, W - 40);
+        var tsp = row(gbSp, I18n.T("Spacings: "), 52);
 
         f.Controls.AddRange(new Control[] { gbDir, gbSp });
 
@@ -200,15 +200,15 @@ internal static class cadDialogs
         using var f = newForm("");
 
         var gb = dlgStyle.group("", 10, 10, W - 20, 82);
-        var rbDivs = new RadioButton { Text = I18n.DivideByElemsCuant, Checked = true, Left = 10, Top = 20, AutoSize = true };
-        var rbDist = new RadioButton { Text = $"{I18n.DivideByEleemLen} {lenUn}:", Left = 10, Top = 48, AutoSize = true };
+        var rbDivs = new RadioButton { Text = I18n.T("Divide using L/l elements: "), Checked = true, Left = 10, Top = 20, AutoSize = true };
+        var rbDist = new RadioButton { Text = $"{I18n.T("Divide into elements of max x ")} {lenUn}:", Left = 10, Top = 48, AutoSize = true };
         gb.Controls.AddRange(new Control[] { rbDivs, rbDist });
 
-        var msg = new Label { Left = 20, Top = 109, Width = 205, AutoEllipsis = true, Text = I18n.ImputMsgDivideByElemsCuant };
+        var msg = new Label { Left = 20, Top = 109, Width = 205, AutoEllipsis = true, Text = I18n.T("Enter number of divisions: ") };
         var tb = new TextBox { Left = 230, Top = 106, Width = 70, Text = "2" };
         tb.TextChanged += (_, _) => tb.BackColor = SystemColors.Window;
         rbDivs.CheckedChanged += (_, _) =>
-            msg.Text = rbDivs.Checked ? I18n.ImputMsgDivideByElemsCuant : I18n.ImputMsgDivideByEleemLen;
+            msg.Text = rbDivs.Checked ? I18n.T("Enter number of divisions: ") : I18n.T("Divide into elements of max x ");
 
         f.Controls.AddRange(new Control[] { gb, msg, tb });
 
@@ -271,8 +271,8 @@ internal static class cadDialogs
     {
         f.ClientSize = new Size(W, btnY + 40);
 
-        var ok = dlgStyle.button(I18n.DlgOKText, W - 185, btnY, 85, true);
-        var cancel = dlgStyle.button(I18n.DlgCancelText, W - 95, btnY, 75);
+        var ok = dlgStyle.button(I18n.T("OK"), W - 185, btnY, 85, true);
+        var cancel = dlgStyle.button(I18n.T("Cancel"), W - 95, btnY, 75);
         cancel.DialogResult = DialogResult.Cancel;
         ok.Click += (_, _) =>
         {

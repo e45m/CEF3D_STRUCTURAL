@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public class addNodLoad: Form
 {
     #region UI
@@ -11,19 +11,19 @@ public class addNodLoad: Form
 
     private void InitializeComponent()
     {
-        ok = dlgStyle.button(I18n.DlgOKText,10,250,90,true);
+        ok = dlgStyle.button(I18n.T("OK"),10,250,90,true);
         ok.Click += ok_Click;
 
-        No= dlgStyle.button(I18n.DlgCancelText,105,250,90);
+        No= dlgStyle.button(I18n.T("Cancel"),105,250,90);
         No.Click += No_Click;
  
-        btnDel= dlgStyle.button(I18n.Delete,200,250,90);
+        btnDel= dlgStyle.button(I18n.T("Delete"),200,250,90);
         btnDel.Click += BtnDel_Click;
 
-        btnReplace = dlgStyle.button(I18n.Replace,295,250,90);
+        btnReplace = dlgStyle.button(I18n.T("Replace"),295,250,90);
         btnReplace.Click += BtnReplace_Click; 
  
-         GroupBox1 = dlgStyle.group(I18n.Loads,14,8,322,233);
+         GroupBox1 = dlgStyle.group(I18n.T("Loads"),14,8,322,233);
         Fx = dlgStyle.editableField(this,"Fx",20,90,23,90);
         Fy = dlgStyle.editableField(this,"Fy",20,118,23,90);
         Fz = dlgStyle.editableField(this,"Fz",20,148,23,90);
@@ -32,10 +32,10 @@ public class addNodLoad: Form
         My = dlgStyle.editableField(this,"My",170,118,24,90);
         Mz = dlgStyle.editableField(this,"Mz",170,148,24,90);
         
-        Caso = dlgStyle.combo(this, I18n.Case,44,25,48,180,[]);  
+        Caso = dlgStyle.combo(this, I18n.T("Case"),44,25,48,180,[]);  
        
         dlgStyle.applyForm(this);
-        Text = I18n.SetNodalLoads;
+        Text = I18n.T("Assign Nodal Loads");
         Controls.Add(No);
         Controls.Add(ok);
         Controls.Add(btnDel);

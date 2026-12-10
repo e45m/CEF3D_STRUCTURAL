@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 public class addMaterialToModel : Form
 {
@@ -16,32 +16,32 @@ public class addMaterialToModel : Form
     private void InitializeComponent()
     {
         dlgStyle.applyForm(this);
-        Text = I18n.materials;
+        Text = I18n.T("Materials");
         ClientSize = new Size(440, 300);
 
         // --- Action bar
         var bar = dlgStyle.actionBar();
 
-        btLoad = dlgStyle.button(I18n.LoadDB, 10, 8, 110);
-        btImport = dlgStyle.button(I18n.Import, 130, 8, 110);
-        btCreate = dlgStyle.button(I18n.EditCreate, 250, 8, 160);
+        btLoad = dlgStyle.button(I18n.T("Load DB"), 10, 8, 110);
+        btImport = dlgStyle.button(I18n.T("Import..."), 130, 8, 110);
+        btCreate = dlgStyle.button(I18n.T("Edit/Create"), 250, 8, 160);
 
-        btPrev = dlgStyle.button(I18n.leftArrow, 10, 44, 40);
-        btNext = dlgStyle.button(I18n.rightArrow, 55, 44, 40);
+        btPrev = dlgStyle.button(I18n.T("<"), 10, 44, 40);
+        btNext = dlgStyle.button(I18n.T(">"), 55, 44, 40);
         lblIndex = new Label { Left = 105, Top = 49, Width = 100 };
 
-        btSave = dlgStyle.button(I18n.Save, 250, 44, 75, true);
-        btCancel = dlgStyle.button(I18n.DlgCancelText, 335, 44, 75);
+        btSave = dlgStyle.button(I18n.T("Save"), 250, 44, 75, true);
+        btCancel = dlgStyle.button(I18n.T("Cancel"), 335, 44, 75);
         btSave.Visible = false;
         btCancel.Visible = false;
 
         bar.Controls.AddRange(new Control[] { btLoad, btImport, btCreate, btPrev, btNext, lblIndex, btSave, btCancel });
 
         // --- Material form
-        var gb = dlgStyle.group(I18n.materials, 10, dlgStyle.BarHeight + 8, 420, 200);
+        var gb = dlgStyle.group(I18n.T("Materials"), 10, dlgStyle.BarHeight + 8, 420, 200);
 
-        txtNombre = dlgStyle.field(gb, I18n.Name, 10, 24, 70, 325);
-        cbTipo = dlgStyle.combo(gb, I18n.Type, 10, 52, 70, 325, Enum.GetNames(typeof(materialType)));
+        txtNombre = dlgStyle.field(gb, I18n.T("Name"), 10, 24, 70, 325);
+        cbTipo = dlgStyle.combo(gb, I18n.T("Type"), 10, 52, 70, 325, Enum.GetNames(typeof(materialType)));
 
         txtE = dlgStyle.field(gb, "E", 10, 80, 70, 130);
         txtG = dlgStyle.field(gb, "G", 230, 80, 40, 135);
@@ -80,7 +80,7 @@ public class addMaterialToModel : Form
     {
         if (!File.Exists(path))
         {
-            MessageBox.Show(I18n.CannotLoadDB);
+            MessageBox.Show(I18n.T("Could not load database."));
             return false;
         }
 
@@ -88,7 +88,7 @@ public class addMaterialToModel : Form
 
         if (!Engine.getAppData().libMaterials.Any())
         {
-            MessageBox.Show(I18n.CannotLoadDB);
+            MessageBox.Show(I18n.T("Could not load database."));
             return false;
         }
         return true;

@@ -18,6 +18,7 @@ public static class Engine//<- Because is what is saw from the ui Engine.Start()
             ( paramDefaults.units, currUnits),
             ( paramDefaults.analysed, "0"),
             ( paramDefaults.selfWeight, "0"),
+            ( paramDefaults.massSourceCases, "{0}"),
             ( paramDefaults.ActiveCase , "0"),
             ( paramDefaults.divideIntoSections, "3"),            
             ( paramDefaults.pDeltaIters, "1"),
@@ -92,6 +93,7 @@ public static class paramDefaults
     public const string units = "Units";
     public const string analysed = "Analyzed";
     public const string selfWeight = "SelfWeight Case";
+    public const string massSourceCases = "MassSourceCases";//{id1,id2,...} cases the masses are derived from
     public const string ActiveCase = "ActiveLoad Case";
     public const string divideIntoSections = "Frame Divisions";
     public const string pDeltaIters = "Pdelta Iters";

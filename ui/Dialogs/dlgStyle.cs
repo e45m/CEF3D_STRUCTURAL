@@ -128,7 +128,7 @@ internal static class dlgStyle
     {
         using var dlg = new OpenFileDialog
         {
-            Filter = $"{I18n.DBFilter} (*.cefdb)|*.cefdb",
+            Filter = $"{I18n.T("CEF database")} (*.cefdb)|*.cefdb",
             InitialDirectory = Path.GetFullPath(initialDir),
             CheckFileExists = true,
             RestoreDirectory = true   // keeps the relative default DB paths valid

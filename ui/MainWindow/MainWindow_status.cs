@@ -14,6 +14,8 @@ public partial class MainWindow
     //Todo: After calc, design, etc controls enable/disable
     internal void enableDisable_calc(bool enable)
     {
+        designState.Calculated = !enable;
+        if (enable) designState.Clear();
         foreach (var f in OwnedForms)
             if (f is modelView mv)
                 mv.setEditState(enable);

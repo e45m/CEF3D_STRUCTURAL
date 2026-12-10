@@ -19,6 +19,8 @@ public partial class Cef3DWindowBase : Form
     // Menus and buttons that only work while the model is editable (not calculated)
     readonly List<ToolStripItem> editOnlyItems = [];
     internal ToolStripMenuItem mnuResults;
+    internal ToolStripMenuItem mnuDesignView;  // concrete design: enabled when there is a design to show
+    internal ToolStripMenuItem mnuDesignRun;   // concrete design: enabled only when the model is calculated
 
     public Cef3DWindowBase()
     {
@@ -50,6 +52,26 @@ public partial class Cef3DWindowBase : Form
             it.Enabled = editable;
         if (mnuResults != null)
             mnuResults.Enabled = !editable;
+        refreshDesignMenu();
+    }
+
+    // Run design: needs analysis results. View design: needs a previous run. Parameters are always editable.
+    internal void refreshDesignMenu()
+    {
+        if (mnuDesignRun != null)
+        {
+            mnuDesignRun.Enabled = designState.Calculated;
+            mnuDesignRun.Text = designState.Calculated
+                ? (designState.HasDesign ? I18n.T("Run design again") : I18n.T("Run design"))
+                : I18n.T("Run design (requires analysis)");
+        }
+        if (mnuDesignView != null)
+        {
+            mnuDesignView.Enabled = designState.HasDesign;
+            mnuDesignView.Text = designState.HasDesign && designState.Stale
+                ? I18n.T("View design (outdated: parameters changed)")
+                : I18n.T("View design");
+        }
     }
 
     internal void otherControlsSetUp()

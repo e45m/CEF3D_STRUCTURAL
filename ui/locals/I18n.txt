@@ -1,305 +1,889 @@
-About
-File
-New
-Open
-Save
-Save As
-Export...
-Export to DXF
-Import...
-Import SAP2000 S2K
-Exit
-Edit
-Copy
-Replicate
-Move
-Rotate
-Delete
-Split
-Split by length or elements
-Split at intersection with selected bars
-Split at intersection with selected nodes
-Move Node graphically
-Remove orphan nodes
-Remove overlapping nodes
-Merge selected bars
-Undo
-Draw
-Node
-Node (graphically)
-Bar
-Select
-Select overlapping nodes
-Select overlapping bars
-Select all
-Deselect all
-Model
-Materials
-Sections
-Nodes
-Boundary Conditions
-Loads
-Displacements
-Kinematic Constraints
-Bars
-Loads...
-Distributed Loads
-Point Loads
-Release Degree of Freedom
-Insertion Points
-Coordinate Systems
-New/Edit...
-Load Cases
-Edit/Create/Delete
-Select Active Case
-Load Combinations
-Databases
-Tree View
-Table View
-Units
-Analysis
-Linear Elastic Analysis
-Linear Analysis with P-Δ
-Options
-Results
-View Tables
-Node Displacements
-Node Reactions
-Bar Internal Forces
-Diagrams
-Clear Results
-View
-Display Options
-Restore View
-Viewframes
-1
-2
-3
-4
-Views
-XY
-XZ
-YZ
-3D
-Zoom
-Zoom Window
-Zoom Extents
-Zoom to Selection
-Info
-Measure distance between two nodes
-Selected bars information
-Windows
-New window
-Help
-Reference Manual
-License
-Test
-Pnt
-End
-Cen
-Nea
-Per
-X Coordinates
-Y Coordinates
-Z Coordinates
-Bar Thermal Loads
-Program Parameters
-Load Combinations
-Load Cases
-Nodal Displacements
-Nodal Reactions
-Nodal Restraints
-Nodes
-Nodal Loads
-Bars
-Distributed Loads on Bars
-Point Loads on Bars
-Internal Forces in Bars
-Kinematic Constraints
-Name
-Type
-Value
-Coordinate
-Coordinate System
-Label
-Start Node
-End Node
-Case
-Distance
-Material ID
-Section ID
-Material Name
-Section Name
-Unused
-Rotation
-DOF Releases
-Insertion Point Y
-Insertion Point Z
-Master Node
-Node List
-New Node
-Enter coordinates, example: 1.2,3.4,4.5
-Exactly two points must be selected
-Enter offsets for x, y, z
-Offset X
-Offset Y
-Offset Z
-Enter rotation angles in ° e.g.: 45:
-Rotation X (r1)
-Rotation Y (r2)
-Rotation Z (r3)
-Enter replication direction:
-Direction X
-Direction Y
-Direction Z
-Enter rotation center:
-Center X
-Center Y
-Center Z
-Enter spacings separated by ,.
-Example: 2@3.5 or 1,5.3,3
-Spacings: 
-Divide using L/l elements: 
-Divide into elements of max x 
-Enter number of divisions: 
-Divide into elements of max x 
-No overlapping bars found
-OK
-Cancel
-Load DB
-Edit/Create
-<
->
-Could not load database.
-Diaphragm
-Plate
-Body
-Weld
-Beam
-Equal
-Check input data
-Replace
-Assign Nodal Loads
-Assign Point Bar Loads
-Fraction
-Global
-Local
-Calculate Properties
-Add
-New Load Case
-Assign Material to Bars
-Assign Section
-Restrain
-Fixed
-Free
-Hinge
-Roller
-Rotation Angle (°)
-Center
-Up (+zz)
-Down (-zz)
-Left (-yy)
-Right (+yy)
-min
-max
-Value at start Node
-Value at end Node
-Use text commands
-Scope
-Canvas
-Model Elements
-Select
-Appearance
-Loads
-Results
-Fonts and Text
-Auxiliary Elements
-Styles
-Apply to all windows
-Apply to new windows
-Canvas background color
-Nodes color
-Bars shadow color
-Nodes thickness
-Bar lines color
-Bar lines thickness
-Selection color
-Loads color
-Point loads color
-Deformed shape color
-Supports background color
-Font
-Grid line color
-Grid line thickness
-Rendering divisions
-Show nodes ID
-Show grid
-Show loads on bars
-Show deformed shape
-Show loads on nodes
-Show nodes
-Show selected nodes
-Rendering style
-Grid lines style
-Visual theme
-Deformation scale dx, dy, dz
-Deformation scale rx, ry, rz
-Number of segments in Render, rec. 6
-0/Other- Lines, 1- Extruded, 2- Wireframe
-General canvas style
-Element
-Element summary
-Length
-Case/Combination
-Action
-No results for the selection
-All (N, Vy, Vz, Mx, My, Mz)
-XY plane: N, Vy, Mz
-XZ plane: N, Vz, My
-Shears: Vy, Vz
-Moments: My, Mz
-N - Axial
-Vy - Shear along y
-Vz - Shear along z
-Mx - Torsion
-My - Moment about y
-Mz - Moment about z 
-Search
-Case
-IDs (1,5,10-20)
-All
-Hide zero rows
-Copy
-Rows
-Enter the value
-Invalid value
-Select material
-Material
-New...
-CEF database
-There are no materials in the model. Create or import one first.
-Area
-Area Sections
-Areas
-Divide areas into NX x NY
-Divide areas at selected nodes
-Select overlapping areas
-Assign Section to Areas
-Coordinate Pattern Loads
-Area Edge Releases
-Area Forces
-Selected areas information
-Divisions along nodes 1-2 (NX)
-Divisions along nodes 1-4 (NY)
-Area Sections
-AnalysisOptions
-Automesh Areas
-Automesh Bars
-Factor
-Area Internal Forces
-Invert Bar Nodes 
-Align Bar Selection With First selected Bar
-Invert Area Axes (Swap Faces)
-Align Area With First Selected Area
-Shift Area Nodes Counter Clockwise
-Conectivity
+Wall design failed: →Wall design failed: 
+Slab design failed: →Slab design failed: 
+The area is not a quadrilateral with four nodes.→The area is not a quadrilateral with four nodes.
+The area is degenerate.→The area is degenerate.
+The area has no stiffness or size.→The area has no stiffness or size.
+The area is inclined: assign it as wall or slab.→The area is inclined: assign it as wall or slab.
+Slab→Slab
+The strength combinations have no results for the slab.→The strength combinations have no results for the slab.
+The bottom moment exceeds the section strength: increase the thickness.→The bottom moment exceeds the section strength: increase the thickness.
+The top moment exceeds the section strength: increase the thickness.→The top moment exceeds the section strength: increase the thickness.
+Interior column→Interior column
+Edge column→Edge column
+Corner column→Corner column
+Bottom, direction 1→Bottom, direction 1
+Bottom, direction 2→Bottom, direction 2
+Top, direction 1→Top, direction 1
+Top, direction 2→Top, direction 2
+One-way shear per meter→One-way shear per meter
+Minimum thickness→Minimum thickness
+Elevation→Elevation
+Areas→Areas
+Columns→Columns
+Bottom→Bottom
+Top→Top
+Zones of additional top bars→Zones of additional top bars
+NOTE: →NOTE: 
+Area→Area
+Wall→Wall
+The pier is short: it behaves as a column, check it with the column design.→The pier is short: it behaves as a column, check it with the column design.
+The strength combinations have no results for the wall.→The strength combinations have no results for the wall.
+The shear exceeds the maximum strength of the section.→The shear exceeds the maximum strength of the section.
+No horizontal mesh satisfies the shear: increase the thickness.→No horizontal mesh satisfies the shear: increase the thickness.
+No reinforcement option is available: check the bar limits in the settings.→No reinforcement option is available: check the bar limits in the settings.
+The axial-moment demand exceeds the section strength: increase the thickness or the length.→The axial-moment demand exceeds the section strength: increase the thickness or the length.
+Axial-moment in the plane→Axial-moment in the plane
+Shear in the plane→Shear in the plane
+Shear section limit→Shear section limit
+Out-of-plane bending, vertical bars→Out-of-plane bending, vertical bars
+Out-of-plane bending, horizontal bars→Out-of-plane bending, horizontal bars
+Vertical reinforcement ratio→Vertical reinforcement ratio
+Horizontal reinforcement ratio→Horizontal reinforcement ratio
+Curtains→Curtains
+Vertical→Vertical
+Horizontal→Horizontal
+Boundary elements→Boundary elements
+ties→ties
+The bar does not exist.→The bar does not exist.
+The bar has no section.→The bar has no section.
+The section has no material.→The section has no material.
+The material is not steel.→The material is not steel.
+Section type not supported for steel design.→Section type not supported for steel design.
+The material is not concrete.→The material is not concrete.
+The section is not rectangular.→The section is not rectangular.
+The area does not exist.→The area does not exist.
+The area has no section.→The area has no section.
+The area is not a shell.→The area is not a shell.
+The thickness is not defined.→The thickness is not defined.
+Design error: →Design error: 
+Reinforced concrete→Reinforced concrete
+Beam-column joints→Beam-column joints
+Steel members→Steel members
+Base plates→Base plates
+Walls and slabs→Walls and slabs
+Beam→Beam
+Column→Column
+Footing→Footing
+Steel member→Steel member
+Joint→Joint
+Base plate→Base plate
+Element→Element
+Omitted→Omitted
+Coordinate system→Coordinate system
+Coordinate system and elements→Coordinate system and elements
+Columns, walls and supports→Columns, walls and supports
+Axes→Axes
+axis→axis
+Plan→Plan
+Details→Details
+Section→Section
+Node→Node
+Plan at level→Plan at level
+Scale→Scale
+Elevation on axis→Elevation on axis
+Reinforcement summary→Reinforcement summary
+Left support→Left support
+Midspan→Midspan
+Right support→Right support
+Invalid geometry.→Invalid geometry.
+No results for the selected combinations.→No results for the selected combinations.
+Insufficient effective depth (check the cover).→Insufficient effective depth (check the cover).
+More than 2 layers of longitudinal reinforcement are required.→More than 2 layers of longitudinal reinforcement are required.
+Positive bending (bottom tension) - →Positive bending (bottom tension) - 
+ (section insufficient)→ (section insufficient)
+Negative bending (top tension) - →Negative bending (top tension) - 
+Capacity shear (C.21.5.4): Ve = Vg + sum Mpr / ln with Mpr from 1.25 fy; Vg is the largest simple-span shear of the design combinations.→Capacity shear (C.21.5.4): Ve = Vg + sum Mpr / ln with Mpr from 1.25 fy; Vg is the largest simple-span shear of the design combinations.
+Capacity shear (C.21.3.3): Ve = Vg + sum Mn / ln with the nominal moments of the provided steel; Vg is the largest simple-span shear of the design combinations.→Capacity shear (C.21.3.3): Ve = Vg + sum Mn / ln with the nominal moments of the provided steel; Vg is the largest simple-span shear of the design combinations.
+Shear section limit Vs ≤ 0.66 sqrt(f'c) bw d - →Shear section limit Vs ≤ 0.66 sqrt(f'c) bw d - 
+Stirrup spacing < 50 mm at →Stirrup spacing < 50 mm at 
+: increase the stirrup diameter or the section.→: increase the stirrup diameter or the section.
+Shear - →Shear - 
+Hook anchorage in the left support→Hook anchorage in the left support
+Hook anchorage in the right support→Hook anchorage in the right support
+DES: reinforcement ratio ≤ 0.025 (C.21.5.2.1)→DES: reinforcement ratio ≤ 0.025 (C.21.5.2.1)
+end sections→end sections
+DES: width ≥ 250 mm (C.21.5.1.3)→DES: width ≥ 250 mm (C.21.5.1.3)
+DES: bw/h ≥ 0.3 (C.21.5.1.3)→DES: bw/h ≥ 0.3 (C.21.5.1.3)
+DES: clear span ≥ 4d (C.21.5.1.2)→DES: clear span ≥ 4d (C.21.5.1.2)
+Design moments are taken at the support faces; the nodes of the model are at the member axes.→Design moments are taken at the support faces; the nodes of the model are at the member axes.
+BEAM  -  →BEAM  -  
+axis to axis→axis to axis
+supports →supports 
+cover→cover
+ductility→ductility
+Combinations evaluated (→Combinations evaluated (
+All the checks pass.→All the checks pass.
+Zone          Mu+[kN-m] Mu-[kN-m]  As bot req/prov [cm2]  As top req/prov [cm2]  Vu[kN]  s[mm]→Zone          Mu+[kN-m] Mu-[kN-m]  As bot req/prov [cm2]  As top req/prov [cm2]  Vu[kN]  s[mm]
+Continuous bottom reinforcement: →Continuous bottom reinforcement: 
+ layers)→ layers)
+Continuous top reinforcement: →Continuous top reinforcement: 
+Extra top bars at each support: →Extra top bars at each support: 
+length →length 
+ m from the support axis→ m from the support axis
+ top layers)→ top layers)
+Stirrups →Stirrups 
+over →over 
+ m at each support, c/→ m at each support, c/
+ mm at midspan→ mm at midspan
+Governing demand/capacity ratio: →Governing demand/capacity ratio: 
+CODE CHECKS (governing combination and location of each one)→CODE CHECKS (governing combination and location of each one)
+Check→Check
+Combination→Combination
+Location→Location
+Demand→Demand
+Capacity→Capacity
+Status→Status
+FAILS→FAILS
+demand →demand 
+capacity →capacity 
+ - combination → - combination 
+ - at → - at 
+No bar layout satisfies the reinforcement ratio and clear spacing: change the section or the bar size.→No bar layout satisfies the reinforcement ratio and clear spacing: change the section or the bar size.
+Feasible bar layout (ratio and spacing)→Feasible bar layout (ratio and spacing)
+Section insufficient for axial load and bending with the maximum reinforcement ratio: increase the section or f'c.→Section insufficient for axial load and bending with the maximum reinforcement ratio: increase the section or f'c.
+Capacity shear Ve = 2 M / lu with the column strength at both ends; the limit given by the strength of the beams at the joints is not applied (conservative).→Capacity shear Ve = 2 M / lu with the column strength at both ends; the limit given by the strength of the beams at the joints is not applied (conservative).
+Tie spacing < 50 mm: increase the tie diameter or the section.→Tie spacing < 50 mm: increase the tie diameter or the section.
+Axial load + biaxial bending (load contour)→Axial load + biaxial bending (load contour)
+Maximum axial strength phiPn,max→Maximum axial strength phiPn,max
+Shear Vz (ties parallel to z)→Shear Vz (ties parallel to z)
+Shear Vy (ties parallel to y)→Shear Vy (ties parallel to y)
+Shear section limit Vs ≤ 0.66 sqrt(f'c) bw d→Shear section limit Vs ≤ 0.66 sqrt(f'c) bw d
+DES: smaller dimension ≥ 300 mm (C.21.6.1.1)→DES: smaller dimension ≥ 300 mm (C.21.6.1.1)
+DES: ratio of dimensions (C.21.6.1.2)→DES: ratio of dimensions (C.21.6.1.2)
+DMO: smaller dimension ≥ 250 mm (C.21.3.5.1)→DMO: smaller dimension ≥ 250 mm (C.21.3.5.1)
+DMO: tie diameter ≥ 9.5 mm (C.21.3.5.8)→DMO: tie diameter ≥ 9.5 mm (C.21.3.5.8)
+Slenderness klu/r ≤ 100 (C.10.10)→Slenderness klu/r ≤ 100 (C.10.10)
+COLUMN  -  →COLUMN  -  
+local y axis→local y axis
+local z axis→local z axis
+height→height
+Longitudinal reinforcement: →Longitudinal reinforcement: 
+ per b face, → per b face, 
+ per h face)→ per h face)
+ratio→ratio
+load contour exponent →load contour exponent 
+Ties →Ties 
+ legs // y, → legs // y, 
+ legs // z): c/→ legs // z): c/
+ m at each end, c/→ m at each end, c/
+ mm elsewhere→ mm elsewhere
+Capacity shear→Capacity shear
+DMO column that does not satisfy the strong column check: confinement ties over the full height (C.21.3.6.3).→DMO column that does not satisfy the strong column check: confinement ties over the full height (C.21.3.6.3).
+Compression lap→Compression lap
+ mm, hook anchorage in the footing→ mm, hook anchorage in the footing
+There are no load combinations or assigned load cases. Create the combinations (or assign load cases) first and then select them in Design > Design combinations.→There are no load combinations or assigned load cases. Create the combinations (or assign load cases) first and then select them in Design > Design combinations.
+Strength: →Strength: 
+ (all combinations; assign them explicitly in Design > Design combinations)→ (all combinations; assign them explicitly in Design > Design combinations)
+Service (footings): →Service (footings): 
+not assigned, factored / 1.4 is used→not assigned, factored / 1.4 is used
+There are no bar analysis results: run the analysis before designing beams and columns.→There are no bar analysis results: run the analysis before designing beams and columns.
+No bar results for: →No bar results for: 
+ (was the analysis run with them?)→ (was the analysis run with them?)
+Footing node →Footing node 
+The member has no results for the selected combinations.→The member has no results for the selected combinations.
+The bending plane is the weak local axis (the bar has local y vertical).→The bending plane is the weak local axis (the bar has local y vertical).
+Bot →Bot 
+Top →Top 
+/support→/support
+Stir →Stir 
+Tie →Tie 
+Strong column - weak beam (sum Mnc >= →Strong column - weak beam (sum Mnc >= 
+ sum Mnb), → sum Mnb), 
+plane about y→plane about y
+plane about z→plane about z
+node →node 
+Columns of the story that do not satisfy sum Mnc >= →Columns of the story that do not satisfy sum Mnc >= 
+ sum Mnb (C.21.3.6.3)→ sum Mnb (C.21.3.6.3)
+story z = →story z = 
+DMO: this column supports a joint where sum Mnc < →DMO: this column supports a joint where sum Mnc < 
+ sum Mnb; ties of the confinement zone are placed over the full height (C.21.3.6.3) and the column is not counted in the lateral strength and stiffness.→ sum Mnb; ties of the confinement zone are placed over the full height (C.21.3.6.3) and the column is not counted in the lateral strength and stiffness.
+Strong column - weak beam: Mnc nominal with the factored axial load of lowest strength; Mnb nominal with the provided steel.→Strong column - weak beam: Mnc nominal with the factored axial load of lowest strength; Mnb nominal with the provided steel.
+The node no longer exists in the model.→The node no longer exists in the model.
+No vertical column arrives at this node (a beam is supported): the footing is designed with the node reactions and the support dimensions you entered.→No vertical column arrives at this node (a beam is supported): the footing is designed with the node reactions and the support dimensions you entered.
+The node has no reactions for the selected combinations (is it a restrained node and was the analysis run?).→The node has no reactions for the selected combinations (is it a restrained node and was the analysis run?).
+The service cases have no reactions at this node: factored / 1.4 is used.→The service cases have no reactions at this node: factored / 1.4 is used.
+CEF3D - Reinforced concrete design - →CEF3D - Reinforced concrete design - 
+Units: kN, m, MPa, cm2, mm (unless stated otherwise)→Units: kN, m, MPa, cm2, mm (unless stated otherwise)
+SUMMARY→SUMMARY
+FAILS →FAILS 
+ on b, → on b, 
+ on h)→ on h)
+, clear cover →, clear cover 
+   Top: →   Top: 
+lap→lap
+The hook of the bottom bars (12db) does not fit in the depth h.→The hook of the bottom bars (12db) does not fit in the depth h.
+The hook of the top bars (12db) does not fit in the depth h.→The hook of the top bars (12db) does not fit in the depth h.
+The hook of the extra top bars (12db) does not fit in the depth h.→The hook of the extra top bars (12db) does not fit in the depth h.
+The width bw is insufficient for the cover and the stirrup.→The width bw is insufficient for the cover and the stirrup.
+Clear spacing between bottom bars is less than max(db, 25 mm): two layers are required.→Clear spacing between bottom bars is less than max(db, 25 mm): two layers are required.
+Clear spacing between top bars at the support is less than max(db, 25 mm): two layers are required.→Clear spacing between top bars at the support is less than max(db, 25 mm): two layers are required.
+No splice position outside the forbidden zones: check the bar lengths.→No splice position outside the forbidden zones: check the bar lengths.
+ pieces, splice → pieces, splice 
+Tension class A→Tension class A
+Tension class B→Tension class B
+at →at 
+ per support→ per support
+ (supports) · c/→ (supports) · c/
+ (midspan)→ (midspan)
+Clear span→Clear span
+Axis to axis→Axis to axis
+ m from the axis→ m from the axis
+The hook foot (12db) crosses the column axis; verify the foundation.→The hook foot (12db) crosses the column axis; verify the foundation.
+At least 2 bars per face are required.→At least 2 bars per face are required.
+Clear spacing between bars is less than max(40 mm, 1.5db).→Clear spacing between bars is less than max(40 mm, 1.5db).
+Bars spaced more than 150 mm apart: supplementary crossties are required (not drawn).→Bars spaced more than 150 mm apart: supplementary crossties are required (not drawn).
+DES: splices only in the central half of the column; verify the position of the splice drawn at the floor.→DES: splices only in the central half of the column; verify the position of the splice drawn at the floor.
+The bar is longer than the commercial length: split it with a splice in the central half.→The bar is longer than the commercial length: split it with a splice in the central half.
+Compression→Compression
+at the top of the column→at the top of the column
+ (zones)→ (zones)
+lower beam / joint (h→lower beam / joint (h
+foundation→foundation
+beam (h→beam (h
+ dowel→ dowel
+SECTION X-X→SECTION X-X
+SECTION Y-Y→SECTION Y-Y
+The hook of the X bars is trimmed to →The hook of the X bars is trimmed to 
+ mm (12db does not fit in h).→ mm (12db does not fit in h).
+The hook of the Y bars is trimmed to →The hook of the Y bars is trimmed to 
+Bar spacing greater than 300 mm.→Bar spacing greater than 300 mm.
+Cover less than 70 mm (concrete cast against the soil).→Cover less than 70 mm (concrete cast against the soil).
+dowel above the footing→dowel above the footing
+Mark→Mark
+SPLICE SCHEDULE→SPLICE SCHEDULE
+Splices→Splices
+Bar→Bar
+Type→Type
+Lap mm→Lap mm
+Mark;Quantity;Bar;Description;Segments (m);Cut length (m);Total length (m);Mass (kg)
+→Mark;Quantity;Bar;Description;Segments (m);Cut length (m);Total length (m);Mass (kg)
+
+Splice→Splice
+at the top of the wall→at the top of the wall
+along the height→along the height
+DES: the splices of the vertical bars must be staggered; verify them in the construction drawings.→DES: the splices of the vertical bars must be staggered; verify them in the construction drawings.
+The pier is short: it behaves as a column.→The pier is short: it behaves as a column.
+boundary→boundary
+SECTION A-A→SECTION A-A
+WALL DETAIL - ELEVATION→WALL DETAIL - ELEVATION
+Tension→Tension
+in the span→in the span
+at midspan→at midspan
+The additional top bars have many groups; the schedule lists the first 12.→The additional top bars have many groups; the schedule lists the first 12.
+Bar quantities are for the panel bounding box; adjust them at the openings and the edges.→Bar quantities are for the panel bounding box; adjust them at the openings and the edges.
+SLAB PANEL - PLAN→SLAB PANEL - PLAN
+Direction 1 at →Direction 1 at 
+ deg from the global X axis→ deg from the global X axis
+TYPICAL SECTION (vertical scale exaggerated)→TYPICAL SECTION (vertical scale exaggerated)
+service combinations→service combinations
+factored envelope / →factored envelope / 
+No reactions for the selected combinations.→No reactions for the selected combinations.
+The vertical reaction does not compress the soil in any combination (check the sign of Fz).→The vertical reaction does not compress the soil in any combination (check the sign of Fz).
+Net compression on the soil→Net compression on the soil
+Invalid bearing capacity.→Invalid bearing capacity.
+The footing is smaller than the column.→The footing is smaller than the column.
+base of the footing→base of the footing
+Soil pressure (service)→Soil pressure (service)
+most loaded corner→most loaded corner
+Net compression with self weight (no uplift)→Net compression with self weight (no uplift)
+Overturning about Y (FS)→Overturning about Y (FS)
+Overturning about X (FS)→Overturning about X (FS)
+Sliding was not checked (friction coefficient is 0).→Sliding was not checked (friction coefficient is 0).
+Punching shear (with moment transfer)→Punching shear (with moment transfer)
+perimeter at d/2 from the column→perimeter at d/2 from the column
+One-way shear, direction X→One-way shear, direction X
+section at d from the column face→section at d from the column face
+One-way shear, direction Y→One-way shear, direction Y
+column face (per m)→column face (per m)
+ (thickness insufficient)→ (thickness insufficient)
+Flexure, bars parallel to X→Flexure, bars parallel to X
+Flexure, bars parallel to Y→Flexure, bars parallel to Y
+Minimum steel (shrinkage and temperature), X→Minimum steel (shrinkage and temperature), X
+Minimum steel (shrinkage and temperature), Y→Minimum steel (shrinkage and temperature), Y
+Depth above the bottom steel ≥ 150 mm (C.15.7)→Depth above the bottom steel ≥ 150 mm (C.15.7)
+Maximum bar spacing (3h or 450 mm)→Maximum bar spacing (3h or 450 mm)
+Development of the bars (straight bar does not fit: 90-degree hook)→Development of the bars (straight bar does not fit: 90-degree hook)
+Development of the bars (straight)→Development of the bars (straight)
+from the column face to the edge→from the column face to the edge
+Bearing on the footing (C.10.14 / C.15.8)→Bearing on the footing (C.10.14 / C.15.8)
+column-footing interface→column-footing interface
+Dowel area ≥ 0.005 Ag (C.15.8.2.1)→Dowel area ≥ 0.005 Ag (C.15.8.2.1)
+Excess bearing carried by dowels (phi fy As)→Excess bearing carried by dowels (phi fy As)
+Compression development of the dowels in the footing→Compression development of the dowels in the footing
+footing depth above the bottom steel→footing depth above the bottom steel
+Service loads include the footing self weight; the weight of the soil above the footing is not included. Horizontal reactions are applied at the footing thickness.→Service loads include the footing self weight; the weight of the soil above the footing is not included. Horizontal reactions are applied at the footing thickness.
+ISOLATED FOOTING  -  →ISOLATED FOOTING  -  
+Column / support →Column / support 
+Strength combinations (→Strength combinations (
+Service loads: →Service loads: 
+Reinforcement parallel to X: As→Reinforcement parallel to X: As
+Reinforcement parallel to Y: As→Reinforcement parallel to Y: As
+Dowels: →Dowels: 
+, lap →, lap 
+Development: ld→Development: ld
+ mm, available→ mm, available
+The column local axes are not available.→The column local axes are not available.
+plane of local y→plane of local y
+plane of local z→plane of local z
+Joint shear→Joint shear
+Capacity design→Capacity design
+Bearing at the beam-column contact→Bearing at the beam-column contact
+Column f'c against floor f'c→Column f'c against floor f'c
+Column f'c is lower than the allowed ratio of the floor f'c: extend the column concrete into the floor or use the reduced strength procedure.→Column f'c is lower than the allowed ratio of the floor f'c: extend the column concrete into the floor or use the reduced strength procedure.
+Column shear in the joint estimated as sum of probable beam moments / average column height; bearing area A2 spread at 1:2 and limited by the column width.→Column shear in the joint estimated as sum of probable beam moments / average column height; bearing area A2 spread at 1:2 and limited by the column width.
+bar→bar
+nodes→nodes
+bar →bar 
+from node →from node 
+the selected bars do not form a single continuous chain (branches, loops or gaps).→the selected bars do not form a single continuous chain (branches, loops or gaps).
+the bars are not connected in sequence.→the bars are not connected in sequence.
+the bars are not collinear (the member would not be straight).→the bars are not collinear (the member would not be straight).
+Concrete bearing [fraction of the strength]→Concrete bearing [fraction of the strength]
+Plate thickness, required against provided→Plate thickness, required against provided
+Plate overhang beyond the column→Plate overhang beyond the column
+Anchor rod tension, steel→Anchor rod tension, steel
+Anchor group tension, concrete breakout→Anchor group tension, concrete breakout
+Anchor rod shear, steel→Anchor rod shear, steel
+Anchor tension and shear combined→Anchor tension and shear combined
+Anchor distance to the pedestal edge→Anchor distance to the pedestal edge
+Anchor distance to the plate edge→Anchor distance to the plate edge
+Design Guide 1 method; biaxial moments are checked one axis at a time with the full axial load.→Design Guide 1 method; biaxial moments are checked one axis at a time with the full axial load.
+Anchors: headed rods, steel area 0.75 Ab, cracked concrete without edge reduction; pullout is not checked.→Anchors: headed rods, steel area 0.75 Ab, cracked concrete without edge reduction; pullout is not checked.
+Shear is first resisted by friction with the compression force; anchors take the rest, shared by all rods.→Shear is first resisted by friction with the compression force; anchors take the rest, shared by all rods.
+Base plate: profile not supported.→Base plate: profile not supported.
+The bar has no analysis results.→The bar has no analysis results.
+The bar has no analysis results for the design combinations.→The bar has no analysis results for the design combinations.
+Demands are the end forces of the column bar at its base.→Demands are the end forces of the column bar at its base.
+The tube wall is too slender for compression.→The tube wall is too slender for compression.
+Slender elements in compression: Q reduction applied.→Slender elements in compression: Q reduction applied.
+Torsional buckling governs.→Torsional buckling governs.
+Slender web in flexure is not implemented.→Slender web in flexure is not implemented.
+Noncompact web.→Noncompact web.
+Slender flange.→Slender flange.
+Noncompact flange.→Noncompact flange.
+Lateral-torsional buckling governs.→Lateral-torsional buckling governs.
+Slender tube walls in flexure are not implemented.→Slender tube walls in flexure are not implemented.
+Bending of angles is not implemented.→Bending of angles is not implemented.
+Noncompact wall.→Noncompact wall.
+Slender wall.→Slender wall.
+The tube wall is too slender for flexure.→The tube wall is too slender for flexure.
+Line→Line
+Two parallel lines→Two parallel lines
+C shape→C shape
+Box→Box
+Bolt pattern longer than 965 mm: fnv reduced to 83.3 % (Table F.2.10.3-2).→Bolt pattern longer than 965 mm: fnv reduced to 83.3 % (Table F.2.10.3-2).
+Bolt shear→Bolt shear
+Bolt tension→Bolt tension
+Bolt shear and tension combined→Bolt shear and tension combined
+Bearing and tear-out→Bearing and tear-out
+The bolt grade has no pretension: slip-critical check omitted.→The bolt grade has no pretension: slip-critical check omitted.
+Slip resistance→Slip resistance
+Minimum spacing along x→Minimum spacing along x
+Minimum spacing along y→Minimum spacing along y
+Minimum edge distance→Minimum edge distance
+Block shear, load along y→Block shear, load along y
+Block shear, load along x→Block shear, load along x
+Plate tension, yielding and rupture→Plate tension, yielding and rupture
+Plate shear, yielding and rupture→Plate shear, yielding and rupture
+Elastic method with the worst sign combination of the forces; prying action and plate bending are not checked.→Elastic method with the worst sign combination of the forces; prying action and plate bending are not checked.
+Tear-out uses the smallest clear distance of the group; the plate section is the strip of the bolt group.→Tear-out uses the smallest clear distance of the group; the plate section is the strip of the bolt group.
+The weld group has no length or no size.→The weld group has no length or no size.
+Welded connection→Welded connection
+Weld force per length [kN/m]→Weld force per length [kN/m]
+Weld leg size, required against provided→Weld leg size, required against provided
+Base metal shear rupture [kN/m]→Base metal shear rupture [kN/m]
+Minimum leg size→Minimum leg size
+Maximum leg size→Maximum leg size
+Minimum length of each fillet weld segment (4 x leg size)→Minimum length of each fillet weld segment (4 x leg size)
+Vector elastic method with the worst sign combination; the force normal to the plane is added to the perpendicular component.→Vector elastic method with the worst sign combination; the force normal to the plane is added to the perpendicular component.
+Directional strength increase not used.→Directional strength increase not used.
+The material has no yield stress fy.→The material has no yield stress fy.
+The bar has no nodes.→The bar has no nodes.
+The bar has no length.→The bar has no length.
+No design combinations selected.→No design combinations selected.
+Tension, yielding→Tension, yielding
+Tension, rupture→Tension, rupture
+Flexure about local y→Flexure about local y
+Flexure about local z→Flexure about local z
+Shear along local z→Shear along local z
+Shear along local y→Shear along local y
+Combined axial force and bending→Combined axial force and bending
+Slenderness KL/r→Slenderness KL/r
+Slenderness L/r→Slenderness L/r
+Flexural-torsional buckling of channels and shear center eccentricity are not checked.→Flexural-torsional buckling of channels and shear center eccentricity are not checked.
+Angles: axial force only, the eccentricity of the connection is not considered.→Angles: axial force only, the eccentricity of the connection is not considered.
+Fillets are neglected in the section properties.→Fillets are neglected in the section properties.
+Moments amplified with B1 (Cm from the settings, K1: 1); use the second order option when the analysis includes P-Delta.→Moments amplified with B1 (Cm from the settings, K1: 1); use the second order option when the analysis includes P-Delta.
+Material→Material
+Length→Length
+The section dimensions are incomplete.→The section dimensions are incomplete.
+OK→OK
+Cancel→Cancel
+Walls and slabs - assign to selected areas→Walls and slabs - assign to selected areas
+Element type→Element type
+Automatic (by orientation)→Automatic (by orientation)
+Clear cover [mm] (0: settings)→Clear cover [mm] (0: settings)
+Reinforcement fy [MPa] (0: settings)→Reinforcement fy [MPa] (0: settings)
+Concrete fc [MPa] (0: material)→Concrete fc [MPa] (0: material)
+Energy dissipation capacity→Energy dissipation capacity
+Main bar (wall: vertical, slab: direction 1)→Main bar (wall: vertical, slab: direction 1)
+Secondary bar (wall: horizontal, slab: direction 2)→Secondary bar (wall: horizontal, slab: direction 2)
+Wall curtains→Wall curtains
+Automatic→Automatic
+Wall boundary elements→Wall boundary elements
+Always→Always
+Never→Never
+Slab direction 1 angle from global X [deg]→Slab direction 1 angle from global X [deg]
+Only shell areas with a concrete material are designed. Walls use the plane vertical direction, slabs use the angle above.→Only shell areas with a concrete material are designed. Walls use the plane vertical direction, slabs use the angle above.
+Select areas first.→Select areas first.
+Invalid value.→Invalid value.
+ area(s) assigned.→ area(s) assigned.
+ skipped (not a concrete shell).→ skipped (not a concrete shell).
+Concrete design - assign to selected bars→Concrete design - assign to selected bars
+Member type→Member type
+Automatic (by slope)→Automatic (by slope)
+Clear cover to the stirrup [cm]→Clear cover to the stirrup [cm]
+Stirrup / tie bar→Stirrup / tie bar
+Longitudinal bar→Longitudinal bar
+Beams: support width if no column arrives [cm]→Beams: support width if no column arrives [cm]
+Columns: effective length factor K→Columns: effective length factor K
+Complete member (support to support)→Complete member (support to support)
+Detect automatically→Detect automatically
+Group the selected bars as ONE member→Group the selected bars as ONE member
+Each bar on its own→Each bar on its own
+Automatic: collinear bars of the same section are joined; a beam stops at columns and supports, a column stops at beams and supports. Use the group option to force the bars of a member.→Automatic: collinear bars of the same section are joined; a beam stops at columns and supports, a column stops at beams and supports. Use the group option to force the bars of a member.
+Select bars first.→Select bars first.
+Select at least two bars to group them.→Select at least two bars to group them.
+ bar(s) assigned.→ bar(s) assigned.
+ skipped (not a rectangular concrete section).→ skipped (not a rectangular concrete section).
+Footing design - assign to selected nodes→Footing design - assign to selected nodes
+Net allowable bearing pressure qa [kPa]→Net allowable bearing pressure qa [kPa]
+Plan dimension B along X [m] (0: auto)→Plan dimension B along X [m] (0: auto)
+Plan dimension L along Y [m] (0: auto)→Plan dimension L along Y [m] (0: auto)
+Thickness h [m] (0: auto)→Thickness h [m] (0: auto)
+Column / support dimension along X [cm]→Column / support dimension along X [cm]
+Column / support dimension along Y [cm]→Column / support dimension along Y [cm]
+If a beam (not a column) bears on the footing, enter the dimensions of the support (pedestal or bearing width). The footing is designed with the node reactions.→If a beam (not a column) bears on the footing, enter the dimensions of the support (pedestal or bearing width). The footing is designed with the node reactions.
+Clear cover to the soil [cm]→Clear cover to the soil [cm]
+Bar size→Bar size
+(automatic: service cases of Design combinations, or factored / 1.4)→(automatic: service cases of Design combinations, or factored / 1.4)
+Service case / combination→Service case / combination
+The model has no load cases or combinations: create them first (the footing design uses the node reactions).→The model has no load cases or combinations: create them first (the footing design uses the node reactions).
+Soil-concrete friction coefficient (0: no sliding check)→Soil-concrete friction coefficient (0: no sliding check)
+Select nodes first.→Select nodes first.
+ footing(s) assigned.→ footing(s) assigned.
+ node(s) have no restraints (no reactions will be available).→ node(s) have no restraints (no reactions will be available).
+Steel design - assign to selected bars→Steel design - assign to selected bars
+Effective length factor Ky (about local y)→Effective length factor Ky (about local y)
+Effective length factor Kz (about local z)→Effective length factor Kz (about local z)
+Unbraced length Ly [m] (0: bar length)→Unbraced length Ly [m] (0: bar length)
+Unbraced length Lz [m] (0: bar length)→Unbraced length Lz [m] (0: bar length)
+Lateral-torsional length Lb [m] (0: bar length)→Lateral-torsional length Lb [m] (0: bar length)
+Torsional length Lt [m] (0: bar length)→Torsional length Lt [m] (0: bar length)
+Moment gradient factor Cb (0: computed)→Moment gradient factor Cb (0: computed)
+Shear lag factor U (0: settings)→Shear lag factor U (0: settings)
+Net area / gross area (0: settings)→Net area / gross area (0: settings)
+Base plate on supports→Base plate on supports
+Settings→Settings
+No→No
+Yes→Yes
+The analysis includes second order effects (no B1 amplification)→The analysis includes second order effects (no B1 amplification)
+Each bar is one member. Local y is the strong axis. Only bars with a steel material and a supported profile are designed.→Each bar is one member. Local y is the strong axis. Only bars with a steel material and a supported profile are designed.
+ skipped (not a steel profile).→ skipped (not a steel profile).
+Interaction diagram→Interaction diagram
+Governing demand→Governing demand
+Apply→Apply
+This column has no stored interaction data.→This column has no stored interaction data.
+The axial load is outside the section capacity.→The axial load is outside the section capacity.
+Design combinations→Design combinations
+There are no load cases or combinations in the model. Create the load cases and the combinations first, run the analysis, and then select here the ones used for the design.→There are no load cases or combinations in the model. Create the load cases and the combinations first, run the analysis, and then select here the ones used for the design.
+Mark the combinations (or load cases) used by the design. [C]: combination. Each one must have analysis results. Strength: beams, columns and footings. Service: soil pressure, overturning and sliding of footings (if none is marked, factored / 1.4 is used).→Mark the combinations (or load cases) used by the design. [C]: combination. Each one must have analysis results. Strength: beams, columns and footings. Service: soil pressure, overturning and sliding of footings (if none is marked, factored / 1.4 is used).
+Strength design→Strength design
+Service (footings)→Service (footings)
+All combinations→All combinations
+None→None
+Mark at least one combination or load case for the strength design.→Mark at least one combination or load case for the strength design.
+Design settings→Design settings
+Defaults→Defaults
+Parameters→Parameters
+Reinforcement bars→Reinforcement bars
+Group→Group
+Description→Description
+Value→Value
+Unit→Unit
+Name→Name
+Diameter→Diameter
+Invalid value: →Invalid value: 
+Invalid reinforcement bar: name, diameter and area are required.→Invalid reinforcement bar: name, diameter and area are required.
+The catalog needs at least two bars.→The catalog needs at least two bars.
+Bars must be sorted by increasing diameter.→Bars must be sorted by increasing diameter.
+Connections and base plates→Connections and base plates
+Calculate→Calculate
+Save report→Save report
+Sketch DXF→Sketch DXF
+Connection→Connection
+Bolted→Bolted
+Welded→Welded
+Bolt grade→Bolt grade
+Bolt diameter→Bolt diameter
+Shear plane→Shear plane
+Threads included→Threads included
+Threads excluded→Threads excluded
+Slip-critical connection→Slip-critical connection
+Bolts along x→Bolts along x
+Bolts along y→Bolts along y
+Spacing along x [mm]→Spacing along x [mm]
+Spacing along y [mm]→Spacing along y [mm]
+Edge distance along y [mm]→Edge distance along y [mm]
+Edge distance along x [mm]→Edge distance along x [mm]
+Plate thickness [mm]→Plate thickness [mm]
+Plate fy [MPa]→Plate fy [MPa]
+Plate fu [MPa]→Plate fu [MPa]
+Block shear factor Ubs→Block shear factor Ubs
+Force along x [kN]→Force along x [kN]
+Force along y [kN]→Force along y [kN]
+Tension normal to the plane [kN]→Tension normal to the plane [kN]
+Moment in the plane [kN-m]→Moment in the plane [kN-m]
+Weld group→Weld group
+Length of the lines [mm]→Length of the lines [mm]
+Width of the group [mm]→Width of the group [mm]
+Fillet leg size [mm]→Fillet leg size [mm]
+Thinner part thickness [mm]→Thinner part thickness [mm]
+Force normal to the plane [kN]→Force normal to the plane [kN]
+The lines are vertical (along y); x is the horizontal axis of the group.→The lines are vertical (along y); x is the horizontal axis of the group.
+Column depth d [mm]→Column depth d [mm]
+Column width bf [mm]→Column width bf [mm]
+Flange thickness tf [mm]→Flange thickness tf [mm]
+Plate N along d [mm] (0: automatic)→Plate N along d [mm] (0: automatic)
+Plate B along bf [mm] (0: automatic)→Plate B along bf [mm] (0: automatic)
+Plate thickness [mm] (0: automatic)→Plate thickness [mm] (0: automatic)
+Pedestal f'c [MPa]→Pedestal f'c [MPa]
+Anchor rods (even number)→Anchor rods (even number)
+Anchor rod diameter [mm]→Anchor rod diameter [mm]
+Anchor embedment depth [mm]→Anchor embedment depth [mm]
+Anchor distance to the plate edge [mm]→Anchor distance to the plate edge [mm]
+Axial force Pu [kN] (compression +)→Axial force Pu [kN] (compression +)
+Moment about the strong axis [kN-m]→Moment about the strong axis [kN-m]
+Moment about the weak axis [kN-m]→Moment about the weak axis [kN-m]
+Shear Vu [kN]→Shear Vu [kN]
+Nodes→Nodes
+Input→Input
+Calculate first.→Calculate first.
+Design drawings (DXF)→Design drawings (DXF)
+Active system→Active system
+Automatic (columns, walls and supports)→Automatic (columns, walls and supports)
+Axes from the coordinate system→Axes from the coordinate system
+Folder→Folder
+Scale: 1 to→Scale: 1 to
+Text height on paper [mm]→Text height on paper [mm]
+Labels→Labels
+Names and sections→Names and sections
+Names, sections and reinforcement→Names, sections and reinforcement
+Axes drawing→Axes drawing
+Plans by level→Plans by level
+Elevations by axis→Elevations by axis
+Reinforcement details of all the elements (batch)→Reinforcement details of all the elements (batch)
+Levels→Levels
+The reinforcement labels come from the last design run. Layer colors and sizes: Design settings.→The reinforcement labels come from the last design run. Layer colors and sizes: Design settings.
+Export→Export
+Choose a folder.→Choose a folder.
+Design results→Design results
+Recalculate→Recalculate
+Reinforcement detail→Reinforcement detail
+All DXF files→All DXF files
+Connection design→Connection design
+All→All
+Does not pass→Does not pass
+Reinforcement→Reinforcement
+Ratio→Ratio
+What fails (check [combination])→What fails (check [combination])
+Nothing assigned: use the Design menu to assign beams, columns, footings, walls and slabs.→Nothing assigned: use the Design menu to assign beams, columns, footings, walls and slabs.
+The results could not be stored: →The results could not be stored: 
+OUTDATED: the model or the design parameters changed after this run. Use Recalculate.→OUTDATED: the model or the design parameters changed after this run. Use Recalculate.
+Error→Error
+Code: →Code: 
+This element has no design to detail.→This element has no design to detail.
+Select a designed column.→Select a designed column.
+ detail(s) exported.→ detail(s) exported.
+Shell forces of the selected areas→Shell forces of the selected areas
+Element mean→Element mean
+Gauss points→Gauss points
+The model has no load cases.→The model has no load cases.
+No results for this case.→No results for this case.
+Element mean from nodal forces.→Element mean from nodal forces.
+Consistency displacements / nodal forces→Consistency displacements / nodal forces
+Reinforcement detail - →Reinforcement detail - 
+Fit→Fit
+Export DXF→Export DXF
+Bar schedule CSV→Bar schedule CSV
+Wheel: zoom - drag: pan - double click: fit→Wheel: zoom - drag: pan - double click: fit
+Start Node→Start Node
+End Node→End Node
+Release Degree of Freedom→Release Degree of Freedom
+Loads→Loads
+Case→Case
+Fraction→Fraction
+Distance→Distance
+Global→Global
+Local→Local
+Delete→Delete
+Replace→Replace
+Distributed Loads on Bars→Distributed Loads on Bars
+Materials→Materials
+Load DB→Load DB
+Import...→Import...
+Edit/Create→Edit/Create
+<→<
+>→>
+Save→Save
+Could not load database.→Could not load database.
+Kinematic Constraints→Kinematic Constraints
+New→New
+Diaphragm→Diaphragm
+Plate→Plate
+Body→Body
+Weld→Weld
+Equal→Equal
+Check input data→Check input data
+Assign Nodal Loads→Assign Nodal Loads
+Sections→Sections
+Calculate Properties→Calculate Properties
+Edit/Create/Delete→Edit/Create/Delete
+Automesh Bars→Automesh Bars
+Automesh Areas→Automesh Areas
+AnalysisOptions→AnalysisOptions
+Enter offsets for x, y, z→Enter offsets for x, y, z
+Offset X→Offset X
+Offset Y→Offset Y
+Offset Z→Offset Z
+Enter rotation angles in ° e.g.: 45:→Enter rotation angles in ° e.g.: 45:
+Rotation X (r1)→Rotation X (r1)
+Rotation Y (r2)→Rotation Y (r2)
+Rotation Z (r3)→Rotation Z (r3)
+Enter rotation center:→Enter rotation center:
+Center X→Center X
+Center Y→Center Y
+Center Z→Center Z
+Enter replication direction:→Enter replication direction:
+Direction X→Direction X
+Direction Y→Direction Y
+Direction Z→Direction Z
+Enter spacings separated by ,.→Enter spacings separated by ,.
+Example: 2@3.5 or 1,5.3,3→Example: 2@3.5 or 1,5.3,3
+Spacings: →Spacings: 
+Divide using L/l elements: →Divide using L/l elements: 
+Divide into elements of max x →Divide into elements of max x 
+Enter number of divisions: →Enter number of divisions: 
+Edit→Edit
+Add→Add
+New Load Case→New Load Case
+Coordinate System→Coordinate System
+Use text commands→Use text commands
+CEF database→CEF database
+Equivalent Lateral Force (ELF)→Equivalent Lateral Force (ELF)
+Weight and masses→Weight and masses
+Seismic parameters→Seismic parameters
+Results→Results
+Close→Close
+Self weight is added to case→Self weight is added to case
+Masses are derived from the cases (ids)→Masses are derived from the cases (ids)
+Save and calculate totals→Save and calculate totals
+The self weight is computed at calculation time and is never stored in the load tables.→The self weight is computed at calculation time and is never stored in the load tables.
+Method→Method
+Soil profile→Soil profile
+Fa, Fv from table→Fa, Fv from table
+Use group (I = 1.0, II = 1.1, III = 1.25, IV = 1.5)→Use group (I = 1.0, II = 1.1, III = 1.25, IV = 1.5)
+Base elevation Z (empty = auto)→Base elevation Z (empty = auto)
+Level tolerance (m)→Level tolerance (m)
+Accidental torsion→Accidental torsion
+One case (+e)→One case (+e)
+Two cases (+e, -e)→Two cases (+e, -e)
+Mesh the model before creating the diaphragms (as the analysis does)→Mesh the model before creating the diaphragms (as the analysis does)
+Direction→Direction
+Enabled→Enabled
+System (Ct, alpha)→System (Ct, alpha)
+Manual T (s)→Manual T (s)
+Eccentricity e→Eccentricity e
+Preview→Preview
+Generate diaphragms and loads→Generate diaphragms and loads
+Copy CSV→Copy CSV
+Invalid value→Invalid value
+Custom→Custom
+Self weight case→Self weight case
+Bars weight→Bars weight
+Areas weight→Areas weight
+Total self weight→Total self weight
+Mass source cases→Mass source cases
+Seismic weight→Seismic weight
+Seismic mass→Seismic mass
+The self weight case is not in the mass source cases: the self weight does not count as mass.→The self weight case is not in the mass source cases: the self weight does not count as mass.
+Level→Level
+Mass→Mass
+Weight→Weight
+Diaphragms (FHE_D*), master nodes (FHE_M*) and cases FHE_X / FHE_Y were generated.→Diaphragms (FHE_D*), master nodes (FHE_M*) and cases FHE_X / FHE_Y were generated.
+Preview only: the model was not modified.→Preview only: the model was not modified.
+About→About
+Load Cases→Load Cases
+Load Combinations→Load Combinations
+Factor→Factor
+Select material→Select material
+New...→New...
+Area Sections→Area Sections
+Assign Section→Assign Section
+Nodal Restraints→Nodal Restraints
+Displacements→Displacements
+Rotation→Rotation
+Restrain→Restrain
+Fixed→Fixed
+Free→Free
+Hinge→Hinge
+Roller→Roller
+Boundary Conditions→Boundary Conditions
+Select Active Case→Select Active Case
+Insertion Points→Insertion Points
+Rotation Angle (°)→Rotation Angle (°)
+Center→Center
+Down (-zz)→Down (-zz)
+Up (+zz)→Up (+zz)
+Left (-yy)→Left (-yy)
+Right (+yy)→Right (+yy)
+Case/Combination→Case/Combination
+Action→Action
+Element summary→Element summary
+max→max
+min→min
+Exit→Exit
+Table View→Table View
+Area Internal Forces→Area Internal Forces
+No results for the selection→No results for the selection
+All (N, Vy, Vz, Mx, My, Mz)→All (N, Vy, Vz, Mx, My, Mz)
+XY plane: N, Vy, Mz→XY plane: N, Vy, Mz
+XZ plane: N, Vz, My→XZ plane: N, Vz, My
+Shears: Vy, Vz→Shears: Vy, Vz
+Moments: My, Mz→Moments: My, Mz
+N - Axial→N - Axial
+Vy - Shear along y→Vy - Shear along y
+Vz - Shear along z→Vz - Shear along z
+Mx - Torsion→Mx - Torsion
+My - Moment about y→My - Moment about y
+Mz - Moment about z →Mz - Moment about z 
+Value at start Node→Value at start Node
+Value at end Node→Value at end Node
+Bar Internal Forces→Bar Internal Forces
+Search→Search
+IDs (1,5,10-20)→IDs (1,5,10-20)
+Hide zero rows→Hide zero rows
+Copy→Copy
+Rows→Rows
+Tree View→Tree View
+Enter the value→Enter the value
+Divide areas into NX x NY→Divide areas into NX x NY
+Divisions along nodes 1-2 (NX)→Divisions along nodes 1-2 (NX)
+Divisions along nodes 1-4 (NY)→Divisions along nodes 1-4 (NY)
+Run design again→Run design again
+Run design→Run design
+Run design (requires analysis)→Run design (requires analysis)
+View design (outdated: parameters changed)→View design (outdated: parameters changed)
+View design→View design
+File→File
+Open→Open
+Save As→Save As
+Export...→Export...
+Export to DXF→Export to DXF
+Import SAP2000 S2K→Import SAP2000 S2K
+Split→Split
+Split by length or elements→Split by length or elements
+Split at intersection with selected bars→Split at intersection with selected bars
+Split at intersection with selected nodes→Split at intersection with selected nodes
+Divide areas at selected nodes→Divide areas at selected nodes
+Conectivity→Conectivity
+Invert Bar Nodes →Invert Bar Nodes 
+Align Bar Selection With First selected Bar→Align Bar Selection With First selected Bar
+Invert Area Axes (Swap Faces)→Invert Area Axes (Swap Faces)
+Align Area With First Selected Area→Align Area With First Selected Area
+Shift Area Nodes Counter Clockwise→Shift Area Nodes Counter Clockwise
+Replicate→Replicate
+Move→Move
+Rotate→Rotate
+Move Node graphically→Move Node graphically
+Remove orphan nodes→Remove orphan nodes
+Remove overlapping nodes→Remove overlapping nodes
+Merge selected bars→Merge selected bars
+Undo→Undo
+Draw→Draw
+Node (graphically)→Node (graphically)
+Select→Select
+Select overlapping nodes→Select overlapping nodes
+Select overlapping bars→Select overlapping bars
+Select overlapping areas→Select overlapping areas
+Select all→Select all
+Deselect all→Deselect all
+Bars→Bars
+Distributed Loads→Distributed Loads
+Point Loads on Bars→Point Loads on Bars
+Assign Section to Areas→Assign Section to Areas
+Point Loads→Point Loads
+Coordinate Pattern Loads→Coordinate Pattern Loads
+Area Edge Releases→Area Edge Releases
+Databases→Databases
+Model→Model
+Equivalent Lateral Force (ELF)...→Equivalent Lateral Force (ELF)...
+Analysis→Analysis
+Linear Elastic Analysis→Linear Elastic Analysis
+Linear Analysis with P-Δ→Linear Analysis with P-Δ
+Options→Options
+Design code→Design code
+Positive bending moment: tension at the bottom→Positive bending moment: tension at the bottom
+Positive axial force: tension→Positive axial force: tension
+Design→Design
+Design combinations...→Design combinations...
+Design settings...→Design settings...
+Connections and base plates...→Connections and base plates...
+Assign beams / columns to selected bars...→Assign beams / columns to selected bars...
+Assign steel profiles to selected bars...→Assign steel profiles to selected bars...
+Assign footings to selected nodes...→Assign footings to selected nodes...
+Assign walls / slabs to selected areas...→Assign walls / slabs to selected areas...
+Remove assignments from selection→Remove assignments from selection
+Shell forces of selected areas...→Shell forces of selected areas...
+Design drawings (DXF)...→Design drawings (DXF)...
+View Tables→View Tables
+Node Displacements→Node Displacements
+Node Reactions→Node Reactions
+Area Forces→Area Forces
+Diagrams→Diagrams
+Clear Results→Clear Results
+View→View
+Display Options→Display Options
+Restore View→Restore View
+Viewframes→Viewframes
+1→1
+2→2
+3→3
+4→4
+Views→Views
+XY→XY
+XZ→XZ
+YZ→YZ
+3D→3D
+Zoom→Zoom
+Zoom Window→Zoom Window
+Zoom Extents→Zoom Extents
+Zoom to Selection→Zoom to Selection
+Info→Info
+Measure distance between two nodes→Measure distance between two nodes
+Selected bars information→Selected bars information
+Selected areas information→Selected areas information
+Windows→Windows
+New window→New window
+Help→Help
+Reference Manual→Reference Manual
+License→License
+Test→Test
+New Node→New Node
+Enter coordinates, example: 1.2,3.4,4.5→Enter coordinates, example: 1.2,3.4,4.5
+No overlapping bars found→No overlapping bars found
+Exactly two points must be selected→Exactly two points must be selected
+Section Name→Section Name
+The selection has no design assignments.→The selection has no design assignments.
+The model has not been analysed. Run the analysis first; the design needs its results.→The model has not been analysed. Run the analysis first; the design needs its results.
+There is no design yet. Use Run design first.→There is no design yet. Use Run design first.

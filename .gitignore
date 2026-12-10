@@ -6,7 +6,6 @@
 /bin/*
 doc/*
 *.xlsx
-*.pdf
 *.bat
 CEF3D/.vs/*
 Verificacion/*

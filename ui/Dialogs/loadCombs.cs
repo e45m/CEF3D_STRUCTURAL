@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 public class loadCombDlg : Form
 {
     private Button BttOK;
@@ -13,17 +13,17 @@ public class loadCombDlg : Form
 
     private void InitializeComponent()
     {
-        BttOK = dlgStyle.button(I18n.DlgOKText, 180, 242, 80, true);
+        BttOK = dlgStyle.button(I18n.T("OK"), 180, 242, 80, true);
         BttOK.Click += BttOK_Click;
 
-        BttCancel = dlgStyle.button(I18n.DlgCancelText, 260, 242, 80);
+        BttCancel = dlgStyle.button(I18n.T("Cancel"), 260, 242, 80);
         CancelButton = BttCancel;
         BttCancel.Click += BttCancel_Click;
 
-        BttAdd = dlgStyle.button(I18n.Add, 20, 242, 80);
+        BttAdd = dlgStyle.button(I18n.T("Add"), 20, 242, 80);
         BttAdd.Click += BttAdd_Click;
 
-        BttDel = dlgStyle.button(I18n.Delete, 100, 242, 80);
+        BttDel = dlgStyle.button(I18n.T("Delete"), 100, 242, 80);
         BttDel.Click += BttDel_Click;
 
         DataGridView1 = new DataGridView()
@@ -49,7 +49,7 @@ public class loadCombDlg : Form
         DataGridView1.CurrentCellDirtyStateChanged += Grid_DirtyStateChanged;
         DataGridView1.DataError += (_, e) => e.ThrowException = false;
 
-        CombList = dlgStyle.combo(this, I18n.loadCases, DataGridView1.Left, DataGridView1.Top - 25, 80, 100, []);
+        CombList = dlgStyle.combo(this, I18n.T("Load Cases"), DataGridView1.Left, DataGridView1.Top - 25, 80, 100, []);
         CombList.Enabled = true;
         CombList.SelectedIndexChanged += comboChange;
 
@@ -67,7 +67,7 @@ public class loadCombDlg : Form
         Controls.Add(BttCancel);
         Controls.Add(BttOK);
 
-        Text = I18n.LoadCombinations;
+        Text = I18n.T("Load Combinations");
         Load += FormLoad;
 
         dlgStyle.applyForm(this);
@@ -110,11 +110,11 @@ public class loadCombDlg : Form
             FormBorderStyle = FormBorderStyle.FixedToolWindow,
             Width = 250,
             Height = 100,
-            Text = I18n.LoadCombinations
+            Text = I18n.T("Load Combinations")
         };
         var tbName = new TextBox() { Left = 20, Top = 10, Width = 190, Text = nextCombName() };
-        var btNO = new Button() { Text = I18n.DlgCancelText, DialogResult = DialogResult.Cancel, Top = 35, Left = 50 };
-        var btOK = new Button() { Text = I18n.DlgOKText, Top = 35, Left = 130 };
+        var btNO = new Button() { Text = I18n.T("Cancel"), DialogResult = DialogResult.Cancel, Top = 35, Left = 50 };
+        var btOK = new Button() { Text = I18n.T("OK"), Top = 35, Left = 130 };
         form.Controls.AddRange([tbName, btNO, btOK]);
         form.AcceptButton = btOK;
         form.CancelButton = btNO;
@@ -171,17 +171,17 @@ public class loadCombDlg : Form
         for (int i = 0; i < cases.Count; i++)
             caseList.Add(new KeyValuePair<int, string>(cases[i].ID, cases[i].Name));
 
-        var colName = new DataGridViewTextBoxColumn { HeaderText = I18n.Name, Width = 85 };
+        var colName = new DataGridViewTextBoxColumn { HeaderText = I18n.T("Name"), Width = 85 };
         var colCase = new DataGridViewComboBoxColumn
         {
-            HeaderText = I18n.Case,
+            HeaderText = I18n.T("Case"),
             DataSource = caseList,
             DisplayMember = "Value",
             ValueMember = "Key",
             FlatStyle = FlatStyle.Flat,
             Width = 110
         };
-        var colFactor = new DataGridViewTextBoxColumn { HeaderText = I18n.Factor, Width = 65, MaxInputLength = 5 };
+        var colFactor = new DataGridViewTextBoxColumn { HeaderText = I18n.T("Factor"), Width = 65, MaxInputLength = 5 };
         DataGridView1.Columns.AddRange(colName, colCase, colFactor);
 
         updateComboNames();

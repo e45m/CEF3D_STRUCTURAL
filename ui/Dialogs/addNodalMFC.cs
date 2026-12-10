@@ -1,4 +1,4 @@
-﻿namespace CEF;
+namespace CEF;
 
 public class addNodalMFC : Form
 {
@@ -17,20 +17,20 @@ public class addNodalMFC : Form
     private void InitializeComponent()
     {
         dlgStyle.applyForm(this);
-        Text = I18n.KinematicConstraints;
+        Text = I18n.T("Kinematic Constraints");
         ClientSize = new Size(460, 326);
 
         // --- Constraint selector
-        dlgStyle.label(this, I18n.Name, 10, 10, 430);
+        dlgStyle.label(this, I18n.T("Name"), 10, 10, 430);
         cbRestr = new ComboBox { Left = 10, Top = 34, Width = 440, DropDownStyle = ComboBoxStyle.DropDownList };
         cbRestr.SelectedIndexChanged += cbRestr_SelectedIndexChanged;
 
         // --- Type
-        dlgStyle.label(this, I18n.Type, 10, 68, 430);
+        dlgStyle.label(this, I18n.T("Type"), 10, 68, 430);
         RestType = new ComboBox { Left = 10, Top = 92, Width = 440, DropDownStyle = ComboBoxStyle.DropDownList };
 
         // --- Nodes
-        dlgStyle.label(this, I18n.Nodes, 10, 126, 430);
+        dlgStyle.label(this, I18n.T("Nodes"), 10, 126, 430);
         TbListaNodos = new TextBox
         {
             Left = 10,
@@ -44,10 +44,10 @@ public class addNodalMFC : Form
 
         // --- Buttons
         int by = 284;
-        BtDelete = dlgStyle.button(I18n.Delete, 10, by, 90);
-        btNewR = dlgStyle.button(I18n.New, 110, by, 90);
-        No = dlgStyle.button(I18n.DlgCancelText, 265, by, 85);
-        ok = dlgStyle.button(I18n.DlgOKText, 365, by, 85, true);
+        BtDelete = dlgStyle.button(I18n.T("Delete"), 10, by, 90);
+        btNewR = dlgStyle.button(I18n.T("New"), 110, by, 90);
+        No = dlgStyle.button(I18n.T("Cancel"), 265, by, 85);
+        ok = dlgStyle.button(I18n.T("OK"), 365, by, 85, true);
 
         BtDelete.Click += BtDelete_Click;
         btNewR.Click += btNewR_Click;
@@ -84,12 +84,12 @@ public class addNodalMFC : Form
         if (tipoMFC == null)
             tipoMFC = new Dictionary<MFCType, string>()
             {
-                { MFCType.diaphragm,   I18n.Diaphragm },
-                { MFCType.plate,   I18n.Plate },
-                { MFCType.beam,   I18n.Beam },
-                { MFCType.body, I18n.Body },
-                { MFCType.weld, I18n.Weld },    
-                { MFCType.equal, I18n.Equal }
+                { MFCType.diaphragm,   I18n.T("Diaphragm") },
+                { MFCType.plate,   I18n.T("Plate") },
+                { MFCType.beam,   I18n.T("Beam") },
+                { MFCType.body, I18n.T("Body") },
+                { MFCType.weld, I18n.T("Weld") },    
+                { MFCType.equal, I18n.T("Equal") }
                 
             };
 
@@ -133,14 +133,14 @@ public class addNodalMFC : Form
     {
         if (!Mis.tryParseIntList(TbListaNodos.Text, out ids, out string bad))
         {
-            MessageBox.Show($"{I18n.CheckInput}\n\"{bad}\"");
+            MessageBox.Show($"{I18n.T("Check input data")}\n\"{bad}\"");
             TbListaNodos.Focus();
             return false;
         }
 
         if (ids.Length == 0)
         {
-            MessageBox.Show(I18n.CheckInput);
+            MessageBox.Show(I18n.T("Check input data"));
             TbListaNodos.Focus();
             return false;
         }
@@ -148,7 +148,7 @@ public class addNodalMFC : Form
         var missing = ids.Where(id => Engine.getModel().nodes.FindIndexByID(id) < 0).ToArray();
         if (missing.Length > 0)
         {
-            MessageBox.Show($"{I18n.CheckInput}\n{I18n.Nodes}: {Mis.joinIntList(missing)}");
+            MessageBox.Show($"{I18n.T("Check input data")}\n{I18n.T("Nodes")}: {Mis.joinIntList(missing)}");
             TbListaNodos.Focus();
             return false;
         }
@@ -189,13 +189,13 @@ public class addNodalMFC : Form
 
     private void btNewR_Click(object sender, EventArgs e)
     {
-        var name = Mis.InputBox($"{I18n.New} {RestType.SelectedItem}", $"{I18n.Name}: ")?.ToString();
+        var name = Mis.InputBox($"{I18n.T("New")} {RestType.SelectedItem}", $"{I18n.T("Name")}: ")?.ToString();
         if (string.IsNullOrWhiteSpace(name)) return;
         name = name.Trim();
 
         if (Engine.getModel().nodalConstraints.Any(c => c.label == name))
         {
-            MessageBox.Show($"{I18n.CheckInput}\n\"{name}\"");
+            MessageBox.Show($"{I18n.T("Check input data")}\n\"{name}\"");
             return;
         }
 

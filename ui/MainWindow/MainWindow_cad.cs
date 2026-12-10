@@ -8,7 +8,7 @@ public partial class MainWindow
 
     internal void addNewNode(object sender, EventArgs e)
     {
-        var ib = Mis.InputBox(I18n.NewNode, I18n.ImputInstr1);
+        var ib = Mis.InputBox(I18n.T("New Node"), I18n.T("Enter coordinates, example: 1.2,3.4,4.5"));
         if (string.IsNullOrEmpty(ib)) return;
 
         var coords = ib.Split(sc).Select(c => double.TryParse(c, out double r) ? r : 0d).ToArray();

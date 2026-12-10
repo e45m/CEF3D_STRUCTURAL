@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 namespace CEF;
 internal static class DataMagrIO
 {
@@ -57,13 +57,13 @@ internal static class DataMagrIO
                 $"ID={x.ID}\tName={x.Name}\tType={x.Type}\tCase={x.Case}\tFactor={x.Factor}"));
         W("nodalLoads",
             mdb.nodalLoads.Select(x =>
-                $"ID={x.ID}\tNodeID={x.NodeID}\tCase={x.Case}\tFx={x.Fx}\tFy={x.Fy}\tFz={x.Fz}\tMx={x.Mx}\tMy={x.My}\tMz={x.Mz}"));
+                $"ID={x.ID}\tNodeID={x.NodeID}\tCase={x.Case}\tFx={x.Fx}\tfy={x.Fy}\tFz={x.Fz}\tMx={x.Mx}\tMy={x.My}\tMz={x.Mz}"));
         W("barDistrLoads",
             mdb.barDistrLoads.Select(x =>
                 $"ID={x.ID}\tBarID={x.BarID}\tl1={x.l1}\tl2={x.l2}\tBarID={x.BarID}\tCase={x.Case}\tType={x.Type}\tFx={x.Flx}\tFy={x.Fly}\tFz={x.Flz}"));
         W("barPunctLoads",
             mdb.barPunctLoads.Select(x =>
-                $"ID={x.ID}\tl1={x.l1}\tBarID={x.BarID}\tCase={x.Case}\tType={x.Type}\tFx={x.Fx}\tFy={x.Fy}\tFz={x.Fz}\tMx={x.Mx}\tMy={x.My}\tMz={x.Mz}"));
+                $"ID={x.ID}\tl1={x.l1}\tBarID={x.BarID}\tCase={x.Case}\tType={x.Type}\tFx={x.Fx}\tfy={x.Fy}\tFz={x.Fz}\tMx={x.Mx}\tMy={x.My}\tMz={x.Mz}"));
         W("barThermalLoads",
             mdb.barThermalLoads.Select(x =>
                 $"ID={x.ID}\tBarID={x.BarID}\tCase={x.Case}\textTheperature={x.extTheperature}\tintThemperature={x.intThemperature}\tb={x.b}\th={x.h}"));
@@ -72,7 +72,7 @@ internal static class DataMagrIO
                 $"ID={x.ID}\tNodeID={x.NodeID}\tCase={x.Case}\tdx={x.dx}\tdy={x.dy}\tdz={x.dz}\trx={x.rx}\try={x.ry}\trz={x.rz}"));
         W("nodalReactions",
             mdb.nodalReactions.Select(x =>
-                $"ID={x.ID}\tNodeID={x.NodeID}\tCase={x.Case}\tFx={x.Fx}\tFy={x.Fy}\tFz={x.Fz}\tMx={x.Mx}\tMy={x.My}\tMz={x.Mz}"));
+                $"ID={x.ID}\tNodeID={x.NodeID}\tCase={x.Case}\tFx={x.Fx}\tfy={x.Fy}\tFz={x.Fz}\tMx={x.Mx}\tMy={x.My}\tMz={x.Mz}"));
         W("barInternForces",
             mdb.barInternForces.Select(x =>
                 $"ID={x.ID}\tBarID={x.BarID}\tCase={x.Case}\tSubdivision={x.St}\tDistance={x.Pos}\tFxi={x.Fxi}\tFyi={x.Fyi}\tFzi={x.Fzi}\tMxi={x.Mxi}\tMyi={x.Myi}\tMzi={x.Mzi}\tFxj={x.Fxj}\tFyj={x.Fyj}\tFzj={x.Fzj}\tMxj={x.Mxj}\tMyj={x.Myj}\tMzj={x.Mzj}"));
@@ -82,6 +82,15 @@ internal static class DataMagrIO
          W("areas",
             mdb.areas.Select(x =>
                 $"ID={x.ID}\tlabel={x.label}\tSectionID={x.SectionID}\tSectionName={x.SectionName}\tNode1={x.Node1}\tNode2={x.Node2}\tNode3={x.Node3}\tNode4={x.Node4}"));
+        W("designBars",
+            mdb.designBars.Select(x =>
+                $"ID={x.ID}\tBarID={x.BarID}\tKind={x.Kind}\tCover={x.Cover}\tfy={x.fy}\tStirrupIdx={x.StirrupIdx}\tLongIdx={x.LongIdx}\tDuctility={x.Ductility}\tSupportW={x.SupportW}\tK={x.K}\tGroup={x.Group}"));
+        W("designRecs",
+            mdb.designRecs.Select(x =>
+                $"ID={x.ID}\tType={x.Type}\tRef={x.Ref}\tData={x.Data}"));
+        W("designFootings",
+            mdb.designFootings.Select(x =>
+                $"ID={x.ID}\tNodeID={x.NodeID}\tB={x.B}\tL={x.L}\tH={x.H}\tQa={x.Qa}\tCover={x.Cover}\tfy={x.fy}\tColX={x.ColX}\tColY={x.ColY}\tServiceCombo={x.ServiceCombo}\tBarIdx={x.BarIdx}\tFric={x.Fric}"));
 
 
         return sw.ToString();
@@ -195,8 +204,97 @@ internal static class DataMagrIO
                 case "areas":
                     areas(line);
                     break;
+                case "designBars":
+                    designBars(line);
+                    break;
+                case "designFootings":
+                    designFootings(line);
+                    break;
+                case "designRecs":
+                    designRecs(line);
+                    break;
             }
         }
+    }
+
+    static void designBars(string linea)
+    {
+        var reg = new designBar() { Cover = 0.04, fy = 420000, StirrupIdx = 0, LongIdx = -1, Ductility = 0, SupportW = 0.4, K = 1.0 };
+        var l = linea.Split("\t");
+        foreach (var x in l)
+        {
+            if (string.IsNullOrWhiteSpace(x)) continue;
+            var l1 = x.Split('=', 2);
+            string varName = l1[0];
+            string value = l1.Length > 1 ? l1[1] : "";
+            switch (varName)
+            {
+                case "ID": reg.ID = int.Parse(value); break;
+                case "BarID": reg.BarID = int.Parse(value); break;
+                case "Kind": reg.Kind = int.Parse(value); break;
+                case "Cover": reg.Cover = double.Parse(value); break;
+                case "fy": reg.fy = double.Parse(value); break;
+                case "Fy": reg.fy = double.Parse(value) * 1000.0; break;   // legacy files: MPa
+                case "StirrupIdx": reg.StirrupIdx = int.Parse(value); break;
+                case "LongIdx": reg.LongIdx = int.Parse(value); break;
+                case "Ductility": reg.Ductility = int.Parse(value); break;
+                case "SupportW": reg.SupportW = double.Parse(value); break;
+                case "K": reg.K = double.Parse(value); break;
+                case "Group": reg.Group = int.Parse(value); break;
+            }
+        }
+        mdb.designBars.Add(reg);
+    }
+    // Generic design records (configuration, steel / area assignments, persisted results). Data is escaped by Kv: no tab, no new line.
+    static void designRecs(string linea)
+    {
+        var reg = new designRec();
+        var l = linea.Split("\t");
+        foreach (var x in l)
+        {
+            if (string.IsNullOrWhiteSpace(x)) continue;
+            var l1 = x.Split('=', 2);
+            string varName = l1[0];
+            string value = l1.Length > 1 ? l1[1] : "";
+            switch (varName)
+            {
+                case "ID": reg.ID = int.Parse(value); break;
+                case "Type": reg.Type = value; break;
+                case "Ref": reg.Ref = int.Parse(value); break;
+                case "Data": reg.Data = value; break;
+            }
+        }
+        mdb.designRecs.Add(reg);
+    }
+    static void designFootings(string linea)
+    {
+        var reg = new designFooting() { Qa = 150, Cover = 0.075, fy = 420000, ColX = 0.4, ColY = 0.4, ServiceCombo = "", BarIdx = -1, Fric = 0.4 };
+        var l = linea.Split("\t");
+        foreach (var x in l)
+        {
+            if (string.IsNullOrWhiteSpace(x)) continue;
+            var l1 = x.Split('=', 2);
+            string varName = l1[0];
+            string value = l1.Length > 1 ? l1[1] : "";
+            switch (varName)
+            {
+                case "ID": reg.ID = int.Parse(value); break;
+                case "NodeID": reg.NodeID = int.Parse(value); break;
+                case "B": reg.B = double.Parse(value); break;
+                case "L": reg.L = double.Parse(value); break;
+                case "H": reg.H = double.Parse(value); break;
+                case "Qa": reg.Qa = double.Parse(value); break;
+                case "Cover": reg.Cover = double.Parse(value); break;
+                case "fy": reg.fy = double.Parse(value); break;
+                case "Fy": reg.fy = double.Parse(value) * 1000.0; break;   // legacy files: MPa
+                case "ColX": reg.ColX = double.Parse(value); break;
+                case "ColY": reg.ColY = double.Parse(value); break;
+                case "ServiceCombo": reg.ServiceCombo = value; break;
+                case "BarIdx": reg.BarIdx = int.Parse(value); break;
+                case "Fric": reg.Fric = double.Parse(value); break;
+            }
+        }
+        mdb.designFootings.Add(reg);
     }
     static void programParams(string linea)
     {

@@ -136,6 +136,8 @@ jobs:
     needs: [check_changes, build_main]
 
     if: >-
+      always() &&
+      !cancelled() &&
       github.event_name == 'schedule' &&
       needs.check_changes.outputs.main_changed == 'true' &&
       needs.build_main.result == 'success'

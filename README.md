@@ -90,10 +90,6 @@ Precompiled binaries (no build required) are published on the
 | **Platform** | Windows 10 / 11, x64 |
 | **Runtime** | .NET 10 (Windows Desktop) |
 | **Install** | Download the latest release, extract it and run the executable |
-| **Latest release** | [CEF3D Structural 12-2026](https://github.com/e45m/CEF3D_STRUCTURAL/releases/tag/CEF3DStructural12-2026) (30 Nov 2026) |
-
-Previous releases: [11-2026](https://github.com/e45m/CEF3D_STRUCTURAL/releases/tag/CEF3DStructural11-2026) · [Initial release](https://github.com/e45m/CEF3D_STRUCTURAL/releases/tag/InitialTag)
-
 ---
 
 ## Documentation (PDF)
@@ -143,12 +139,12 @@ Tutorials and demonstrations of the program are on the
 
 ## Screenshots
 
-<!-- Add recent screenshots of CEF3D here (upload to /docs/images or drag into the GitHub editor):
-![3D model with extruded sections](docs/images/model-3d.png)
-![Bar moment diagram](docs/images/diagram-moments.png)
-![Shell contour results](docs/images/shell-contours.png)
-![Reinforcement detail DXF](docs/images/design-detail.png)
--->
+<img width="1909" height="1001" alt="image" src="https://github.com/user-attachments/assets/daa0ae71-8e7a-4101-bdf2-40b9b65df96b" />
+<img width="1915" height="1026" alt="image" src="https://github.com/user-attachments/assets/c455c575-7fb0-4a1f-9255-b6f09d05da36" />
+<img width="1912" height="1010" alt="image" src="https://github.com/user-attachments/assets/bf546306-2b49-4249-813c-be07d40ae309" />
+<img width="1072" height="331" alt="image" src="https://github.com/user-attachments/assets/1d8ea517-d561-4ebd-9a06-285487961f7b" />
+<img width="806" height="340" alt="image" src="https://github.com/user-attachments/assets/6f7571d5-8b3f-4e6e-8426-7231ae36ff8c" />
+
 
 ---
 
